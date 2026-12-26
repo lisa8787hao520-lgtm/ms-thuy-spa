@@ -1,0 +1,3191 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MISS THỦY SPA GREEN SPACE | 富國島海島渡假風預約</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            spa: {
+              cream: '#F5F9FA',
+              sand: '#E6F1F3',
+              stone: '#CFE2E6',
+              sage: '#1E7A85',
+              sageDark: '#155F68',
+              gold: '#D49A6A',
+              goldLight: '#FDF1E5',
+              ink: '#17343A',
+              muted: '#537379',
+            }
+          },
+          fontFamily: {
+            sans: ['Inter', 'Noto Sans TC', 'system-ui', 'sans-serif'],
+            serif: ['Cormorant Garamond', 'Noto Serif TC', 'Georgia', 'serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #F5F9FA;
+      background-image: radial-gradient(circle at 10% 0%, rgba(30, 122, 133, 0.08) 0%, transparent 45%), radial-gradient(circle at 90% 10%, rgba(212, 154, 106, 0.08) 0%, transparent 42%);
+      color: #17343A;
+      font-family: 'Inter', 'Noto Sans TC', system-ui, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .font-display {
+      font-family: 'Cormorant Garamond', 'Noto Serif TC', Georgia, serif;
+      letter-spacing: 0.015em;
+    }
+    .glass-header {
+      background: rgba(245, 249, 250, 0.90);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+    .botanical-card {
+      background: rgba(255, 255, 255, 0.95);
+      border: 1px solid #CFE2E6;
+      box-shadow: 0 8px 24px -16px rgba(23, 52, 58, 0.22);
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    @keyframes slideUp {
+      from { transform: translateY(16px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+    .animate-slide-up {
+      animation: slideUp 0.25s ease-out forwards;
+    }
+    @keyframes slideInRight {
+      from { transform: translateX(100%); }
+      to { transform: translateX(0); }
+    }
+    .animate-slide-right {
+      animation: slideInRight 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Toast Container -->
+  <div id="toast-container" class="fixed top-4 right-4 z-[100] flex flex-col gap-2 max-w-[90vw] sm:max-w-sm pointer-events-none"></div>
+
+  <!-- Top Navigation -->
+  <header class="sticky top-0 z-40 glass-header border-b border-spa-stone/80">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-2">
+      <!-- Brand -->
+      <button id="btn-brand-home" class="flex items-center gap-2.5 text-left group min-w-0">
+        <div class="w-9 h-9 rounded-full bg-spa-sage text-white flex items-center justify-center shrink-0 shadow-sm group-hover:bg-spa-sageDark transition">
+          <i data-lucide="sun" class="w-5 h-5"></i>
+        </div>
+        <div class="min-w-0">
+          <div id="nav-store-name" class="font-display font-bold text-base sm:text-lg tracking-wide text-spa-ink truncate leading-tight">MISS THỦY SPA GREEN SPACE</div>
+          <div class="text-[11px] text-spa-muted truncate leading-tight hidden sm:block">Grand World · Phú Quốc</div>
+        </div>
+      </button>
+
+      <!-- Actions -->
+      <div class="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
+        <!-- Language Switcher -->
+        <div class="flex items-center bg-spa-sand rounded-full p-0.5 border border-spa-stone text-xs font-medium">
+          <button data-lang="zh" class="lang-btn px-2 py-1 rounded-full transition">中</button>
+          <button data-lang="en" class="lang-btn px-2 py-1 rounded-full transition">EN</button>
+          <button data-lang="vi" class="lang-btn px-2 py-1 rounded-full transition">VI</button>
+        </div>
+
+        <!-- View Switcher: Customer / Admin -->
+        <button id="btn-toggle-admin" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs sm:text-sm font-medium border border-spa-stone bg-white hover:bg-spa-sand text-spa-ink transition">
+          <i data-lucide="shield-check" class="w-4 h-4 text-spa-sage"></i>
+          <span id="label-admin-btn">商家後台</span>
+        </button>
+
+        <!-- Cart Button (Customer View) -->
+        <button id="btn-open-cart" class="inline-flex items-center gap-1.5 px-3 sm:px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold bg-spa-sage hover:bg-spa-sageDark text-white shadow-sm transition">
+          <i data-lucide="calendar-check" class="w-4 h-4"></i>
+          <span id="label-cart-btn" class="hidden sm:inline">預約清單</span>
+          <span id="cart-count-badge" class="bg-spa-gold text-white text-[11px] font-bold px-1.5 py-0.5 rounded-full min-w-[20px] text-center leading-none">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== CUSTOMER VIEW ==================== -->
+  <main id="view-customer" class="flex-1">
+    <!-- Hero Section -->
+    <section class="max-w-6xl mx-auto px-4 sm:px-6 pt-4"><div class="relative overflow-hidden bg-spa-ink rounded-[2rem] shadow-xl border border-spa-stone/70">
+      <div class="absolute inset-0">
+        <img src="images/hero.jpg" alt="MISS THỦY SPA GREEN SPACE Interior" class="w-full h-full object-cover opacity-80" />
+        <div class="absolute inset-0 bg-gradient-to-r from-[#0F353C]/85 via-[#18525C]/56 to-[#0F353C]/18"></div>
+      </div>
+      <div class="relative max-w-6xl mx-auto px-4 sm:px-6 py-12 sm:py-20 text-white">
+        <div class="max-w-2xl">
+          <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/15 backdrop-blur-sm border border-white/25 text-xs font-medium mb-4">
+            <i data-lucide="map-pin" class="w-3.5 h-3.5 text-amber-300"></i>
+            <span id="hero-location-badge">Grand World, 59, Phú Quốc, An Giang 92420越南</span>
+          </div>
+          <h1 id="hero-title" class="font-display text-3xl sm:text-5xl font-bold tracking-tight leading-tight mb-3">
+            富國島越式洗髮・精油芳療線上預約
+          </h1>
+          <p id="hero-subtitle" class="text-sm sm:text-base text-white/90 leading-relaxed mb-6">
+            位於富國島 Grand World 的靜謐植萃空間。線上自由挑選服務項目、確認分鐘數與透明價格，即時送出預約並透過 WhatsApp 迅速確認。
+          </p>
+          <div class="flex flex-wrap items-center gap-2.5 sm:gap-3">
+            <button id="btn-hero-book" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-spa-gold hover:bg-amber-600 text-white font-semibold text-sm shadow-lg transition">
+              <i data-lucide="sparkles" class="w-4 h-4"></i>
+              <span id="hero-cta-book">挑選服務項目</span>
+            </button>
+            <a id="hero-whatsapp-link" href="https://wa.me/84982684906" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-white/15 hover:bg-white/25 backdrop-blur-sm border border-white/30 text-white font-medium text-sm transition">
+              <i data-lucide="message-circle" class="w-4 h-4 text-emerald-300"></i>
+              <span>WhatsApp</span>
+            </a>
+            <a id="hero-maps-link" href="https://maps.app.goo.gl/T8w5sdeRZaCmLZa7A" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-full bg-white/12 hover:bg-white/22 backdrop-blur-sm border border-white/25 text-white font-medium text-xs sm:text-sm transition">
+              <i data-lucide="navigation" class="w-3.5 h-3.5 text-amber-200"></i>
+              <span>Google Maps</span>
+            </a>
+            <div class="inline-flex items-center gap-1.5 text-xs text-white/90 px-2">
+              <i data-lucide="clock" class="w-3.5 h-3.5 text-emerald-200"></i>
+              <span id="hero-hours">10:00 – 24:00</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div></section>
+
+    <!-- Highlight Gallery Strip -->
+    <section class="max-w-6xl mx-auto px-4 sm:px-6 mt-5 relative z-10 mb-8">
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div class="botanical-card rounded-2xl p-3.5 flex items-center gap-3.5 transition hover:border-spa-sage/50">
+          <img src="images/hairwash.jpg" alt="越式草本洗髮" class="w-24 h-20 rounded-xl object-cover shrink-0" />
+          <div class="min-w-0">
+            <div id="feat-1-title" class="font-bold text-sm text-spa-ink truncate">招牌越式草本洗髮</div>
+            <div id="feat-1-desc" class="text-xs text-spa-muted mt-0.5 line-clamp-2">香茅柚皮溫水舒壓、肩頸放鬆、頭部穴道深層按摩。</div>
+            <button data-jump-cat="hair" class="jump-cat-btn text-xs font-semibold text-spa-sage hover:underline mt-1 inline-flex items-center gap-1">
+              <span id="feat-view-btn-1">查看項目</span>
+              <i data-lucide="arrow-right" class="w-3 h-3"></i>
+            </button>
+          </div>
+        </div>
+        <div class="botanical-card rounded-2xl p-3.5 flex items-center gap-3.5 transition hover:border-spa-sage/50">
+          <img src="images/hotstone.jpg" alt="精油熱石芳療" class="w-24 h-20 rounded-xl object-cover shrink-0" />
+          <div class="min-w-0">
+            <div id="feat-2-title" class="font-bold text-sm text-spa-ink truncate">熱石精油全身芳療</div>
+            <div id="feat-2-desc" class="text-xs text-spa-muted mt-0.5 line-clamp-2">天然玄武岩溫熱能量搭配純精油推拿，徹底釋放旅途疲勞。</div>
+            <button data-jump-cat="hotstone" class="jump-cat-btn text-xs font-semibold text-spa-sage hover:underline mt-1 inline-flex items-center gap-1">
+              <span id="feat-view-btn-2">查看項目</span>
+              <i data-lucide="arrow-right" class="w-3 h-3"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Services Menu Section -->
+    <section id="section-menu" class="max-w-6xl mx-auto px-4 sm:px-6 pb-28 sm:pb-16">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-5">
+        <div>
+          <h2 id="menu-heading" class="font-display text-2xl sm:text-3xl font-bold text-spa-ink">服務項目與價目表</h2>
+          <p id="menu-subheading" class="text-xs sm:text-sm text-spa-muted mt-0.5">點擊項目加入預約單（目前顯示為示範參考價，商家可於後台隨時修改）。</p>
+        </div>
+        <div class="flex items-center gap-2 text-xs">
+          <label class="inline-flex items-center gap-1.5 cursor-pointer bg-white border border-spa-stone px-3 py-1.5 rounded-full">
+            <input id="toggle-twd" type="checkbox" class="accent-spa-sage rounded" checked />
+            <span id="label-show-twd" class="text-spa-ink font-medium">顯示約略台幣 (TWD)</span>
+          </label>
+        </div>
+      </div>
+
+      <!-- Category Tabs -->
+      <div id="category-tabs" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-2 mb-5">
+        <!-- Rendered by JS -->
+      </div>
+
+      <!-- Services Grid -->
+      <div id="services-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+        <!-- Rendered by JS -->
+      </div>
+    </section>
+
+    <!-- Store Info Footer -->
+    <footer class="bg-spa-sand/70 border-t border-spa-stone mt-auto">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 py-8 grid grid-cols-1 sm:grid-cols-3 gap-6 text-sm">
+        <div>
+          <div id="footer-store-name" class="font-display font-bold text-lg text-spa-ink mb-2">MISS THỦY SPA GREEN SPACE</div>
+          <p id="footer-address" class="text-spa-muted text-xs leading-relaxed">Grand World, 59, Phú Quốc, An Giang 92420越南</p>
+          <a href="https://maps.app.goo.gl/T8w5sdeRZaCmLZa7A" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-xs font-semibold text-spa-sage hover:underline mt-2"><i data-lucide="map-pin" class="w-3.5 h-3.5"></i>Google Maps</a>
+        </div>
+        <div class="text-xs space-y-1.5 text-spa-muted">
+          <div class="font-semibold text-spa-ink text-sm mb-1" id="footer-contact-title">聯絡方式</div>
+          <div class="flex items-center gap-2"><i data-lucide="phone" class="w-3.5 h-3.5 text-spa-sage"></i><span id="footer-phone">+84 982 684 906</span></div>
+          <div id="footer-email-row" class="flex items-center gap-2 hidden"><i data-lucide="mail" class="w-3.5 h-3.5 text-spa-sage"></i><span id="footer-email"></span></div>
+          <div class="flex items-center gap-2"><i data-lucide="clock" class="w-3.5 h-3.5 text-spa-sage"></i><span id="footer-hours">10:00 – 24:00</span></div>
+        </div>
+        <div class="text-xs space-y-2">
+          <div class="font-semibold text-spa-ink text-sm" id="footer-notice-title">預約須知</div>
+          <p id="footer-notice-text" class="text-spa-muted leading-relaxed">送出預約後，店家將透過 WhatsApp 或您留下的聯絡方式確認時段；本店支援到店現金付款。</p>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Sticky Bottom Booking Bar (Visible when cart has items) -->
+    <div id="sticky-cart-bar" class="fixed bottom-4 left-4 right-4 z-30 hidden">
+      <div class="max-w-xl mx-auto bg-spa-ink text-white rounded-2xl shadow-2xl px-4 py-3 flex items-center justify-between gap-3 border border-white/10">
+        <div class="min-w-0">
+          <div class="flex items-center gap-2 text-xs text-white/75">
+            <span id="sticky-items-count">0 項服務</span>
+            <span>·</span>
+            <span id="sticky-total-min">0 分鐘</span>
+          </div>
+          <div id="sticky-total-price" class="font-bold text-base text-amber-300 truncate">0 ₫</div>
+        </div>
+        <button id="btn-sticky-checkout" class="shrink-0 inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-spa-gold hover:bg-amber-600 text-white font-semibold text-sm transition">
+          <span id="label-sticky-cta">前往填寫預約</span>
+          <i data-lucide="arrow-right" class="w-4 h-4"></i>
+        </button>
+      </div>
+    </div>
+  </main>
+
+  <!-- ==================== ADMIN VIEW ==================== -->
+  <main id="view-admin" class="flex-1 hidden max-w-6xl w-full mx-auto px-4 sm:px-6 py-6">
+    <!-- Admin Login Gate -->
+    <div id="admin-lock-screen" class="max-w-sm mx-auto my-10 bg-white rounded-2xl border border-spa-stone p-6 shadow-sm text-center">
+      <div class="w-12 h-12 rounded-full bg-spa-sage/10 text-spa-sage flex items-center justify-center mx-auto mb-3">
+        <i data-lucide="lock" class="w-6 h-6"></i>
+      </div>
+      <h2 id="adm-lock-title" class="text-lg font-bold text-spa-ink mb-1">商家後台登入</h2>
+      <p id="adm-lock-sub" class="text-xs text-spa-muted mb-4">請輸入後台管理 PIN 碼（預設密碼：8888）</p>
+      <form id="form-admin-login" class="space-y-3">
+        <input id="input-admin-pin" type="password" inputmode="numeric" maxlength="10" placeholder="輸入 PIN 碼" class="w-full text-center tracking-widest text-lg px-4 py-2.5 rounded-xl border border-spa-stone focus:outline-none focus:ring-2 focus:ring-spa-sage/40 focus:border-spa-sage" />
+        <button type="submit" class="w-full py-2.5 rounded-xl bg-spa-sage hover:bg-spa-sageDark text-white font-semibold text-sm transition" id="adm-lock-submit">進入後台管理</button>
+        <button type="button" id="btn-back-to-shop-from-lock" class="w-full py-2 text-xs text-spa-muted hover:text-spa-ink">返回客人預約畫面</button>
+      </form>
+    </div>
+
+    <!-- Admin Workspace -->
+    <div id="admin-workspace" class="hidden space-y-5">
+      <!-- Header Row -->
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <h1 class="text-xl sm:text-2xl font-bold text-spa-ink flex items-center gap-2">
+            <i data-lucide="layout-dashboard" class="w-5 h-5 text-spa-sage"></i>
+            <span id="adm-title">MISS THỦY SPA GREEN SPACE 商家後台</span>
+          </h1>
+          <div class="flex flex-wrap items-center gap-2 mt-1 text-xs text-spa-muted">
+            <span id="sync-status-badge" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-amber-50 text-amber-800 border border-amber-200">
+              <span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span>
+              <span>本機預覽模式（尚未串接 Google 試算表）</span>
+            </span>
+          </div>
+        </div>
+        <div class="flex items-center gap-2">
+          <button id="btn-admin-push-all" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold transition">
+            <i data-lucide="cloud-upload" class="w-3.5 h-3.5"></i>
+            <span id="adm-btn-push-all">一鍵上傳價目表至雲端</span>
+          </button>
+          <button id="btn-admin-refresh-sync" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-spa-stone bg-white hover:bg-spa-sand text-xs font-medium transition">
+            <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
+            <span id="adm-btn-sync">同步雲端訂單</span>
+          </button>
+          <button id="btn-admin-logout" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-spa-stone bg-white hover:bg-rose-50 hover:text-rose-700 hover:border-rose-200 text-xs font-medium transition">
+            <i data-lucide="log-out" class="w-3.5 h-3.5"></i>
+            <span id="adm-btn-logout">鎖定返回</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Cloud Diagnostic Banner (hidden unless warning/error) -->
+      <div id="cloud-diag-banner" class="hidden rounded-2xl border border-amber-300 bg-amber-50 px-4 py-3 text-xs text-amber-900 flex flex-wrap items-center justify-between gap-2">
+        <div id="cloud-diag-text" class="leading-relaxed"></div>
+        <button id="btn-diag-goto-setup" class="px-3 py-1 rounded-lg bg-amber-600 hover:bg-amber-700 text-white font-semibold shrink-0">前往查看</button>
+      </div>
+
+      <!-- Admin Navigation Tabs -->
+      <div class="flex items-center gap-1.5 border-b border-spa-stone overflow-x-auto no-scrollbar">
+        <button data-admin-tab="orders" class="admin-tab-btn px-4 py-2.5 text-sm font-semibold border-b-2 transition whitespace-nowrap flex items-center gap-1.5">
+          <i data-lucide="clipboard-list" class="w-4 h-4"></i>
+          <span id="adm-tab-lbl-orders">預約訂單管理</span>
+        </button>
+        <button data-admin-tab="services" class="admin-tab-btn px-4 py-2.5 text-sm font-semibold border-b-2 transition whitespace-nowrap flex items-center gap-1.5">
+          <i data-lucide="list-plus" class="w-4 h-4"></i>
+          <span id="adm-tab-lbl-services">項目與價格設定</span>
+        </button>
+        <button data-admin-tab="setup" class="admin-tab-btn px-4 py-2.5 text-sm font-semibold border-b-2 transition whitespace-nowrap flex items-center gap-1.5">
+          <i data-lucide="cloud-cog" class="w-4 h-4"></i>
+          <span id="adm-tab-lbl-setup">GitHub & Google 串接設定</span>
+        </button>
+      </div>
+
+      <!-- TAB 1: Orders -->
+      <div id="admin-tab-orders" class="space-y-4">
+        <!-- KPI Row -->
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+          <div class="bg-white rounded-2xl border border-spa-stone p-4">
+            <div id="adm-kpi-lbl-today" class="text-xs text-spa-muted mb-1">今日預約筆數</div>
+            <div id="kpi-today" class="text-2xl font-bold text-spa-ink">0</div>
+          </div>
+          <div class="bg-white rounded-2xl border border-spa-stone p-4">
+            <div id="adm-kpi-lbl-pending" class="text-xs text-spa-muted mb-1">待確認新訂單</div>
+            <div id="kpi-pending" class="text-2xl font-bold text-amber-600">0</div>
+          </div>
+          <div class="bg-white rounded-2xl border border-spa-stone p-4">
+            <div id="adm-kpi-lbl-confirmed" class="text-xs text-spa-muted mb-1">已確認 / 待服務</div>
+            <div id="kpi-confirmed" class="text-2xl font-bold text-spa-sage">0</div>
+          </div>
+          <div class="bg-white rounded-2xl border border-spa-stone p-4">
+            <div id="adm-kpi-lbl-revenue" class="text-xs text-spa-muted mb-1">有效預估營收</div>
+            <div id="kpi-revenue" class="text-xl sm:text-2xl font-bold text-spa-ink truncate">0 ₫</div>
+          </div>
+        </div>
+
+        <!-- Filters & Export -->
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+          <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar" id="order-status-filters">
+            <button data-status="all" class="order-filter-btn px-3 py-1.5 rounded-full text-xs font-medium border transition whitespace-nowrap">全部</button>
+            <button data-status="pending" class="order-filter-btn px-3 py-1.5 rounded-full text-xs font-medium border transition whitespace-nowrap">待確認</button>
+            <button data-status="confirmed" class="order-filter-btn px-3 py-1.5 rounded-full text-xs font-medium border transition whitespace-nowrap">已確認</button>
+            <button data-status="completed" class="order-filter-btn px-3 py-1.5 rounded-full text-xs font-medium border transition whitespace-nowrap">已完成</button>
+            <button data-status="cancelled" class="order-filter-btn px-3 py-1.5 rounded-full text-xs font-medium border transition whitespace-nowrap">已取消</button>
+          </div>
+          <div class="flex items-center gap-2">
+            <div class="relative flex-1 md:w-56">
+              <i data-lucide="search" class="w-4 h-4 text-spa-muted absolute left-3 top-1/2 -translate-y-1/2"></i>
+              <input id="input-order-search" type="text" placeholder="搜尋姓名、電話、單號..." class="w-full pl-9 pr-3 py-1.5 rounded-xl border border-spa-stone bg-white text-xs focus:outline-none focus:ring-2 focus:ring-spa-sage/30" />
+            </div>
+            <button id="btn-export-csv" class="shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-spa-sage hover:bg-spa-sageDark text-white text-xs font-medium transition">
+              <i data-lucide="download" class="w-3.5 h-3.5"></i>
+              <span id="adm-btn-export">匯出 CSV</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Orders List -->
+        <div id="admin-orders-list" class="space-y-3">
+          <!-- Rendered by JS -->
+        </div>
+      </div>
+
+      <!-- TAB 2: Services Menu Management -->
+      <div id="admin-tab-services" class="hidden space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <p id="adm-svc-hint" class="text-xs sm:text-sm text-spa-muted">在此新增或修改服務名稱、分鐘數、價格後，前端預約頁面會立即同步更新。</p>
+          <button id="btn-open-service-modal" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-spa-sage hover:bg-spa-sageDark text-white text-xs sm:text-sm font-semibold transition">
+            <i data-lucide="plus" class="w-4 h-4"></i>
+            <span id="adm-btn-add-svc">新增服務項目</span>
+          </button>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-spa-stone overflow-hidden">
+          <div class="overflow-x-auto">
+            <table class="w-full text-left text-xs sm:text-sm min-w-[680px]">
+              <thead class="bg-spa-sand/70 text-spa-muted text-xs border-b border-spa-stone">
+                <tr>
+                  <th id="adm-th-order" class="px-3 py-3 font-semibold w-24">順序</th>
+                  <th id="adm-th-svc" class="px-4 py-3 font-semibold">服務項目</th>
+                  <th id="adm-th-cat" class="px-3 py-3 font-semibold">分類</th>
+                  <th id="adm-th-min" class="px-3 py-3 font-semibold">分鐘數</th>
+                  <th id="adm-th-price" class="px-3 py-3 font-semibold">價格 (VND)</th>
+                  <th id="adm-th-status" class="px-3 py-3 font-semibold">狀態</th>
+                  <th id="adm-th-action" class="px-4 py-3 font-semibold text-right">操作</th>
+                </tr>
+              </thead>
+              <tbody id="admin-services-tbody" class="divide-y divide-spa-stone/60">
+                <!-- Rendered by JS -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 3: GitHub & Google Sheets Setup -->
+      <div id="admin-tab-setup" class="hidden space-y-5">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+          <!-- Store Basic Settings -->
+          <div class="bg-white rounded-2xl border border-spa-stone p-5 space-y-3">
+            <h3 class="font-bold text-base text-spa-ink flex items-center gap-2">
+              <i data-lucide="store" class="w-4 h-4 text-spa-sage"></i>
+              <span id="adm-set-store-title">店家基本資訊</span>
+            </h3>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+              <div>
+                <label id="adm-lbl-store-name" class="block text-spa-muted mb-1">店家名稱</label>
+                <input id="set-store-name" type="text" class="w-full px-3 py-2 rounded-xl border border-spa-stone" />
+              </div>
+              <div>
+                <label id="adm-lbl-hours" class="block text-spa-muted mb-1">營業時間</label>
+                <input id="set-hours" type="text" class="w-full px-3 py-2 rounded-xl border border-spa-stone" />
+              </div>
+              <div class="sm:col-span-2">
+                <label id="adm-lbl-address" class="block text-spa-muted mb-1">店家地址（顯示於 Google 地圖說明）</label>
+                <input id="set-address" type="text" class="w-full px-3 py-2 rounded-xl border border-spa-stone" />
+              </div>
+              <div>
+                <label id="adm-lbl-phone" class="block text-spa-muted mb-1">WhatsApp / 電話（含國碼）</label>
+                <input id="set-phone" type="text" class="w-full px-3 py-2 rounded-xl border border-spa-stone" />
+              </div>
+              <div>
+                <label id="adm-lbl-email" class="block text-spa-muted mb-1">聯絡信箱</label>
+                <input id="set-email" type="email" class="w-full px-3 py-2 rounded-xl border border-spa-stone" />
+              </div>
+              <div>
+                <label id="adm-lbl-fx" class="block text-spa-muted mb-1">匯率參考（1 TWD = ? VND）</label>
+                <input id="set-fx-rate" type="number" min="100" step="10" class="w-full px-3 py-2 rounded-xl border border-spa-stone" />
+              </div>
+              <div>
+                <label id="adm-lbl-pin" class="block text-spa-muted mb-1">後台登入 PIN 碼</label>
+                <input id="set-admin-pin" type="text" maxlength="10" class="w-full px-3 py-2 rounded-xl border border-spa-stone" />
+              </div>
+            </div>
+            <button id="btn-save-settings" class="w-full py-2.5 rounded-xl bg-spa-sage hover:bg-spa-sageDark text-white text-xs sm:text-sm font-semibold transition">儲存店家設定</button>
+          </div>
+
+          <!-- Google Sheets Free Backend Integration -->
+          <div class="bg-white rounded-2xl border border-spa-stone p-5 space-y-3">
+            <h3 class="font-bold text-base text-spa-ink flex items-center gap-2">
+              <i data-lucide="sheet" class="w-4 h-4 text-emerald-600"></i>
+              <span id="adm-gas-title">免費雲端後台串接（Google 試算表）</span>
+            </h3>
+            <p id="adm-gas-desc" class="text-xs text-spa-muted leading-relaxed">
+              GitHub Pages 本身為靜態網頁。貼上免費的 <strong>Google Apps Script 網頁應用程式網址</strong> 後，所有從客人手機送出的預約單，都會即時寫入您的 Google 試算表並同步顯示在這個後台。
+            </p>
+            <div>
+              <label class="block text-xs text-spa-muted mb-1">Google Apps Script Web App URL</label>
+              <input id="set-gas-url" type="url" placeholder="https://script.google.com/macros/s/....../exec" class="w-full px-3 py-2 rounded-xl border border-spa-stone text-xs" />
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <button id="btn-save-gas-url" class="flex-1 py-2 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold transition">儲存並啟用串接</button>
+              <button id="btn-copy-gas-code" class="flex-1 py-2 px-3 rounded-xl border border-spa-stone bg-spa-sand hover:bg-spa-stone/70 text-spa-ink text-xs font-semibold transition inline-flex items-center justify-center gap-1.5">
+                <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                <span id="adm-btn-copy-gas">複製 Apps Script 程式碼</span>
+              </button>
+            </div>
+            <div id="adm-gas-steps-box" class="bg-spa-cream rounded-xl border border-spa-stone p-3 text-[11px] text-spa-muted space-y-1">
+              <div id="adm-gas-steps-title" class="font-semibold text-spa-ink">3 分鐘啟用步驟：</div>
+              <div id="adm-gas-step-1">1. 新增一份空白 Google 試算表，點選「擴充功能 → Apps Script」。</div>
+              <div id="adm-gas-step-2">2. 點擊上方「複製 Apps Script 程式碼」並貼上取代原有內容後儲存。</div>
+              <div id="adm-gas-step-3">3. 點選「部署 → 新增部署作業 → 網頁應用程式」，誰可以存取選「所有人」，複製產生的 URL 貼回上方欄位即可。</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- GitHub Pages & Google Maps Guide -->
+        <div class="bg-white rounded-2xl border border-spa-stone p-5">
+          <h3 class="font-bold text-base text-spa-ink flex items-center gap-2 mb-3">
+            <i data-lucide="globe" class="w-4 h-4 text-spa-gold"></i>
+            <span id="adm-guide-title">上架至 GitHub Pages 與 Google 地圖教學</span>
+          </h3>
+          <div class="grid grid-cols-1 md:grid-cols-4 gap-3 text-xs">
+            <div class="p-3.5 rounded-xl bg-spa-cream border border-spa-stone/80">
+              <div id="adm-gh-1-t" class="font-bold text-spa-sage mb-1">步驟 1：建立倉庫</div>
+              <p id="adm-gh-1-d" class="text-spa-muted leading-relaxed">登入 GitHub，按 New 建立公開（Public）Repository，例如命名為 ms-thuy-spa-booking。</p>
+            </div>
+            <div class="p-3.5 rounded-xl bg-spa-cream border border-spa-stone/80">
+              <div id="adm-gh-2-t" class="font-bold text-spa-sage mb-1">步驟 2：上傳網頁</div>
+              <p id="adm-gh-2-d" class="text-spa-muted leading-relaxed">將下載的 index.html 直接上傳（Add file → Upload files）並按 Commit changes。</p>
+            </div>
+            <div class="p-3.5 rounded-xl bg-spa-cream border border-spa-stone/80">
+              <div id="adm-gh-3-t" class="font-bold text-spa-sage mb-1">步驟 3：開啟網址</div>
+              <p id="adm-gh-3-d" class="text-spa-muted leading-relaxed">進入 Settings → Pages，Branch 選 main 並 Save。約 1 分鐘後即可獲得您的專屬免費 HTTPS 網址。</p>
+            </div>
+            <div class="p-3.5 rounded-xl bg-spa-cream border border-spa-stone/80">
+              <div id="adm-gh-4-t" class="font-bold text-spa-sage mb-1">步驟 4：綁定地圖</div>
+              <p id="adm-gh-4-d" class="text-spa-muted leading-relaxed">前往「Google 商家檔案」，點選「預訂」或「編輯商家資訊 → 網站」，貼上 GitHub Pages 網址即可讓客人直接預約。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- ==================== BOOKING CART DRAWER ==================== -->
+  <div id="drawer-cart" class="fixed inset-0 z-50 hidden">
+    <div id="drawer-cart-backdrop" class="absolute inset-0 bg-black/45 backdrop-blur-[2px]"></div>
+    <div class="absolute right-0 top-0 bottom-0 w-full max-w-md bg-white shadow-2xl flex flex-col animate-slide-right">
+      <!-- Header -->
+      <div class="px-5 py-4 border-b border-spa-stone flex items-center justify-between bg-spa-cream">
+        <div>
+          <h2 id="cart-drawer-title" class="font-bold text-base text-spa-ink">確認預約內容</h2>
+          <p id="cart-drawer-sub" class="text-xs text-spa-muted">填寫預約時間與聯絡方式即可送出</p>
+        </div>
+        <button id="btn-close-cart" class="p-1.5 rounded-full hover:bg-spa-sand text-spa-muted transition">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <!-- Body -->
+      <div class="flex-1 overflow-y-auto p-5 space-y-5">
+        <!-- Empty state -->
+        <div id="cart-empty-state" class="text-center py-12 hidden">
+          <i data-lucide="calendar-x" class="w-10 h-10 text-spa-stone mx-auto mb-2"></i>
+          <p id="cart-empty-text" class="text-sm text-spa-muted">尚未選擇任何服務項目</p>
+          <button id="btn-cart-browse" class="mt-3 px-4 py-2 rounded-full bg-spa-sage text-white text-xs font-semibold">瀏覽價目表</button>
+        </div>
+
+        <!-- Cart Items -->
+        <div id="cart-items-section" class="space-y-4">
+          <div id="cart-items-list" class="space-y-2.5">
+            <!-- Rendered by JS -->
+          </div>
+
+          <div class="bg-spa-cream rounded-xl p-3.5 border border-spa-stone flex items-center justify-between text-sm">
+            <div>
+              <div id="cart-summary-label" class="text-xs text-spa-muted">預估總時長與金額（單人 × 人數）</div>
+              <div id="cart-summary-duration" class="font-semibold text-spa-ink mt-0.5">0 分鐘</div>
+            </div>
+            <div class="text-right">
+              <div id="cart-summary-total" class="font-bold text-lg text-spa-sage">0 ₫</div>
+              <div id="cart-summary-twd" class="text-[11px] text-spa-muted"></div>
+            </div>
+          </div>
+
+          <!-- Booking Form -->
+          <form id="form-booking" class="space-y-3.5 pt-1">
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label id="lbl-book-date" class="block text-xs font-semibold text-spa-ink mb-1">預約日期 *</label>
+                <input id="book-date" type="date" required class="w-full px-3 py-2 rounded-xl border border-spa-stone text-sm focus:outline-none focus:ring-2 focus:ring-spa-sage/30" />
+              </div>
+              <div>
+                <label id="lbl-book-time" class="block text-xs font-semibold text-spa-ink mb-1">預約時段 *</label>
+                <select id="book-time" required class="w-full px-3 py-2 rounded-xl border border-spa-stone text-sm bg-white focus:outline-none focus:ring-2 focus:ring-spa-sage/30"></select>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label id="lbl-book-guests" class="block text-xs font-semibold text-spa-ink mb-1">預約人數 *</label>
+                <select id="book-guests" class="w-full px-3 py-2 rounded-xl border border-spa-stone text-sm bg-white">
+                  <option value="1">1 位</option>
+                  <option value="2">2 位</option>
+                  <option value="3">3 位</option>
+                  <option value="4">4 位</option>
+                  <option value="5">5 位</option>
+                  <option value="6">6 位以上（請備註）</option>
+                </select>
+              </div>
+              <div>
+                <label id="lbl-book-pref" class="block text-xs font-semibold text-spa-ink mb-1">師父偏好</label>
+                <select id="book-therapist-pref" class="w-full px-3 py-2 rounded-xl border border-spa-stone text-sm bg-white">
+                  <option value="不指定">不指定</option>
+                  <option value="女師父">女師父</option>
+                  <option value="男師父">男師父</option>
+                </select>
+              </div>
+            </div>
+
+            <div>
+              <label id="lbl-book-name" class="block text-xs font-semibold text-spa-ink mb-1">您的姓名 *</label>
+              <input id="book-name" type="text" required placeholder="例如：陳小姐 / Alex" class="w-full px-3 py-2 rounded-xl border border-spa-stone text-sm focus:outline-none focus:ring-2 focus:ring-spa-sage/30" />
+            </div>
+
+            <div>
+              <label id="lbl-book-phone" class="block text-xs font-semibold text-spa-ink mb-1">電話 / WhatsApp / LINE ID *</label>
+              <input id="book-phone" type="text" required placeholder="例如：+886 912 345 678 或 +84..." class="w-full px-3 py-2 rounded-xl border border-spa-stone text-sm focus:outline-none focus:ring-2 focus:ring-spa-sage/30" />
+            </div>
+
+            <div>
+              <label id="lbl-book-email" class="block text-xs font-semibold text-spa-ink mb-1">Email（選填）</label>
+              <input id="book-email" type="email" placeholder="name@example.com" class="w-full px-3 py-2 rounded-xl border border-spa-stone text-sm focus:outline-none focus:ring-2 focus:ring-spa-sage/30" />
+            </div>
+
+            <div>
+              <label id="lbl-book-note" class="block text-xs font-semibold text-spa-ink mb-1">備註需求（選填）</label>
+              <textarea id="book-note" rows="2" placeholder="力道偏好（輕/中/重）、敏感部位、飯店名稱等..." class="w-full px-3 py-2 rounded-xl border border-spa-stone text-sm focus:outline-none focus:ring-2 focus:ring-spa-sage/30"></textarea>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <!-- Footer -->
+      <div id="cart-footer" class="p-4 border-t border-spa-stone bg-white">
+        <button id="btn-submit-booking" type="submit" form="form-booking" class="w-full py-3 rounded-xl bg-spa-sage hover:bg-spa-sageDark text-white font-bold text-sm shadow-md transition flex items-center justify-center gap-2">
+          <i data-lucide="check-circle-2" class="w-4 h-4"></i>
+          <span id="lbl-submit-booking">送出預約申請</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== ORDER CONFIRMATION MODAL ==================== -->
+  <div id="modal-confirm" class="fixed inset-0 z-[60] hidden items-center justify-center p-4 bg-black/50 backdrop-blur-[2px]">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl animate-slide-up text-center">
+      <div class="w-14 h-14 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto mb-3">
+        <i data-lucide="check" class="w-8 h-8"></i>
+      </div>
+      <h3 id="confirm-title" class="text-xl font-bold text-spa-ink mb-1">預約已送出！</h3>
+      <p id="confirm-subtitle" class="text-xs text-spa-muted mb-4">請截圖保存訂單編號，或點下方按鈕透過 WhatsApp 立即通知店家確認。</p>
+      <div id="confirm-summary-box" class="text-left bg-spa-cream rounded-2xl border border-spa-stone p-4 text-xs space-y-1.5 mb-4">
+        <!-- Populated by JS -->
+      </div>
+      <div class="space-y-2.5">
+        <a id="confirm-whatsapp-btn" href="#" target="_blank" rel="noopener noreferrer" class="w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-sm transition flex items-center justify-center gap-2">
+          <i data-lucide="message-circle" class="w-4 h-4"></i>
+          <span id="lbl-confirm-wa">用 WhatsApp 通知店家確認</span>
+        </a>
+        <button id="btn-close-confirm" class="w-full py-2 rounded-xl border border-spa-stone text-spa-ink text-sm font-medium hover:bg-spa-sand transition">完成並返回</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== SERVICE EDIT/ADD MODAL (ADMIN) ==================== -->
+  <div id="modal-service" class="fixed inset-0 z-[60] hidden items-center justify-center p-4 bg-black/50 backdrop-blur-[2px]">
+    <div class="bg-white rounded-2xl max-w-lg w-full p-5 shadow-2xl animate-slide-up max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between mb-4">
+        <h3 id="service-modal-title" class="font-bold text-base text-spa-ink">新增服務項目</h3>
+        <button id="btn-close-service-modal" class="p-1 rounded-full hover:bg-spa-sand text-spa-muted">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <form id="form-service" class="space-y-3 text-xs">
+        <input id="svc-id" type="hidden" />
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label id="adm-svc-lbl-cat" class="block text-spa-muted mb-1">分類 *</label>
+            <select id="svc-category" class="w-full px-3 py-2 rounded-xl border border-spa-stone bg-white">
+              <option value="combo">套餐組合</option>
+              <option value="hair">越式洗髮</option>
+              <option value="body">身體按摩</option>
+              <option value="foot">腳底按摩</option>
+              <option value="hotstone">熱石芳療</option>
+              <option value="nail">美甲護理</option>
+            </select>
+          </div>
+          <div class="flex items-end pb-2">
+            <label class="inline-flex items-center gap-2 cursor-pointer">
+              <input id="svc-popular" type="checkbox" class="accent-spa-gold w-4 h-4 rounded" />
+              <span id="adm-svc-lbl-pop" class="font-medium text-spa-ink">標記為「人氣推薦」</span>
+            </label>
+          </div>
+        </div>
+        <div class="bg-spa-cream rounded-xl border border-spa-stone p-3 space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <label id="adm-svc-lbl-variants" class="font-semibold text-spa-ink">時長與價格選項（可設多組）*</label>
+            <button type="button" id="btn-add-variant-row" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-spa-sage hover:bg-spa-sageDark text-white text-[11px] font-semibold transition">
+              <i data-lucide="plus" class="w-3 h-3"></i>
+              <span id="adm-btn-add-var">新增時長</span>
+            </button>
+          </div>
+          <div id="svc-variants-list" class="space-y-2"></div>
+        </div>
+        <div>
+          <label id="adm-svc-lbl-nzh" class="block text-spa-muted mb-1">名稱（繁體中文）*</label>
+          <input id="svc-name-zh" type="text" required placeholder="例如：皇家越式草本洗髮" class="w-full px-3 py-2 rounded-xl border border-spa-stone" />
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label id="adm-svc-lbl-nen" class="block text-spa-muted mb-1">名稱（English）</label>
+            <input id="svc-name-en" type="text" placeholder="Royal Vietnamese Hair Wash" class="w-full px-3 py-2 rounded-xl border border-spa-stone" />
+          </div>
+          <div>
+            <label id="adm-svc-lbl-nvi" class="block text-spa-muted mb-1">名稱（Tiếng Việt）</label>
+            <input id="svc-name-vi" type="text" placeholder="Gội đầu dưỡng sinh Hoàng gia" class="w-full px-3 py-2 rounded-xl border border-spa-stone" />
+          </div>
+        </div>
+        <div class="bg-spa-cream rounded-xl border border-spa-stone p-3 space-y-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <label id="adm-svc-lbl-photo" class="font-semibold text-spa-ink">項目照片（可自行上傳或貼網址）</label>
+            <button type="button" id="btn-reset-svc-photo" class="text-[11px] text-spa-muted hover:text-spa-ink underline">重設預設圖</button>
+          </div>
+          <div class="flex items-center gap-3">
+            <img id="svc-photo-preview" src="" alt="Preview" class="w-20 h-16 rounded-xl object-cover border border-spa-stone bg-spa-sand shrink-0" />
+            <div class="flex-1 space-y-1.5 min-w-0">
+              <input id="svc-image-url" type="text" placeholder="貼上圖片網址（https://...）或點下方上傳" class="w-full px-2.5 py-1.5 rounded-lg border border-spa-stone bg-white text-[11px]" />
+              <div class="flex flex-wrap items-center gap-1.5">
+                <label class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-spa-sage hover:bg-spa-sageDark text-white text-[11px] font-semibold cursor-pointer transition">
+                  <i data-lucide="upload" class="w-3 h-3"></i>
+                  <span id="adm-btn-upload-photo">上傳照片</span>
+                  <input id="svc-photo-file" type="file" accept="image/*" class="hidden" />
+                </label>
+                <span id="adm-photo-hint" class="text-[10px] text-spa-muted">自動壓縮以利同步雲端</span>
+              </div>
+            </div>
+          </div>
+          <div id="svc-photo-presets" class="flex flex-wrap gap-1.5 pt-0.5"></div>
+        </div>
+        <div>
+          <label id="adm-svc-lbl-dzh" class="block text-spa-muted mb-1">服務說明（繁體中文）</label>
+          <textarea id="svc-desc-zh" rows="2" placeholder="簡述服務內容、流程或特色..." class="w-full px-3 py-2 rounded-xl border border-spa-stone"></textarea>
+        </div>
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" id="btn-cancel-service-modal" class="px-4 py-2 rounded-xl border border-spa-stone text-spa-ink font-medium hover:bg-spa-sand">取消</button>
+          <button type="submit" id="adm-btn-save-svc" class="px-4 py-2 rounded-xl bg-spa-sage hover:bg-spa-sageDark text-white font-semibold">儲存項目</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    // ==================== 雲端後台網址設定 ====================
+    // 部署完 Google Apps Script 後，把產生的 https://script.google.com/macros/s/.../exec 網址貼在下方引號內
+    // 這樣每一支客人手機一打開網站，就會自動同步你後台最新的價目表、價格與店家設定！
+    const HARDCODED_GAS_URL = '';
+
+    // ==================== STATE & DEFAULT DATA ====================
+    const STORAGE_KEYS = {
+      settings: 'ms_thuy_spa_settings_v1',
+      services: 'ms_thuy_spa_services_v1',
+      orders: 'ms_thuy_spa_orders_v1',
+    };
+
+    const DEFAULT_SETTINGS = {
+      storeName: 'MISS THỦY SPA GREEN SPACE',
+      address: 'Grand World, 59, Phú Quốc, An Giang 92420越南',
+      phone: '+84 982 684 906',
+      email: '',
+      hours: '10:00 – 24:00',
+      fxVndPerTwd: 790,
+      adminPin: '111278',
+      gasUrl: '',
+    };
+
+    const CATEGORIES = [
+      { id: 'all', zh: '全部項目', en: 'All Services', vi: 'Tất cả' },
+      { id: 'combo', zh: '套餐組合', en: 'Combo Packages', vi: 'Gói Combo' },
+      { id: 'hair', zh: '越式洗髮', en: 'Hair Wash', vi: 'Gội đầu' },
+      { id: 'body', zh: '身體按摩', en: 'Body Massage', vi: 'Massage body' },
+      { id: 'foot', zh: '腳底按摩', en: 'Foot Massage', vi: 'Massage chân' },
+      { id: 'hotstone', zh: '熱石芳療', en: 'Hot Stone', vi: 'Đá nóng' },
+      { id: 'nail', zh: '美甲護理', en: 'Nail Care', vi: 'Làm móng' },
+    ];
+
+    const DEFAULT_SERVICES = [
+      {
+        id: 'svc-1',
+        category: 'hair',
+        name: { zh: '招牌越式草本洗髮', en: 'Signature Vietnamese Hair Wash', vi: 'Gội đầu dưỡng sinh thảo dược' },
+        desc: { zh: '包含臉部清潔、熱敷、肩頸放鬆、香茅柚皮溫水洗髮與吹整。', en: 'Facial cleanse, warm towel, neck & shoulder massage, herbal wash & blow dry.', vi: 'Rửa mặt, chườm ấm, massage cổ vai gáy, gội thảo dược và sấy tóc.' },
+        duration: 60,
+        price: 350000,
+        variants: [
+          { duration: 60, price: 350000 },
+          { duration: 90, price: 490000 }
+        ],
+        popular: true,
+        active: true
+      },
+      {
+        id: 'svc-3',
+        category: 'foot',
+        name: { zh: '足部草本泡腳＋腳底穴道按摩', en: 'Herbal Soak & Foot Reflexology', vi: 'Ngâm chân thảo dược & Massage chân' },
+        desc: { zh: '溫熱海鹽草本足浴，針對足底穴位按壓，舒緩整日步行酸痛。', en: 'Warm herbal foot soak followed by pressure-point reflexology to relieve fatigue.', vi: 'Ngâm chân thảo dược ấm kết hợp bấm huyệt giúp giảm mỏi chân.' },
+        duration: 30,
+        price: 200000,
+        variants: [
+          { duration: 30, price: 200000 },
+          { duration: 60, price: 300000 },
+          { duration: 90, price: 420000 }
+        ],
+        popular: true,
+        active: true
+      },
+      {
+        id: 'svc-5',
+        category: 'body',
+        name: { zh: '越式全身芳香精油按摩', en: 'Aromatherapy Body Massage', vi: 'Massage body tinh dầu thư giãn' },
+        desc: { zh: '可選天然薰衣草或檸檬草精油，柔中帶勁的推拿放鬆全身肌肉。', en: 'Gentle to medium-pressure strokes with natural lavender or lemongrass essential oil.', vi: 'Tinh dầu thiên nhiên kết hợp động tác xoa bóp giúp thư giãn toàn thân.' },
+        duration: 60,
+        price: 400000,
+        variants: [
+          { duration: 60, price: 400000 },
+          { duration: 90, price: 550000 },
+          { duration: 120, price: 700000 }
+        ],
+        popular: true,
+        active: true
+      },
+      {
+        id: 'svc-7',
+        category: 'hotstone',
+        name: { zh: '熱石玄武岩能量全身芳療', en: 'Hot Stone Body Therapy', vi: 'Massage body đá nóng' },
+        desc: { zh: '溫熱火山玄武岩沿著背部經絡滑推，深層暖身並釋放緊繃壓力。', en: 'Smooth heated basalt stones glide along energy lines to melt deep muscle tension.', vi: 'Đá nóng bazan giúp giữ ấm cơ thể và giải tỏa căng cơ sâu.' },
+        duration: 60,
+        price: 480000,
+        variants: [
+          { duration: 60, price: 480000 },
+          { duration: 90, price: 600000 }
+        ],
+        popular: true,
+        active: true
+      },
+      {
+        id: 'svc-8',
+        category: 'nail',
+        name: { zh: '手部基礎修護＋凝膠單色上色', en: 'Basic Manicure & Gel Polish', vi: 'Chăm sóc móng tay & Sơn gel' },
+        desc: { zh: '修剪甲型、去死皮護理、指緣油保養與持久光澤單色凝膠。', en: 'Nail shaping, cuticle care, nourishing oil, and glossy single-color gel polish.', vi: 'Cắt da, tạo form móng, dưỡng viền và sơn gel màu trơn.' },
+        duration: 60,
+        price: 280000,
+        variants: [
+          { duration: 60, price: 280000 }
+        ],
+        popular: false,
+        active: true
+      },
+      {
+        id: 'svc-9',
+        category: 'nail',
+        name: { zh: '足部去角質護理＋凝膠上色', en: 'Spa Pedicure & Gel Polish', vi: 'Chăm sóc móng chân & Sơn gel' },
+        desc: { zh: '足部軟化角質、去死皮修整、保濕敷膜與單色凝膠上色。', en: 'Callus softening, gentle exfoliation, nail care, and lasting gel polish.', vi: 'Chà gót chân, cắt da, dưỡng ẩm và sơn gel bền màu.' },
+        duration: 75,
+        price: 350000,
+        variants: [
+          { duration: 75, price: 350000 }
+        ],
+        popular: false,
+        active: true
+      }
+    ];
+
+
+    // 依據店內最新價目表（MISS THỦY SPA 123.jpg）整理的完整項目與套餐組合
+    // 載入雲端資料時只會「補上缺少的項目」，絕對不會覆蓋你已經在線上修改好的價格！
+    const CATALOG_SERVICES = [
+      {
+        id: 'menu-foot',
+        matchKeys: ['足底按摩', 'foot massage', 'mát xa chân', 'svc-3'],
+        category: 'foot',
+        name: { zh: '泡腳 & 足底按摩', en: 'Foot Massage', vi: 'Mát xa chân' },
+        desc: { zh: '溫熱草本泡腳搭配足底穴道按摩，舒緩步行疲勞。', en: 'Warm herbal foot soak and pressure-point foot reflexology.', vi: 'Ngâm chân thảo dược ấm và mát xa bấm huyệt chân.' },
+        duration: 30,
+        price: 250000,
+        variants: [
+          { duration: 30, price: 250000 },
+          { duration: 45, price: 300000 },
+          { duration: 60, price: 400000 }
+        ],
+        popular: true,
+        active: true
+      },
+      {
+        id: 'menu-body',
+        matchKeys: ['身體&精油按摩', '身體按摩', 'body massage', 'mát xa toàn thân', 'svc-5'],
+        category: 'body',
+        name: { zh: '身體 & 精油按摩', en: 'Body Massage', vi: 'Mát xa toàn thân' },
+        desc: { zh: '全身放鬆推拿搭配芳香精油，釋放緊繃壓力。', en: 'Full body relaxing massage with aromatic essential oil.', vi: 'Mát xa thư giãn toàn thân với tinh dầu thiên nhiên.' },
+        duration: 60,
+        price: 400000,
+        variants: [
+          { duration: 60, price: 400000 },
+          { duration: 90, price: 500000 },
+          { duration: 120, price: 700000 }
+        ],
+        popular: true,
+        active: true
+      },
+      {
+        id: 'menu-hotstone',
+        matchKeys: ['熱石全身按摩', '熱石', 'hot stone', 'đá nóng', 'svc-7'],
+        category: 'hotstone',
+        name: { zh: '熱石全身按摩', en: 'Hot Stone Massage', vi: 'Mát xa bằng đá nóng' },
+        desc: { zh: '溫熱玄武岩搭配經絡推拿，深層暖身放鬆肌肉。', en: 'Heated basalt stones glide along the body to melt deep tension.', vi: 'Đá nóng bazan giúp giữ ấm cơ thể và giải tỏa căng cơ sâu.' },
+        duration: 60,
+        price: 450000,
+        variants: [
+          { duration: 60, price: 450000 },
+          { duration: 90, price: 550000 },
+          { duration: 120, price: 750000 }
+        ],
+        popular: true,
+        active: true
+      },
+      {
+        id: 'menu-head-nape',
+        matchKeys: ['頭部&肩頸', 'head&nape', 'head & nape', 'mát xa đầu, vai và cổ'],
+        category: 'body',
+        name: { zh: '頭部 & 肩頸按摩', en: 'Head & Nape Massage', vi: 'Mát xa đầu, vai và cổ' },
+        desc: { zh: '針對頭部、頸部與肩膀深層舒壓，緩解僵硬與疲勞。', en: 'Targeted massage for scalp, neck, and shoulders to relieve stiffness.', vi: 'Mát xa chuyên sâu vùng đầu, cổ và vai gáy giúp giảm nhức mỏi.' },
+        duration: 30,
+        price: 250000,
+        variants: [
+          { duration: 30, price: 250000 },
+          { duration: 45, price: 300000 },
+          { duration: 60, price: 400000 }
+        ],
+        popular: false,
+        active: true
+      },
+      {
+        id: 'menu-thai',
+        matchKeys: ['泰式古法按摩', '泰式', 'thai massage', 'kiểu thái'],
+        category: 'body',
+        name: { zh: '泰式古法按摩', en: 'Thai Massage', vi: 'Mát xa kiểu Thái' },
+        desc: { zh: '傳統泰式伸展與指壓技法，活絡全身筋骨。', en: 'Traditional Thai stretching and acupressure full-body therapy.', vi: 'Kỹ thuật kéo giãn và ấn huyệt truyền thống kiểu Thái.' },
+        duration: 60,
+        price: 500000,
+        variants: [
+          { duration: 60, price: 500000 },
+          { duration: 90, price: 700000 },
+          { duration: 120, price: 1000000 }
+        ],
+        popular: true,
+        active: true
+      },
+      {
+        id: 'menu-callus',
+        matchKeys: ['磨腳皮', 'callus removal', 'mài gót chân'],
+        category: 'foot',
+        name: { zh: '磨腳皮（足部去硬皮）', en: 'Callus Removal', vi: 'Mài Gót Chân' },
+        desc: { zh: '溫和去除足跟老廢硬皮與粗糙角質，讓雙足柔滑細緻。', en: 'Gentle heel callus and dead skin removal for smooth feet.', vi: 'Loại bỏ da chết và vết chai gót chân giúp gót chân mềm mịn.' },
+        duration: 30,
+        price: 250000,
+        variants: [
+          { duration: 30, price: 250000 }
+        ],
+        popular: false,
+        active: true
+      },
+      {
+        id: 'menu-nail-cateye',
+        matchKeys: ['cat-eye', 'cat - eye', '貓眼'],
+        category: 'nail',
+        name: { zh: '貓眼凝膠美甲', en: 'Cat-Eye Nail Polish', vi: 'Sơn gel mắt mèo' },
+        desc: { zh: '去角質與美甲護理搭配質感貓眼凝膠上色。', en: 'Nail exfoliation & care with glossy cat-eye gel polish.', vi: 'Chăm sóc móng và sơn gel mắt mèo cao cấp.' },
+        duration: 60,
+        price: 450000,
+        variants: [
+          { duration: 60, price: 450000 }
+        ],
+        popular: true,
+        active: true
+      },
+      {
+        id: 'menu-nail-gel',
+        matchKeys: ['gel polish', '凝膠上色', '凝膠單色', 'svc-8'],
+        category: 'nail',
+        name: { zh: '凝膠美甲（單色）', en: 'Gel Polish', vi: 'Sơn gel' },
+        desc: { zh: '基礎甲面修護與持久光澤凝膠上色。', en: 'Nail prep and long-lasting glossy gel polish.', vi: 'Chăm sóc móng và sơn gel bền màu bóng đẹp.' },
+        duration: 60,
+        price: 350000,
+        variants: [
+          { duration: 60, price: 350000 }
+        ],
+        popular: false,
+        active: true
+      },
+      {
+        id: 'menu-nail-hand',
+        matchKeys: ['hand manicure', '手部基礎修護'],
+        category: 'nail',
+        name: { zh: '手部基礎修護', en: 'Hand Manicure', vi: 'Chăm sóc móng tay (Manicure)' },
+        desc: { zh: '手部去角質、修剪甲型與指緣護理。', en: 'Exfoliation, shaping, and cuticle care for hands.', vi: 'Cắt da, tạo form và chăm sóc móng tay.' },
+        duration: 45,
+        price: 200000,
+        variants: [
+          { duration: 45, price: 200000 }
+        ],
+        popular: false,
+        active: true
+      },
+      {
+        id: 'menu-nail-foot',
+        matchKeys: ['foot pedicure', '足部基礎修護', 'svc-9'],
+        category: 'nail',
+        name: { zh: '足部基礎修護', en: 'Foot Pedicure', vi: 'Chăm sóc móng chân (Pedicure)' },
+        desc: { zh: '足部去角質、修剪甲型與基礎保養。', en: 'Exfoliation, shaping, and basic cuticle care for feet.', vi: 'Cắt da, tạo form và chăm sóc móng chân.' },
+        duration: 45,
+        price: 200000,
+        variants: [
+          { duration: 45, price: 200000 }
+        ],
+        popular: false,
+        active: true
+      },
+      // ==================== 套餐組合 (COMBO PACKAGES) ====================
+      {
+        id: 'menu-combo-1',
+        matchKeys: ['洗頭 + 臉部按摩', 'hair wash + facial massage', 'gội đầu + massage mặt'],
+        category: 'combo',
+        name: { zh: '套餐：洗頭 + 臉部按摩', en: 'Combo: Hair Wash + Facial Massage', vi: 'Combo: Gội đầu + Massage mặt' },
+        desc: { zh: '越式舒壓洗頭搭配臉部輕柔按摩，快速恢復清爽精神。', en: 'Refreshing Vietnamese hair wash paired with relaxing facial massage.', vi: 'Gội đầu dưỡng sinh kết hợp massage mặt thư giãn.' },
+        duration: 30,
+        price: 250000,
+        variants: [
+          { duration: 30, price: 250000 }
+        ],
+        popular: false,
+        active: true
+      },
+      {
+        id: 'menu-combo-2',
+        matchKeys: ['洗頭 + 臉部按摩 + 肩頸', 'hair wash + facial massage + neck'],
+        category: 'combo',
+        name: { zh: '套餐：洗頭 + 臉部按摩 + 肩頸', en: 'Combo: Hair Wash + Facial + Neck & Shoulder', vi: 'Combo: Gội đầu + Massage mặt + Vai cổ gáy' },
+        desc: { zh: '60 分鐘完整頭部洗護、臉部舒壓與肩頸放鬆。', en: '60-min package: hair wash, facial massage, and neck & shoulder relief.', vi: 'Gói 60 phút: gội đầu, massage mặt và thư giãn cổ vai gáy.' },
+        duration: 60,
+        price: 400000,
+        variants: [
+          { duration: 60, price: 400000 }
+        ],
+        popular: true,
+        active: true
+      },
+      {
+        id: 'menu-combo-3',
+        matchKeys: ['洗頭 + 足底按摩 + 肩頸', 'hair wash + foot massage + neck'],
+        category: 'combo',
+        name: { zh: '套餐：洗頭 + 足底按摩 + 肩頸', en: 'Combo: Hair Wash + Foot + Neck & Shoulder', vi: 'Combo: Gội đầu + Massage chân + Vai cổ gáy' },
+        desc: { zh: '旅途必選超值組合：越式洗頭、足底穴道按摩與肩頸舒壓。', en: 'Traveler favorite: hair wash, foot reflexology, plus neck & shoulder massage.', vi: 'Gói được yêu thích: gội đầu, massage chân và vai cổ gáy.' },
+        duration: 90,
+        price: 500000,
+        variants: [
+          { duration: 90, price: 500000 },
+          { duration: 120, price: 700000 }
+        ],
+        popular: true,
+        active: true
+      },
+      {
+        id: 'menu-combo-4',
+        matchKeys: ['洗頭 + 全身按摩 + 足底肩頸', 'hair wash + full body'],
+        category: 'combo',
+        name: { zh: '套餐：洗頭 + 全身按摩 + 足底肩頸', en: 'Combo: Hair Wash + Full Body, Foot & Neck', vi: 'Combo: Gội đầu + Massage toàn thân + Chân, vai cổ gáy' },
+        desc: { zh: '一次享受從頭到腳的頂級放鬆：洗頭、全身精油按摩、足底與肩頸。', en: 'Head-to-toe ultimate relaxation: hair wash, full body, foot, and neck & shoulder.', vi: 'Thư giãn trọn gói từ đầu đến chân: gội đầu, massage toàn thân, chân và vai cổ gáy.' },
+        duration: 90,
+        price: 500000,
+        variants: [
+          { duration: 90, price: 500000 },
+          { duration: 120, price: 700000 }
+        ],
+        popular: true,
+        active: true
+      }
+    ];
+
+    // 安全合併：只新增雲端/目前清單中「尚未存在」的項目，完全保留已修改的價格！
+    function mergeMissingCatalogServices(currentList) {
+      const result = Array.isArray(currentList) ? currentList.slice() : [];
+      let addedCount = 0;
+
+      for (const catSvc of CATALOG_SERVICES) {
+        const exists = result.some(existing => {
+          if (existing.id === catSvc.id) return true;
+          const exText = [
+            existing.id || '',
+            (existing.name && existing.name.zh) || '',
+            (existing.name && existing.name.en) || '',
+            (existing.name && existing.name.vi) || ''
+          ].join(' ').toLowerCase();
+          // Strict check for combo packages to avoid colliding combo-1/2/3/4
+          if (catSvc.category === 'combo') {
+            return (existing.name && existing.name.zh === catSvc.name.zh) ||
+                   (existing.name && existing.name.en && existing.name.en.toLowerCase() === catSvc.name.en.toLowerCase());
+          }
+          return (catSvc.matchKeys || []).some(k => exText.includes(String(k).toLowerCase()));
+        });
+
+        if (!exists) {
+          const cleanCopy = {
+            id: catSvc.id,
+            category: catSvc.category,
+            name: Object.assign({}, catSvc.name),
+            desc: Object.assign({}, catSvc.desc),
+            duration: catSvc.duration,
+            price: catSvc.price,
+            variants: catSvc.variants.map(v => ({ duration: v.duration, price: v.price })),
+            popular: !!catSvc.popular,
+            active: true
+          };
+          result.push(cleanCopy);
+          addedCount++;
+        }
+      }
+      return { list: result, addedCount };
+    }
+
+    function todayISO() {
+      const d = new Date();
+      return d.toISOString().split('T')[0];
+    }
+
+    const DEFAULT_ORDERS = [
+      {
+        id: 'LS-DEMO-101',
+        createdAt: new Date(Date.now() - 3600000 * 2).toISOString(),
+        date: todayISO(),
+        time: '16:00',
+        guests: 2,
+        name: '林小姐',
+        phone: '+886 912 345 678',
+        email: '',
+        therapistPref: '女師父',
+        assignedTherapist: '師父 A、B',
+        note: '剛下飛機想放鬆，力道中等',
+        items: [{ id: 'svc-1', name: '招牌越式草本洗髮', duration: 60, price: 350000, qty: 1 }],
+        totalMinutes: 60,
+        totalPrice: 700000,
+        status: 'pending'
+      },
+      {
+        id: 'LS-DEMO-102',
+        createdAt: new Date(Date.now() - 3600000 * 5).toISOString(),
+        date: todayISO(),
+        time: '19:30',
+        guests: 1,
+        name: 'David Chen',
+        phone: '+84 909 112 233',
+        email: 'david@example.com',
+        therapistPref: '不指定',
+        assignedTherapist: '師父 C',
+        note: '希望安排安靜角落座位',
+        items: [{ id: 'svc-7', name: '熱石玄武岩能量全身芳療', duration: 90, price: 600000, qty: 1 }],
+        totalMinutes: 90,
+        totalPrice: 600000,
+        status: 'confirmed'
+      }
+    ];
+
+    const I18N = {
+      zh: {
+        adminBtn: '商家後台',
+        cartBtn: '預約清單',
+        heroTitle: '富國島越式洗髮・精油芳療線上預約',
+        heroSub: '位於富國島 Grand World 的靜謐植萃空間。線上自由挑選服務項目、確認分鐘數與透明價格，即時送出預約並透過 WhatsApp 迅速確認。',
+        heroCta: '挑選服務項目',
+        feat1Title: '招牌越式草本洗髮',
+        feat1Desc: '香茅柚皮溫水舒壓、肩頸放鬆、頭部穴道深層按摩。',
+        feat2Title: '熱石精油全身芳療',
+        feat2Desc: '天然玄武岩溫熱能量搭配純精油推拿，徹底釋放旅途疲勞。',
+        viewBtn: '查看項目',
+        menuHeading: '服務項目與價目表',
+        menuSub: '點擊項目加入預約單（目前顯示為示範參考價，商家可於後台隨時修改）。',
+        showTwd: '顯示約略台幣 (TWD)',
+        popular: '人氣推薦',
+        minutes: '分鐘',
+        add: '加入預約',
+        added: '已加入',
+        stickyItems: (n) => `${n} 項服務`,
+        stickyMin: (m) => `${m} 分鐘`,
+        stickyCta: '前往填寫預約',
+        cartTitle: '確認預約內容',
+        cartSub: '填寫預約時間與聯絡方式即可送出',
+        cartEmpty: '尚未選擇任何服務項目',
+        cartBrowse: '瀏覽價目表',
+        cartSumLabel: '預估總時長與金額（單人 × 人數）',
+        lblDate: '預約日期 *',
+        lblTime: '預約時段 *',
+        lblGuests: '預約人數 *',
+        lblPref: '師父偏好',
+        lblName: '您的姓名 *',
+        lblPhone: '電話 / WhatsApp / LINE ID *',
+        lblEmail: 'Email（選填）',
+        lblNote: '備註需求（選填）',
+        submitBtn: '送出預約申請',
+        confirmTitle: '預約已送出！',
+        confirmSub: '請截圖保存訂單編號，或點下方按鈕透過 WhatsApp 立即通知店家確認。',
+        confirmWa: '用 WhatsApp 通知店家確認',
+        footerContact: '聯絡方式',
+        footerNotice: '預約須知',
+        footerNoticeText: '送出預約後，店家將透過 WhatsApp 或您留下的聯絡方式確認時段；本店支援到店現金付款。',
+      },
+      en: {
+        adminBtn: 'Admin',
+        cartBtn: 'Booking',
+        heroTitle: 'Phu Quoc Vietnamese Hair Wash & Spa Booking',
+        heroSub: 'A serene botanical spa sanctuary in Grand World, Phu Quoc. Browse services, durations, and clear pricing, then book online in seconds.',
+        heroCta: 'Browse Services',
+        feat1Title: 'Signature Herbal Hair Wash',
+        feat1Desc: 'Warm lemongrass & pomelo wash with scalp acupressure and neck release.',
+        feat2Title: 'Hot Stone Aromatherapy',
+        feat2Desc: 'Heated basalt stones and pure essential oils to melt away travel fatigue.',
+        viewBtn: 'View Menu',
+        menuHeading: 'Service Menu & Pricing',
+        menuSub: 'Select treatments to add to your booking (sample prices editable in Admin).',
+        showTwd: 'Show est. TWD',
+        popular: 'Popular',
+        minutes: 'min',
+        add: 'Add',
+        added: 'Added',
+        stickyItems: (n) => `${n} item${n > 1 ? 's' : ''}`,
+        stickyMin: (m) => `${m} min`,
+        stickyCta: 'Continue Booking',
+        cartTitle: 'Your Booking',
+        cartSub: 'Choose date, time & contact details',
+        cartEmpty: 'No services selected yet',
+        cartBrowse: 'Browse Menu',
+        cartSumLabel: 'Est. duration & total (per person × guests)',
+        lblDate: 'Date *',
+        lblTime: 'Time Slot *',
+        lblGuests: 'Guests *',
+        lblPref: 'Therapist Pref.',
+        lblName: 'Your Name *',
+        lblPhone: 'Phone / WhatsApp / LINE *',
+        lblEmail: 'Email (optional)',
+        lblNote: 'Notes (optional)',
+        submitBtn: 'Submit Booking',
+        confirmTitle: 'Booking Received!',
+        confirmSub: 'Save your order ID or tap below to confirm instantly via WhatsApp.',
+        confirmWa: 'Confirm on WhatsApp',
+        footerContact: 'Contact',
+        footerNotice: 'Booking Notice',
+        footerNoticeText: 'We will confirm your slot via WhatsApp or your provided contact. Cash payment at the store.',
+      },
+      vi: {
+        adminBtn: 'Quản lý',
+        cartBtn: 'Đặt lịch',
+        heroTitle: 'Đặt lịch Gội đầu dưỡng sinh & Spa Phú Quốc',
+        heroSub: 'Không gian xanh thư giãn tại Grand World, Phú Quốc. Xem rõ giá, thời gian và đặt lịch trực tuyến nhanh chóng.',
+        heroCta: 'Chọn dịch vụ',
+        feat1Title: 'Gội đầu dưỡng sinh thảo dược',
+        feat1Desc: 'Sả chanh vỏ bưởi ấm áp, bấm huyệt đầu và massage cổ vai gáy.',
+        feat2Title: 'Massage đá nóng tinh dầu',
+        feat2Desc: 'Đá bazan nóng kết hợp tinh dầu thiên nhiên giúp giải tỏa mệt mỏi.',
+        viewBtn: 'Xem ngay',
+        menuHeading: 'Bảng giá & Dịch vụ',
+        menuSub: 'Chọn dịch vụ để đặt lịch (giá tham khảo, chủ tiệm có thể sửa trong Quản lý).',
+        showTwd: 'Hiện quy đổi TWD',
+        popular: 'Yêu thích',
+        minutes: 'phút',
+        add: 'Chọn',
+        added: 'Đã chọn',
+        stickyItems: (n) => `${n} dịch vụ`,
+        stickyMin: (m) => `${m} phút`,
+        stickyCta: 'Tiếp tục đặt lịch',
+        cartTitle: 'Xác nhận đặt lịch',
+        cartSub: 'Chọn ngày giờ và thông tin liên hệ',
+        cartEmpty: 'Chưa chọn dịch vụ nào',
+        cartBrowse: 'Xem bảng giá',
+        cartSumLabel: 'Tổng thời gian & tiền (số khách)',
+        lblDate: 'Ngày đặt *',
+        lblTime: 'Giờ hẹn *',
+        lblGuests: 'Số khách *',
+        lblPref: 'Yêu cầu KTV',
+        lblName: 'Họ tên *',
+        lblPhone: 'SĐT / WhatsApp / Zalo *',
+        lblEmail: 'Email (tuỳ chọn)',
+        lblNote: 'Ghi chú (tuỳ chọn)',
+        submitBtn: 'Gửi yêu cầu đặt lịch',
+        confirmTitle: 'Đã gửi đặt lịch!',
+        confirmSub: 'Lưu mã đơn hoặc nhấn bên dưới để xác nhận nhanh qua WhatsApp.',
+        confirmWa: 'Xác nhận qua WhatsApp',
+        footerContact: 'Liên hệ',
+        footerNotice: 'Lưu ý đặt lịch',
+        footerNoticeText: 'Tiệm sẽ xác nhận lịch hẹn qua WhatsApp hoặc SĐT của bạn. Thanh toán tiền mặt tại tiệm.',
+      }
+    };
+
+    const STATUS_META = {
+      pending: { label: { zh: '待確認', en: 'Pending', vi: 'Chờ xác nhận' }, cls: 'bg-amber-50 text-amber-800 border-amber-200' },
+      confirmed: { label: { zh: '已確認', en: 'Confirmed', vi: 'Đã xác nhận' }, cls: 'bg-emerald-50 text-emerald-700 border-emerald-200' },
+      completed: { label: { zh: '已完成', en: 'Completed', vi: 'Hoàn thành' }, cls: 'bg-slate-100 text-slate-700 border-slate-300' },
+      cancelled: { label: { zh: '已取消', en: 'Cancelled', vi: 'Đã hủy' }, cls: 'bg-rose-50 text-rose-700 border-rose-200' },
+    };
+
+    function getStatusLabel(status) {
+      const m = STATUS_META[status] || STATUS_META.pending;
+      return m.label[state.lang] || m.label.zh;
+    }
+
+    const ADMIN_I18N = {
+      zh: {
+        lockTitle: '商家後台登入',
+        lockSub: '請輸入後台管理 PIN 碼',
+        pinPh: '輸入 PIN 碼',
+        lockSubmit: '進入後台管理',
+        backShop: '返回客人預約畫面',
+        title: '商家後台',
+        syncOk: '已啟用跨裝置雲端同步（電腦／手機同步）',
+        syncLocal: '本機預覽模式（可至「串接設定」啟用跨裝置同步）',
+        btnPushAll: '上傳價目表到雲端',
+        btnSync: '從雲端抓取最新',
+        btnLogout: '鎖定返回',
+        tabOrders: '預約訂單管理',
+        tabServices: '項目與價格設定',
+        tabSetup: 'GitHub & Google 串接設定',
+        kpiToday: '今日預約筆數',
+        kpiPending: '待確認新訂單',
+        kpiConfirmed: '已確認 / 待服務',
+        kpiRevenue: '有效預估營收',
+        filterAll: '全部',
+        searchPh: '搜尋姓名、電話、單號...',
+        btnExport: '匯出 CSV',
+        emptyOrders: '目前沒有符合條件的預約訂單',
+        guestsUnit: '位',
+        prefLabel: '偏好',
+        itemsLabel: '項目：',
+        noteLabel: '備註：',
+        statusPrefix: '狀態：',
+        therapistPh: '指派師父（如：師父 A）',
+        btnWaReply: 'WhatsApp 回覆',
+        waReplyTpl: (o, store) => `您好 ${o.name}，這裡是 ${store}。已收到您的預約（單號 ${o.id}，${o.date} ${o.time}，共 ${o.guests} 位），為您確認預約成功，期待您的光臨！`,
+        svcHint: '可用左側 ↑ ↓ 按鈕調整項目顯示順序；新增或修改價格與分鐘數後，前台與手機都會同步更新（原有價格完整保留）。',
+        btnAddSvc: '新增服務項目',
+        thOrder: '順序',
+        moveUp: '上移',
+        moveDown: '下移',
+        toastOrderMoved: '順序已調整並同步雲端（手機重整即時生效）',
+        thSvc: '服務項目',
+        thCat: '分類',
+        thMin: '分鐘數',
+        thPrice: '價格 (VND)',
+        thStatus: '狀態',
+        thAction: '操作',
+        minUnit: '分',
+        activeOn: '上架中',
+        activeOff: '已下架',
+        btnEdit: '編輯',
+        btnDel: '刪除',
+        modalAddSvc: '新增服務項目',
+        modalEditSvc: '編輯服務項目',
+        lblCat: '分類 *',
+        lblVariants: '時長與價格選項（可設多組）*',
+        btnAddVar: '新增時長',
+        lblMin: '分鐘數 *',
+        lblPrice: '價格 (VND) *',
+        lblPop: '標記為「人氣推薦」',
+        lblNameZh: '名稱（繁體中文）*',
+        lblNameEn: '名稱（English）',
+        lblNameVi: '名稱（Tiếng Việt）',
+        lblPhoto: '項目照片（可自行上傳或貼網址）',
+        btnUploadPhoto: '上傳照片',
+        btnResetPhoto: '重設預設圖',
+        photoHint: '自動壓縮以利同步雲端',
+        lblDescZh: '服務說明（繁體中文）',
+        btnCancel: '取消',
+        btnSaveSvc: '儲存項目',
+        setStoreTitle: '店家基本資訊',
+        lblStoreName: '店家名稱',
+        lblHours: '營業時間',
+        lblAddress: '店家地址（顯示於 Google 地圖說明）',
+        lblPhone: 'WhatsApp / 電話（含國碼）',
+        lblEmail: '聯絡信箱',
+        lblFx: '匯率參考（1 TWD = ? VND）',
+        lblPin: '後台登入 PIN 碼',
+        btnSaveSettings: '儲存店家設定',
+        gasTitle: '免費雲端後台串接（Google 試算表）',
+        btnSaveGas: '儲存並啟用串接',
+        btnCopyGas: '複製 Apps Script 程式碼',
+        guideTitle: '上架至 GitHub Pages 與 Google 地圖教學',
+        gasDesc: 'GitHub Pages 本身為靜態網頁。貼上免費的 Google Apps Script 網頁應用程式網址後，所有從客人手機送出的預約單，都會即時寫入您的 Google 試算表並同步顯示在這個後台。',
+        gasStepsTitle: '3 分鐘啟用步驟：',
+        gasStep1: '1. 新增一份空白 Google 試算表，點選「擴充功能 → Apps Script」。',
+        gasStep2: '2. 點擊上方「複製 Apps Script 程式碼」並貼上取代原有內容後儲存。',
+        gasStep3: '3. 點選「部署 → 新增部署作業 → 網頁應用程式」，誰可以存取選「所有人」，複製產生的 URL 貼回上方欄位即可。',
+        gh1t: '步驟 1：建立倉庫', gh1d: '登入 GitHub，按 New 建立公開（Public）Repository，例如命名為 ms-thuy-spa-booking。',
+        gh2t: '步驟 2：上傳網頁', gh2d: '將下載的 index.html 直接上傳（Add file → Upload files）並按 Commit changes。',
+        gh3t: '步驟 3：開啟網址', gh3d: '進入 Settings → Pages，Branch 選 main 並 Save。約 1 分鐘後即可獲得您的專屬免費 HTTPS 網址。',
+        gh4t: '步驟 4：綁定地圖', gh4d: '前往「Google 商家檔案」，點選「預訂」或「編輯商家資訊 → 網站」，貼上 GitHub Pages 網址即可讓客人直接預約。',
+        toastUpdated: '訂單已更新並同步雲端',
+        toastDelOrder: (id) => `已刪除訂單 ${id}`,
+        toastSvcSaved: '服務已儲存並同步雲端（手機重整即時生效）',
+        toastSetSaved: '店家設定已儲存並同步雲端',
+        toastLoginOk: '已登入商家後台',
+        toastPinErr: 'PIN 碼不正確',
+      },
+      en: {
+        lockTitle: 'Admin Login',
+        lockSub: 'Enter admin PIN',
+        pinPh: 'Enter PIN',
+        lockSubmit: 'Enter Admin Panel',
+        backShop: 'Back to Booking Page',
+        title: 'Admin Panel',
+        syncOk: 'Cloud sync enabled (PC & mobile synced)',
+        syncLocal: 'Local preview mode',
+        btnPushAll: 'Push Menu to Cloud',
+        btnSync: 'Pull from Cloud',
+        btnLogout: 'Lock & Exit',
+        tabOrders: 'Orders',
+        tabServices: 'Menu & Pricing',
+        tabSetup: 'GitHub & Google Setup',
+        kpiToday: "Today's Bookings",
+        kpiPending: 'Pending Orders',
+        kpiConfirmed: 'Confirmed',
+        kpiRevenue: 'Est. Revenue',
+        filterAll: 'All',
+        searchPh: 'Search name, phone, ID...',
+        btnExport: 'Export CSV',
+        emptyOrders: 'No matching orders found',
+        guestsUnit: 'guests',
+        prefLabel: 'Pref',
+        itemsLabel: 'Items: ',
+        noteLabel: 'Note: ',
+        statusPrefix: 'Status: ',
+        therapistPh: 'Assign staff (e.g. Anna)',
+        btnWaReply: 'Reply WhatsApp',
+        waReplyTpl: (o, store) => `Hello ${o.name}, this is ${store}. Your booking (${o.id}) on ${o.date} at ${o.time} for ${o.guests} guest(s) is confirmed. See you soon!`,
+        svcHint: 'Changes to services, duration, or pricing sync directly to customer phones.',
+        btnAddSvc: 'Add Service',
+        thOrder: 'Order',
+        moveUp: 'Move Up',
+        moveDown: 'Move Down',
+        toastOrderMoved: 'Order updated & synced to cloud',
+        thSvc: 'Service',
+        thCat: 'Category',
+        thMin: 'Duration',
+        thPrice: 'Price (VND)',
+        thStatus: 'Status',
+        thAction: 'Actions',
+        minUnit: 'min',
+        activeOn: 'Active',
+        activeOff: 'Hidden',
+        btnEdit: 'Edit',
+        btnDel: 'Delete',
+        modalAddSvc: 'Add Service',
+        modalEditSvc: 'Edit Service',
+        lblCat: 'Category *',
+        lblVariants: 'Duration & Price Options *',
+        btnAddVar: 'Add Option',
+        lblMin: 'Duration (min) *',
+        lblPrice: 'Price (VND) *',
+        lblPop: 'Mark as Popular',
+        lblNameZh: 'Name (Chinese) *',
+        lblNameEn: 'Name (English)',
+        lblNameVi: 'Name (Vietnamese)',
+        lblPhoto: 'Service Photo (Upload or URL)',
+        btnUploadPhoto: 'Upload',
+        btnResetPhoto: 'Reset',
+        photoHint: 'Auto-compressed for cloud sync',
+        lblDescZh: 'Description',
+        btnCancel: 'Cancel',
+        btnSaveSvc: 'Save Service',
+        setStoreTitle: 'Store Information',
+        lblStoreName: 'Store Name',
+        lblHours: 'Opening Hours',
+        lblAddress: 'Address',
+        lblPhone: 'WhatsApp / Phone',
+        lblEmail: 'Email',
+        lblFx: 'Exchange Rate (1 TWD = ? VND)',
+        lblPin: 'Admin PIN',
+        btnSaveSettings: 'Save Settings',
+        gasTitle: 'Google Sheets Cloud Sync',
+        btnSaveGas: 'Save URL',
+        btnCopyGas: 'Copy Apps Script Code',
+        guideTitle: 'GitHub Pages & Google Maps Guide',
+        gasDesc: 'GitHub Pages hosts static files. Paste your free Google Apps Script Web App URL to sync orders, menu pricing, and store settings in real time across all devices.',
+        gasStepsTitle: '3-Minute Setup:',
+        gasStep1: '1. Create a blank Google Sheet and open Extensions → Apps Script.',
+        gasStep2: '2. Click "Copy Apps Script Code" above, replace the code, and save.',
+        gasStep3: '3. Deploy → New deployment → Web app, set access to "Anyone", and paste the URL above.',
+        gh1t: 'Step 1: Create Repo', gh1d: 'Sign in to GitHub and create a Public repository (e.g. ms-thuy-spa-booking).',
+        gh2t: 'Step 2: Upload HTML', gh2d: 'Upload index.html (Add file → Upload files) and click Commit changes.',
+        gh3t: 'Step 3: Enable Pages', gh3d: 'Go to Settings → Pages, choose Branch: main, and click Save.',
+        gh4t: 'Step 4: Link to Maps', gh4d: 'Open Google Business Profile and paste your GitHub Pages URL in Website or Bookings.',
+        toastUpdated: 'Order updated & synced',
+        toastDelOrder: (id) => `Deleted order ${id}`,
+        toastSvcSaved: 'Service saved & synced to cloud',
+        toastSetSaved: 'Settings saved & synced',
+        toastLoginOk: 'Signed in to Admin Panel',
+        toastPinErr: 'Wrong PIN',
+      },
+      vi: {
+        lockTitle: 'Đăng nhập quản lý',
+        lockSub: 'Nhập mã PIN quản lý',
+        pinPh: 'Nhập mã PIN',
+        lockSubmit: 'Vào trang quản lý',
+        backShop: 'Quay lại trang đặt lịch',
+        title: 'Quản lý cửa hàng',
+        syncOk: 'Đã đồng bộ đám mây (Máy tính & điện thoại đồng bộ)',
+        syncLocal: 'Chế độ xem thử trên máy này',
+        btnPushAll: 'Đẩy bảng giá lên đám mây',
+        btnSync: 'Tải dữ liệu mới nhất',
+        btnLogout: 'Khóa & Thoát',
+        tabOrders: 'Quản lý đơn đặt lịch',
+        tabServices: 'Dịch vụ & Bảng giá',
+        tabSetup: 'Cài đặt GitHub & Google',
+        kpiToday: 'Đơn hẹn hôm nay',
+        kpiPending: 'Đơn chờ xác nhận',
+        kpiConfirmed: 'Đã xác nhận',
+        kpiRevenue: 'Doanh thu dự kiến',
+        filterAll: 'Tất cả',
+        searchPh: 'Tìm tên, SĐT, mã đơn...',
+        btnExport: 'Xuất CSV',
+        emptyOrders: 'Không có đơn đặt lịch phù hợp',
+        guestsUnit: 'khách',
+        prefLabel: 'Yêu cầu KTV',
+        itemsLabel: 'Dịch vụ: ',
+        noteLabel: 'Ghi chú: ',
+        statusPrefix: 'Trạng thái: ',
+        therapistPh: 'Phân công KTV (VD: Lan)',
+        btnWaReply: 'Nhắn WhatsApp',
+        waReplyTpl: (o, store) => `Xin chào ${o.name}, đây là ${store}. Chúng tôi đã xác nhận lịch hẹn của bạn (mã ${o.id}) vào lúc ${o.time} ngày ${o.date} cho ${o.guests} khách. Hẹn gặp bạn nhé!`,
+        svcHint: 'Dùng nút ↑ ↓ bên trái để sắp xếp thứ tự hiển thị; thêm hoặc sửa giá sẽ tự động đồng bộ sang điện thoại của khách.',
+        btnAddSvc: 'Thêm dịch vụ mới',
+        thOrder: 'Thứ tự',
+        moveUp: 'Chuyển lên',
+        moveDown: 'Chuyển xuống',
+        toastOrderMoved: 'Đã đổi thứ tự và đồng bộ đám mây',
+        thSvc: 'Tên dịch vụ',
+        thCat: 'Danh mục',
+        thMin: 'Thời gian',
+        thPrice: 'Giá (VND)',
+        thStatus: 'Trạng thái',
+        thAction: 'Thao tác',
+        minUnit: 'phút',
+        activeOn: 'Đang mở',
+        activeOff: 'Tạm ẩn',
+        btnEdit: 'Sửa',
+        btnDel: 'Xóa',
+        modalAddSvc: 'Thêm dịch vụ mới',
+        modalEditSvc: 'Chỉnh sửa dịch vụ',
+        lblCat: 'Danh mục *',
+        lblVariants: 'Tùy chọn số phút & giá tiền *',
+        btnAddVar: 'Thêm mốc giờ',
+        lblMin: 'Số phút *',
+        lblPrice: 'Giá tiền (VND) *',
+        lblPop: 'Đánh dấu "Yêu thích"',
+        lblNameZh: 'Tên (Tiếng Trung) *',
+        lblNameEn: 'Tên (Tiếng Anh)',
+        lblNameVi: 'Tên (Tiếng Việt)',
+        lblPhoto: 'Ảnh dịch vụ (Tải lên hoặc dán link)',
+        btnUploadPhoto: 'Tải ảnh lên',
+        btnResetPhoto: 'Ảnh mặc định',
+        photoHint: 'Tự nén để đồng bộ đám mây',
+        lblDescZh: 'Mô tả dịch vụ',
+        btnCancel: 'Hủy',
+        btnSaveSvc: 'Lưu dịch vụ',
+        setStoreTitle: 'Thông tin cửa hàng',
+        lblStoreName: 'Tên cửa hàng',
+        lblHours: 'Giờ mở cửa',
+        lblAddress: 'Địa chỉ',
+        lblPhone: 'WhatsApp / SĐT',
+        lblEmail: 'Email',
+        lblFx: 'Tỷ giá (1 TWD = ? VND)',
+        lblPin: 'Mã PIN quản lý',
+        btnSaveSettings: 'Lưu thông tin',
+        gasTitle: 'Kết nối Google Sheets miễn phí',
+        btnSaveGas: 'Lưu đường dẫn',
+        btnCopyGas: 'Sao chép mã Apps Script',
+        guideTitle: 'Hướng dẫn gắn GitHub & Google Maps',
+        gasDesc: 'GitHub Pages là web tĩnh. Dán đường dẫn Google Apps Script miễn phí để đồng bộ đơn đặt lịch, bảng giá và cài đặt theo thời gian thực trên mọi điện thoại và máy tính.',
+        gasStepsTitle: '3 bước kích hoạt nhanh:',
+        gasStep1: '1. Tạo bảng tính Google Sheets mới → Tiện ích mở rộng → Apps Script.',
+        gasStep2: '2. Nhấn "Sao chép mã Apps Script" ở trên, dán đè vào mã cũ và lưu lại.',
+        gasStep3: '3. Triển khai → Tùy chọn triển khai mới → Ứng dụng web, chọn quyền truy cập "Bất kỳ ai", rồi dán URL vào ô trên.',
+        gh1t: 'Bước 1: Tạo kho mã', gh1d: 'Đăng nhập GitHub, tạo Repository công khai (Public), ví dụ: ms-thuy-spa-booking.',
+        gh2t: 'Bước 2: Tải lên file', gh2d: 'Tải file index.html lên (Add file → Upload files) và nhấn Commit changes.',
+        gh3t: 'Bước 3: Bật trang web', gh3d: 'Vào Settings → Pages, chọn Branch là main rồi nhấn Save để lấy link HTTPS miễn phí.',
+        gh4t: 'Bước 4: Gắn Google Maps', gh4d: 'Mở Trang doanh nghiệp Google, dán link GitHub Pages vào mục Trang web hoặc Đặt lịch.',
+        toastUpdated: 'Đã cập nhật đơn và đồng bộ',
+        toastDelOrder: (id) => `Đã xóa đơn ${id}`,
+        toastSvcSaved: 'Đã lưu dịch vụ và đồng bộ đám mây',
+        toastSetSaved: 'Đã lưu cài đặt và đồng bộ',
+        toastLoginOk: 'Đã đăng nhập trang quản lý',
+        toastPinErr: 'Sai mã PIN',
+      }
+    };
+
+    // Safe localStorage helpers
+    function loadJSON(key, fallback) {
+      try {
+        const raw = localStorage.getItem(key);
+        return raw ? JSON.parse(raw) : fallback;
+      } catch (e) {
+        return fallback;
+      }
+    }
+    function saveJSON(key, val) {
+      try {
+        localStorage.setItem(key, JSON.stringify(val));
+      } catch (e) {}
+    }
+
+    let state = {
+      lang: 'zh',
+      view: 'customer', // customer | admin
+      adminUnlocked: false,
+      adminTab: 'orders', // orders | services | setup
+      activeCategory: 'all',
+      showTwd: true,
+      orderFilter: 'all',
+      orderSearch: '',
+      settings: Object.assign({}, DEFAULT_SETTINGS, loadJSON(STORAGE_KEYS.settings, {})),
+      services: loadJSON(STORAGE_KEYS.services, DEFAULT_SERVICES),
+      orders: loadJSON(STORAGE_KEYS.orders, DEFAULT_ORDERS),
+      selectedVariant: {}, // { [svcId]: index }
+      cart: {}, // { ['svcId::duration']: qty }
+    };
+
+    // ==================== CLOUD SYNC HELPERS ====================
+    function getGasUrl() {
+      const url = (HARDCODED_GAS_URL || state.settings.gasUrl || '').trim();
+      return url.startsWith('https://script.google.com/') ? url : '';
+    }
+
+    function showCloudDiag(msg) {
+      const banner = document.getElementById('cloud-diag-banner');
+      const txt = document.getElementById('cloud-diag-text');
+      if (!banner || !txt) return;
+      if (!msg) {
+        banner.classList.add('hidden');
+        return;
+      }
+      txt.textContent = msg;
+      banner.classList.remove('hidden');
+    }
+
+    async function pushToCloud(payload, silent = false) {
+      const url = getGasUrl();
+      if (!url) return false;
+      try {
+        await fetch(url, {
+          method: 'POST',
+          mode: 'no-cors',
+          redirect: 'follow',
+          credentials: 'omit',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(payload && payload.action === 'saveServices' ? { action: 'saveServices', services: packServicesForCloud(payload.services) } : payload)
+        });
+        return true;
+      } catch (err) {
+        if (!silent) showToast('雲端同步失敗，請檢查網路或 Apps Script 部署權限', 'error');
+        return false;
+      }
+    }
+
+    async function pushAllToCloud() {
+      const url = getGasUrl();
+      if (!url) {
+        showToast('尚未設定 Google 試算表網址', 'error');
+        return;
+      }
+      showToast('正在上傳目前價目表與店家設定至雲端...', 'info');
+      const cloudSettings = Object.assign({}, state.settings);
+      delete cloudSettings.gasUrl;
+      await pushToCloud({ action: 'saveServices', services: state.services }, true);
+      await pushToCloud({ action: 'saveSettings', settings: cloudSettings }, true);
+      setTimeout(() => syncAllFromCloud(true), 1200);
+    }
+
+    async function loadPublicFromCloud() {
+      const url = getGasUrl();
+      if (!url) return;
+      try {
+        const res = await fetch(`${url}?action=getPublic&_t=${Date.now()}`, {
+          method: 'GET',
+          redirect: 'follow',
+          credentials: 'omit',
+          cache: 'no-store'
+        });
+        const data = await res.json();
+        if (data && data.ok) {
+          let updated = false;
+          if (Array.isArray(data.services) && data.services.length > 0) {
+            state.services = mergeMissingCatalogServices(normalizeCloudServices(data.services)).list;
+            saveJSON(STORAGE_KEYS.services, state.services);
+            updated = true;
+          }
+          if (data.settings && typeof data.settings === 'object' && Object.keys(data.settings).length > 0) {
+            const keepPin = state.settings.adminPin;
+            const keepGas = state.settings.gasUrl;
+            state.settings = Object.assign({}, state.settings, data.settings);
+            if (!data.settings.adminPin) state.settings.adminPin = keepPin;
+            if (!data.settings.gasUrl) state.settings.gasUrl = keepGas;
+            saveJSON(STORAGE_KEYS.settings, state.settings);
+            updated = true;
+          }
+          if (updated) {
+            applySettingsAndI18n();
+            renderServices();
+            renderCartUI();
+          }
+        }
+      } catch (err) {
+        // Silent fallback on customer view
+      }
+    }
+
+    async function syncAllFromCloud(showMsg = true) {
+      const url = getGasUrl();
+      if (!url) {
+        if (showMsg) {
+          showToast('請先至「GitHub & Google 串接設定」貼上 Web App URL', 'error');
+          switchAdminTab('setup');
+        }
+        return;
+      }
+      try {
+        const res = await fetch(`${url}?action=getAll&_t=${Date.now()}`, {
+          method: 'GET',
+          redirect: 'follow',
+          credentials: 'omit',
+          cache: 'no-store'
+        });
+        const data = await res.json();
+        if (!data || !data.ok) {
+          showCloudDiag('⚠️ Google 試算表回傳格式異常，請確認已貼上最新版 google_apps_script_backend.gs 並以「新版本」重新部署。');
+          if (showMsg) showToast('雲端回傳格式異常，請檢查 Apps Script 版本', 'error');
+          return;
+        }
+        if (data.version !== 2 && !Array.isArray(data.services)) {
+          showCloudDiag('⚠️ 偵測到你的 Google Apps Script 還是「舊版 v1」（目前只同步訂單，尚未同步價目表與價格）！請複製新版 google_apps_script_backend.gs 貼上覆蓋，並點「部署 → 管理部署作業 → 編輯 → 版本選『新版本』→ 部署」。');
+          if (showMsg) showToast('偵測到 Apps Script 為舊版，尚未支援價目表同步', 'error');
+          if (Array.isArray(data.orders)) {
+            state.orders = data.orders;
+            saveJSON(STORAGE_KEYS.orders, state.orders);
+            if (state.adminUnlocked) renderAdminOrders();
+          }
+          return;
+        }
+
+        showCloudDiag('');
+        if (Array.isArray(data.orders)) {
+          state.orders = data.orders;
+          saveJSON(STORAGE_KEYS.orders, state.orders);
+        }
+        if (Array.isArray(data.services) && data.services.length > 0) {
+          state.services = mergeMissingCatalogServices(normalizeCloudServices(data.services)).list;
+          saveJSON(STORAGE_KEYS.services, state.services);
+        }
+        if (data.settings && typeof data.settings === 'object' && Object.keys(data.settings).length > 0) {
+          const keepGas = state.settings.gasUrl;
+          state.settings = Object.assign({}, state.settings, data.settings);
+          if (!data.settings.gasUrl) state.settings.gasUrl = keepGas;
+          saveJSON(STORAGE_KEYS.settings, state.settings);
+        }
+        applySettingsAndI18n();
+        renderServices();
+        renderCartUI();
+        if (state.adminUnlocked) {
+          renderAdminOrders();
+          renderAdminServices();
+          populateSettingsForm();
+        }
+        if (showMsg) {
+          const svcCount = Array.isArray(data.services) ? data.services.length : 0;
+          if (svcCount === 0) {
+            showCloudDiag('ℹ️ 雲端連線成功！但 Google 試算表的 Services（價目表）工作表目前是空的。請點上方綠色按鈕「上傳價目表到雲端」，手機就會立刻同步顯示！');
+            showToast('連線成功！請按「上傳價目表到雲端」完成首次同步', 'info');
+          } else {
+            showToast(`已同步雲端（${state.orders.length} 筆訂單、${svcCount} 項服務）`, 'success');
+          }
+        }
+      } catch (err) {
+        showCloudDiag('⚠️ 無法連線到 Google 試算表。請確認 Apps Script 的「誰可以存取」已設為「所有人」。');
+        if (showMsg) showToast('無法連線至 Google 試算表，請確認部署權限為「所有人」', 'error');
+      }
+    }
+
+    // ==================== HELPERS ====================
+    function formatVND(amount) {
+      const n = Number(amount) || 0;
+      return n.toLocaleString('en-US') + ' ₫';
+    }
+    function formatTWD(amount) {
+      const rate = Number(state.settings.fxVndPerTwd) || 790;
+      return '≈ NT$ ' + Math.round((Number(amount) || 0) / rate).toLocaleString('en-US');
+    }
+    function getCategoryLabel(catId) {
+      const c = CATEGORIES.find(x => x.id === catId);
+      if (!c) return catId;
+      return c[state.lang] || c.zh;
+    }
+    function getServiceName(svc) {
+      if (typeof svc.name === 'string') return svc.name;
+      return svc.name[state.lang] || svc.name.zh || svc.name.en || '';
+    }
+    function getServiceDesc(svc) {
+      if (typeof svc.desc === 'string') return svc.desc;
+      return svc.desc[state.lang] || svc.desc.zh || '';
+    }
+    const PRESET_IMAGES = [
+      { key: 'hairwash', label: { zh: '洗頭', en: 'Hair', vi: 'Gội đầu' }, path: 'images/hairwash.jpg' },
+      { key: 'foot', label: { zh: '腳底', en: 'Foot', vi: 'Chân' }, path: 'images/foot.jpg' },
+      { key: 'thai', label: { zh: '身體泰式', en: 'Body/Thai', vi: 'Body/Thái' }, path: 'images/thai.jpg' },
+      { key: 'hotstone', label: { zh: '熱石精油', en: 'Hot Stone', vi: 'Đá nóng' }, path: 'images/hotstone.jpg' },
+      { key: 'nail', label: { zh: '美甲', en: 'Nail', vi: 'Móng' }, path: 'images/nail.jpg' },
+      { key: 'hero', label: { zh: '店景', en: 'Spa', vi: 'Tiệm' }, path: 'images/hero.jpg' },
+    ];
+
+    function getPresetPath(key) {
+      const p = PRESET_IMAGES.find(x => x.key === key);
+      return p ? p.path : PRESET_IMAGES[5].path;
+    }
+
+    function getDefaultImageForService(svc) {
+      const txt = [svc.id || '', (svc.name && svc.name.zh) || '', (svc.name && svc.name.en) || ''].join(' ').toLowerCase();
+      if (svc.category === 'nail' || txt.includes('nail') || txt.includes('美甲') || txt.includes('manicure') || txt.includes('pedicure')) return getPresetPath('nail');
+      if (svc.category === 'hotstone' || txt.includes('熱石') || txt.includes('stone')) return getPresetPath('hotstone');
+      if (svc.category === 'foot' || txt.includes('腳底') || txt.includes('foot') || txt.includes('磨腳皮') || txt.includes('callus')) return getPresetPath('foot');
+      if (svc.category === 'hair' || txt.includes('洗頭') || txt.includes('洗髮') || txt.includes('hair wash')) {
+        if (txt.includes('全身') || txt.includes('full body')) return getPresetPath('thai');
+        return getPresetPath('hairwash');
+      }
+      if (svc.category === 'combo') {
+        if (txt.includes('全身') || txt.includes('full body')) return getPresetPath('thai');
+        if (txt.includes('足底') || txt.includes('foot')) return getPresetPath('foot');
+        return getPresetPath('hairwash');
+      }
+      if (txt.includes('泰式') || txt.includes('thai') || txt.includes('頭') || txt.includes('head')) return getPresetPath('thai');
+      return getPresetPath('hotstone');
+    }
+
+    function getServiceImage(svc) {
+      const custom = (svc && svc.image) || (svc && svc.desc && svc.desc._image) || '';
+      if (typeof custom === 'string' && custom.trim()) {
+        const trimmed = custom.trim();
+        // Map preset shorthand like "images/foot.jpg" back to bundled path in Canvas preview
+        const m = PRESET_IMAGES.find(p => trimmed === `images/${p.key}.jpg`);
+        return m ? m.path : trimmed;
+      }
+      return getDefaultImageForService(svc || {});
+    }
+
+    function getServiceVariants(svc) {
+      if (Array.isArray(svc.variants) && svc.variants.length > 0) {
+        return svc.variants.map(v => ({ duration: Number(v.duration) || 60, price: Number(v.price) || 0 }));
+      }
+      if (svc.desc && Array.isArray(svc.desc._variants) && svc.desc._variants.length > 0) {
+        return svc.desc._variants.map(v => ({ duration: Number(v.duration) || 60, price: Number(v.price) || 0 }));
+      }
+      return [{ duration: Number(svc.duration) || 60, price: Number(svc.price) || 0 }];
+    }
+    function normalizeCloudServices(list) {
+      return (list || []).map(svc => {
+        const variants = getServiceVariants(svc);
+        const cleanDesc = typeof svc.desc === 'object' && svc.desc ? Object.assign({}, svc.desc) : { zh: svc.desc || '', en: '', vi: '' };
+        const img = svc.image || cleanDesc._image || '';
+        delete cleanDesc._variants;
+        delete cleanDesc._image;
+        return Object.assign({}, svc, {
+          duration: variants[0].duration,
+          price: variants[0].price,
+          variants,
+          image: img,
+          desc: cleanDesc
+        });
+      });
+    }
+    function packServicesForCloud(list) {
+      return (list || []).map(svc => {
+        const variants = getServiceVariants(svc);
+        const packedDesc = Object.assign({}, (typeof svc.desc === 'object' && svc.desc) ? svc.desc : { zh: svc.desc || '' }, { _variants: variants });
+        if (svc.image && String(svc.image).trim()) {
+          packedDesc._image = String(svc.image).trim();
+        }
+        return Object.assign({}, svc, {
+          duration: variants[0].duration,
+          price: variants[0].price,
+          desc: packedDesc
+        });
+      });
+    }
+    function escapeHtml(str) {
+      return String(str ?? '').replace(/[&<>"']/g, m => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[m]));
+    }
+    function cleanPhoneForWa(phone) {
+      return String(phone || '').replace(/[^\d]/g, '');
+    }
+    function showToast(msg, type = 'info') {
+      const container = document.getElementById('toast-container');
+      const el = document.createElement('div');
+      const colors = type === 'success'
+        ? 'bg-emerald-700 text-white'
+        : type === 'error'
+        ? 'bg-rose-700 text-white'
+        : 'bg-spa-ink text-white';
+      el.className = `${colors} px-4 py-2.5 rounded-xl shadow-lg text-xs sm:text-sm font-medium animate-slide-up pointer-events-auto`;
+      el.textContent = msg;
+      container.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = '0';
+        el.style.transition = 'opacity 0.25s';
+        setTimeout(() => el.remove(), 260);
+      }, 2800);
+    }
+
+    function computeCartSummary() {
+      let itemCount = 0;
+      let perPersonMin = 0;
+      let perPersonPrice = 0;
+      const items = [];
+      for (const [cartKey, qty] of Object.entries(state.cart)) {
+        if (qty <= 0) continue;
+        const parts = cartKey.split('::');
+        const svcId = parts[0];
+        const targetDur = parts.length > 1 ? Number(parts[1]) : null;
+        const svc = state.services.find(s => s.id === svcId);
+        if (!svc) continue;
+        const variants = getServiceVariants(svc);
+        const v = (targetDur !== null ? variants.find(x => x.duration === targetDur) : null) || variants[0];
+        itemCount += qty;
+        perPersonMin += (Number(v.duration) || 0) * qty;
+        perPersonPrice += (Number(v.price) || 0) * qty;
+        items.push({ cartKey, id: svc.id, name: svc.name.zh || getServiceName(svc), duration: v.duration, price: v.price, qty });
+      }
+      const guestsEl = document.getElementById('book-guests');
+      const guests = guestsEl ? Number(guestsEl.value) || 1 : 1;
+      return { itemCount, perPersonMin, perPersonPrice, guests, totalPrice: perPersonPrice * guests, items };
+    }
+
+    function populateTimeSlots() {
+      const sel = document.getElementById('book-time');
+      if (!sel) return;
+      const current = sel.value;
+      const slots = [];
+      for (let h = 10; h <= 23; h++) {
+        slots.push(`${String(h).padStart(2, '0')}:00`);
+        slots.push(`${String(h).padStart(2, '0')}:30`);
+      }
+      sel.innerHTML = slots.map(t => `<option value="${t}">${t}</option>`).join('');
+      if (current && slots.includes(current)) {
+        sel.value = current;
+      } else {
+        sel.value = '15:00';
+      }
+    }
+
+    // ==================== RENDER: BRAND & I18N ====================
+    function applySettingsAndI18n() {
+      const t = I18N[state.lang];
+      const s = state.settings;
+      document.getElementById('nav-store-name').textContent = s.storeName;
+      document.getElementById('hero-location-badge').textContent = s.address;
+      document.getElementById('hero-hours').textContent = s.hours;
+      document.getElementById('hero-whatsapp-link').href = `https://wa.me/${cleanPhoneForWa(s.phone)}`;
+      document.getElementById('footer-store-name').textContent = s.storeName;
+      document.getElementById('footer-address').textContent = s.address;
+      document.getElementById('footer-phone').textContent = s.phone;
+      const emailRow = document.getElementById('footer-email-row');
+      const emailEl = document.getElementById('footer-email');
+      if (emailEl) emailEl.textContent = s.email || '';
+      if (emailRow) emailRow.classList.toggle('hidden', !(s.email || '').trim());
+      document.getElementById('footer-hours').textContent = s.hours;
+
+      document.getElementById('label-admin-btn').textContent = state.view === 'admin' ? (state.lang === 'en' ? 'Shop View' : state.lang === 'vi' ? 'Trang khách' : '返回預約') : t.adminBtn;
+      document.getElementById('label-cart-btn').textContent = t.cartBtn;
+      document.getElementById('hero-title').textContent = t.heroTitle;
+      document.getElementById('hero-subtitle').textContent = t.heroSub;
+      document.getElementById('hero-cta-book').textContent = t.heroCta;
+      document.getElementById('feat-1-title').textContent = t.feat1Title;
+      document.getElementById('feat-1-desc').textContent = t.feat1Desc;
+      document.getElementById('feat-2-title').textContent = t.feat2Title;
+      document.getElementById('feat-2-desc').textContent = t.feat2Desc;
+      document.getElementById('feat-view-btn-1').textContent = t.viewBtn;
+      document.getElementById('feat-view-btn-2').textContent = t.viewBtn;
+      document.getElementById('menu-heading').textContent = t.menuHeading;
+      document.getElementById('menu-subheading').textContent = t.menuSub;
+      document.getElementById('label-show-twd').textContent = t.showTwd;
+      document.getElementById('label-sticky-cta').textContent = t.stickyCta;
+      document.getElementById('cart-drawer-title').textContent = t.cartTitle;
+      document.getElementById('cart-drawer-sub').textContent = t.cartSub;
+      document.getElementById('cart-empty-text').textContent = t.cartEmpty;
+      document.getElementById('btn-cart-browse').textContent = t.cartBrowse;
+      document.getElementById('cart-summary-label').textContent = t.cartSumLabel;
+      document.getElementById('lbl-book-date').textContent = t.lblDate;
+      document.getElementById('lbl-book-time').textContent = t.lblTime;
+      document.getElementById('lbl-book-guests').textContent = t.lblGuests;
+      document.getElementById('lbl-book-pref').textContent = t.lblPref;
+      document.getElementById('lbl-book-name').textContent = t.lblName;
+      document.getElementById('lbl-book-phone').textContent = t.lblPhone;
+      document.getElementById('lbl-book-email').textContent = t.lblEmail;
+      document.getElementById('lbl-book-note').textContent = t.lblNote;
+      document.getElementById('lbl-submit-booking').textContent = t.submitBtn;
+      document.getElementById('confirm-title').textContent = t.confirmTitle;
+      document.getElementById('confirm-subtitle').textContent = t.confirmSub;
+      document.getElementById('lbl-confirm-wa').textContent = t.confirmWa;
+      document.getElementById('footer-contact-title').textContent = t.footerContact;
+      document.getElementById('footer-notice-title').textContent = t.footerNotice;
+      document.getElementById('footer-notice-text').textContent = t.footerNoticeText;
+
+      document.querySelectorAll('.lang-btn').forEach(btn => {
+        const active = btn.dataset.lang === state.lang;
+        btn.className = `lang-btn px-2 py-1 rounded-full transition ${active ? 'bg-spa-sage text-white font-semibold' : 'text-spa-muted hover:text-spa-ink'}`;
+      });
+
+      // Translate Admin Panel
+      const a = ADMIN_I18N[state.lang] || ADMIN_I18N.zh;
+      const setTxt = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
+      setTxt('adm-lock-title', a.lockTitle);
+      setTxt('adm-lock-sub', a.lockSub);
+      const pinInp = document.getElementById('input-admin-pin');
+      if (pinInp) pinInp.placeholder = a.pinPh;
+      setTxt('adm-lock-submit', a.lockSubmit);
+      setTxt('btn-back-to-shop-from-lock', a.backShop);
+      setTxt('adm-title', `${s.storeName} ${a.title}`);
+      setTxt('adm-btn-push-all', a.btnPushAll);
+      setTxt('adm-btn-sync', a.btnSync);
+      setTxt('adm-btn-logout', a.btnLogout);
+      setTxt('adm-tab-lbl-orders', a.tabOrders);
+      setTxt('adm-tab-lbl-services', a.tabServices);
+      setTxt('adm-tab-lbl-setup', a.tabSetup);
+      setTxt('adm-kpi-lbl-today', a.kpiToday);
+      setTxt('adm-kpi-lbl-pending', a.kpiPending);
+      setTxt('adm-kpi-lbl-confirmed', a.kpiConfirmed);
+      setTxt('adm-kpi-lbl-revenue', a.kpiRevenue);
+      const searchInp = document.getElementById('input-order-search');
+      if (searchInp) searchInp.placeholder = a.searchPh;
+      setTxt('adm-btn-export', a.btnExport);
+      setTxt('adm-svc-hint', a.svcHint);
+      setTxt('adm-btn-add-svc', a.btnAddSvc);
+      setTxt('adm-th-order', a.thOrder);
+      setTxt('adm-th-svc', a.thSvc);
+      setTxt('adm-th-cat', a.thCat);
+      setTxt('adm-th-min', a.thMin);
+      setTxt('adm-th-price', a.thPrice);
+      setTxt('adm-th-status', a.thStatus);
+      setTxt('adm-th-action', a.thAction);
+      setTxt('adm-set-store-title', a.setStoreTitle);
+      setTxt('adm-lbl-store-name', a.lblStoreName);
+      setTxt('adm-lbl-hours', a.lblHours);
+      setTxt('adm-lbl-address', a.lblAddress);
+      setTxt('adm-lbl-phone', a.lblPhone);
+      setTxt('adm-lbl-email', a.lblEmail);
+      setTxt('adm-lbl-fx', a.lblFx);
+      setTxt('adm-lbl-pin', a.lblPin);
+      setTxt('btn-save-settings', a.btnSaveSettings);
+      setTxt('adm-gas-title', a.gasTitle);
+      setTxt('btn-save-gas-url', a.btnSaveGas);
+      setTxt('adm-btn-copy-gas', a.btnCopyGas);
+      setTxt('adm-guide-title', a.guideTitle);
+      setTxt('adm-gas-desc', a.gasDesc);
+      setTxt('adm-gas-steps-title', a.gasStepsTitle);
+      setTxt('adm-gas-step-1', a.gasStep1);
+      setTxt('adm-gas-step-2', a.gasStep2);
+      setTxt('adm-gas-step-3', a.gasStep3);
+      setTxt('adm-gh-1-t', a.gh1t);
+      setTxt('adm-gh-1-d', a.gh1d);
+      setTxt('adm-gh-2-t', a.gh2t);
+      setTxt('adm-gh-2-d', a.gh2d);
+      setTxt('adm-gh-3-t', a.gh3t);
+      setTxt('adm-gh-3-d', a.gh3d);
+      setTxt('adm-gh-4-t', a.gh4t);
+      setTxt('adm-gh-4-d', a.gh4d);
+      setTxt('adm-svc-lbl-cat', a.lblCat);
+      setTxt('adm-svc-lbl-variants', a.lblVariants);
+      setTxt('adm-btn-add-var', a.btnAddVar);
+      setTxt('adm-svc-lbl-min', a.lblMin);
+      setTxt('adm-svc-lbl-price', a.lblPrice);
+      setTxt('adm-svc-lbl-pop', a.lblPop);
+      setTxt('adm-svc-lbl-nzh', a.lblNameZh);
+      setTxt('adm-svc-lbl-nen', a.lblNameEn);
+      setTxt('adm-svc-lbl-nvi', a.lblNameVi);
+      setTxt('adm-svc-lbl-photo', a.lblPhoto);
+      setTxt('adm-btn-upload-photo', a.btnUploadPhoto);
+      setTxt('btn-reset-svc-photo', a.btnResetPhoto);
+      setTxt('adm-photo-hint', a.photoHint);
+      setTxt('adm-svc-lbl-dzh', a.lblDescZh);
+      setTxt('btn-cancel-service-modal', a.btnCancel);
+      setTxt('adm-btn-save-svc', a.btnSaveSvc);
+      // Order filter chips
+      document.querySelectorAll('.order-filter-btn').forEach(btn => {
+        const st = btn.dataset.status;
+        btn.textContent = st === 'all' ? a.filterAll : getStatusLabel(st);
+      });
+      if (state.adminUnlocked) updateSyncBadge();
+    }
+
+    // ==================== RENDER: CUSTOMER MENU ====================
+    function renderCategories() {
+      const container = document.getElementById('category-tabs');
+      container.innerHTML = CATEGORIES.map(cat => {
+        const active = state.activeCategory === cat.id;
+        return `<button data-cat="${cat.id}" class="cat-tab-btn px-4 py-2 rounded-full text-xs sm:text-sm font-medium border transition whitespace-nowrap ${
+          active
+            ? 'bg-spa-sage text-white border-spa-sage shadow-sm'
+            : 'bg-white text-spa-ink border-spa-stone hover:bg-spa-sand'
+        }">${escapeHtml(cat[state.lang] || cat.zh)}</button>`;
+      }).join('');
+      container.querySelectorAll('.cat-tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.activeCategory = btn.dataset.cat;
+          renderCategories();
+          renderServices();
+        });
+      });
+    }
+
+    function renderServices() {
+      const t = I18N[state.lang];
+      const grid = document.getElementById('services-grid');
+      const list = state.services.filter(s => s.active !== false && (state.activeCategory === 'all' || s.category === state.activeCategory));
+
+      if (list.length === 0) {
+        grid.innerHTML = `<div class="col-span-full text-center py-12 bg-white rounded-2xl border border-spa-stone text-sm text-spa-muted">目前此分類暫無上架項目</div>`;
+        return;
+      }
+
+      grid.innerHTML = list.map(svc => {
+        const variants = getServiceVariants(svc);
+        const selIdx = Math.min(state.selectedVariant[svc.id] || 0, variants.length - 1);
+        const activeVar = variants[selIdx];
+        const cartKey = `${svc.id}::${activeVar.duration}`;
+        const qty = state.cart[cartKey] || 0;
+        const totalSvcQty = variants.reduce((acc, v) => acc + (state.cart[`${svc.id}::${v.duration}`] || 0), 0);
+        const name = getServiceName(svc);
+        const desc = getServiceDesc(svc);
+
+        const variantPills = variants.length > 1
+          ? `<div class="flex flex-wrap gap-1.5 mb-3">
+              ${variants.map((v, idx) => {
+                const isActive = idx === selIdx;
+                const vQty = state.cart[`${svc.id}::${v.duration}`] || 0;
+                return `<button type="button" data-sel-svc="${svc.id}" data-sel-idx="${idx}" class="btn-sel-var px-2.5 py-1 rounded-full text-xs font-semibold border transition ${
+                  isActive
+                    ? 'bg-spa-sage text-white border-spa-sage shadow-sm'
+                    : 'bg-spa-cream text-spa-ink border-spa-stone hover:bg-spa-sand'
+                }">${v.duration} ${t.minutes}${vQty > 0 ? ` (${vQty})` : ''}</button>`;
+              }).join('')}
+            </div>`
+          : '';
+
+        const imgUrl = getServiceImage(svc);
+        return `
+          <div class="bg-white rounded-2xl border ${totalSvcQty > 0 ? 'border-spa-sage ring-1 ring-spa-sage/20' : 'border-spa-stone'} overflow-hidden flex flex-col justify-between shadow-sm hover:shadow-md transition">
+            <div>
+              <div class="relative h-40 w-full bg-spa-sand overflow-hidden">
+                <img src="${escapeHtml(imgUrl)}" alt="${escapeHtml(name)}" class="w-full h-full object-cover" loading="lazy" />
+                ${svc.popular ? `<span class="absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-spa-gold text-white shadow-sm">★ ${t.popular}</span>` : ''}
+                <span class="absolute bottom-2.5 right-2.5 inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-black/55 backdrop-blur-sm text-white text-[11px] font-semibold">
+                  <i data-lucide="clock" class="w-3 h-3"></i>
+                  ${activeVar.duration} ${t.minutes}
+                </span>
+              </div>
+              <div class="p-4 pb-2">
+              <div class="flex items-start justify-between gap-2 mb-1.5">
+                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-spa-sand text-spa-ink">${escapeHtml(getCategoryLabel(svc.category))}</span>
+              </div>
+              <h3 class="font-bold text-base text-spa-ink leading-snug mb-1.5">${escapeHtml(name)}</h3>
+              <p class="text-xs text-spa-muted leading-relaxed mb-3">${escapeHtml(desc)}</p>
+              ${variantPills}
+              </div>
+            </div>
+            <div class="flex items-end justify-between gap-3 px-4 py-3 border-t border-spa-stone/60">
+              <div>
+                <div class="font-bold text-lg text-spa-ink leading-none">${formatVND(activeVar.price)}</div>
+                ${state.showTwd ? `<div class="text-[11px] text-spa-muted mt-1">${formatTWD(activeVar.price)}</div>` : ''}
+              </div>
+              ${qty === 0 ? `
+                <button data-add="${cartKey}" class="btn-add-svc inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-spa-sage hover:bg-spa-sageDark text-white text-xs font-semibold transition">
+                  <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+                  <span>${t.add}</span>
+                </button>
+              ` : `
+                <div class="inline-flex items-center gap-1 bg-spa-sand rounded-xl p-1 border border-spa-stone">
+                  <button data-dec="${cartKey}" class="btn-dec-svc w-7 h-7 rounded-lg bg-white hover:bg-spa-cream flex items-center justify-center text-spa-ink font-bold text-sm shadow-sm">-</button>
+                  <span class="w-6 text-center text-xs font-bold text-spa-ink">${qty}</span>
+                  <button data-add="${cartKey}" class="btn-add-svc w-7 h-7 rounded-lg bg-spa-sage hover:bg-spa-sageDark text-white flex items-center justify-center font-bold text-sm">+</button>
+                </div>
+              `}
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      grid.querySelectorAll('.btn-sel-var').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.selectedVariant[btn.dataset.selSvc] = Number(btn.dataset.selIdx) || 0;
+          renderServices();
+        });
+      });
+      grid.querySelectorAll('.btn-add-svc').forEach(btn => {
+        btn.addEventListener('click', () => updateCartQty(btn.dataset.add, 1));
+      });
+      grid.querySelectorAll('.btn-dec-svc').forEach(btn => {
+        btn.addEventListener('click', () => updateCartQty(btn.dataset.dec, -1));
+      });
+      lucide.createIcons();
+    }
+
+    function updateCartQty(id, delta) {
+      const next = Math.max(0, (state.cart[id] || 0) + delta);
+      if (next === 0) delete state.cart[id];
+      else state.cart[id] = next;
+      renderServices();
+      renderCartUI();
+    }
+
+    function renderCartUI() {
+      const t = I18N[state.lang];
+      const sum = computeCartSummary();
+
+      document.getElementById('cart-count-badge').textContent = sum.itemCount;
+
+      const stickyBar = document.getElementById('sticky-cart-bar');
+      if (state.view === 'customer' && sum.itemCount > 0) {
+        stickyBar.classList.remove('hidden');
+        document.getElementById('sticky-items-count').textContent = t.stickyItems(sum.itemCount);
+        document.getElementById('sticky-total-min').textContent = t.stickyMin(sum.perPersonMin);
+        document.getElementById('sticky-total-price').textContent = formatVND(sum.totalPrice);
+      } else {
+        stickyBar.classList.add('hidden');
+      }
+
+      const empty = document.getElementById('cart-empty-state');
+      const sec = document.getElementById('cart-items-section');
+      const footer = document.getElementById('cart-footer');
+      if (sum.itemCount === 0) {
+        empty.classList.remove('hidden');
+        sec.classList.add('hidden');
+        footer.classList.add('hidden');
+        return;
+      }
+      empty.classList.add('hidden');
+      sec.classList.remove('hidden');
+      footer.classList.remove('hidden');
+
+      const listEl = document.getElementById('cart-items-list');
+      listEl.innerHTML = sum.items.map(it => {
+        const svc = state.services.find(s => s.id === it.id);
+        const displayName = svc ? getServiceName(svc) : it.name;
+        return `
+          <div class="flex items-center justify-between gap-2 p-3 rounded-xl bg-white border border-spa-stone">
+            <div class="min-w-0">
+              <div class="font-semibold text-sm text-spa-ink truncate">${escapeHtml(displayName)}</div>
+              <div class="text-xs text-spa-muted">${it.duration} ${t.minutes} · ${formatVND(it.price)}</div>
+            </div>
+            <div class="inline-flex items-center gap-1 bg-spa-sand rounded-lg p-0.5 shrink-0">
+              <button data-cart-dec="${it.cartKey}" class="w-6 h-6 rounded bg-white text-spa-ink font-bold text-xs">-</button>
+              <span class="w-5 text-center text-xs font-bold">${it.qty}</span>
+              <button data-cart-inc="${it.cartKey}" class="w-6 h-6 rounded bg-spa-sage text-white font-bold text-xs">+</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      listEl.querySelectorAll('[data-cart-dec]').forEach(btn => {
+        btn.addEventListener('click', () => updateCartQty(btn.dataset.cartDec, -1));
+      });
+      listEl.querySelectorAll('[data-cart-inc]').forEach(btn => {
+        btn.addEventListener('click', () => updateCartQty(btn.dataset.cartInc, 1));
+      });
+
+      document.getElementById('cart-summary-duration').textContent = `${sum.perPersonMin} ${t.minutes} × ${sum.guests}`;
+      document.getElementById('cart-summary-total').textContent = formatVND(sum.totalPrice);
+      document.getElementById('cart-summary-twd').textContent = state.showTwd ? formatTWD(sum.totalPrice) : '';
+    }
+
+    function openCart() {
+      document.getElementById('drawer-cart').classList.remove('hidden');
+      renderCartUI();
+    }
+    function closeCart() {
+      document.getElementById('drawer-cart').classList.add('hidden');
+    }
+
+    // ==================== SUBMIT BOOKING ====================
+    async function handleBookingSubmit(e) {
+      e.preventDefault();
+      const sum = computeCartSummary();
+      if (sum.itemCount === 0) {
+        showToast('請先選擇至少一項服務', 'error');
+        return;
+      }
+
+      const name = document.getElementById('book-name').value.trim();
+      const phone = document.getElementById('book-phone').value.trim();
+      const email = document.getElementById('book-email').value.trim();
+      const date = document.getElementById('book-date').value;
+      const time = document.getElementById('book-time').value;
+      const guests = Number(document.getElementById('book-guests').value) || 1;
+      const therapistPref = document.getElementById('book-therapist-pref').value;
+      const note = document.getElementById('book-note').value.trim();
+
+      if (!name || !phone || !date || !time) {
+        showToast('請填寫必填欄位', 'error');
+        return;
+      }
+
+      const rand = Math.floor(100 + Math.random() * 900);
+      const compactDate = date.replace(/-/g, '').slice(2);
+      const order = {
+        id: `LS-${compactDate}-${rand}`,
+        createdAt: new Date().toISOString(),
+        date,
+        time,
+        guests,
+        name,
+        phone,
+        email,
+        therapistPref,
+        assignedTherapist: '',
+        note,
+        items: sum.items,
+        totalMinutes: sum.perPersonMin,
+        totalPrice: sum.totalPrice,
+        status: 'pending'
+      };
+
+      const submitBtn = document.getElementById('btn-submit-booking');
+      submitBtn.disabled = true;
+
+      // Save locally first
+      state.orders.unshift(order);
+      saveJSON(STORAGE_KEYS.orders, state.orders);
+
+      // Sync to Google Apps Script if configured
+      const cloudSynced = await pushToCloud({ action: 'createOrder', order }, true);
+
+      submitBtn.disabled = false;
+      closeCart();
+      state.cart = {};
+      document.getElementById('form-booking').reset();
+      document.getElementById('book-date').value = todayISO();
+      populateTimeSlots();
+      renderServices();
+      renderCartUI();
+      if (state.view === 'admin' && state.adminUnlocked) renderAdminOrders();
+
+      // Show confirmation modal
+      const itemText = order.items.map(i => `${i.name} x${i.qty} (${i.duration}分)`).join('、');
+      document.getElementById('confirm-summary-box').innerHTML = `
+        <div class="flex justify-between"><span class="text-spa-muted">訂單編號</span><strong class="text-spa-ink">${escapeHtml(order.id)}</strong></div>
+        <div class="flex justify-between"><span class="text-spa-muted">預約時間</span><strong class="text-spa-ink">${escapeHtml(order.date)} ${escapeHtml(order.time)}</strong></div>
+        <div class="flex justify-between"><span class="text-spa-muted">預約姓名 / 人數</span><strong class="text-spa-ink">${escapeHtml(order.name)}（${order.guests} 位）</strong></div>
+        <div class="flex justify-between"><span class="text-spa-muted">聯絡方式</span><span class="text-spa-ink">${escapeHtml(order.phone)}</span></div>
+        <div class="pt-1.5 border-t border-spa-stone"><span class="text-spa-muted block mb-0.5">預約項目：</span><span class="text-spa-ink font-medium">${escapeHtml(itemText)}</span></div>
+        <div class="flex justify-between pt-1.5 border-t border-spa-stone"><span class="text-spa-muted">預估總金額</span><strong class="text-spa-sage text-sm">${formatVND(order.totalPrice)}</strong></div>
+        ${cloudSynced ? `<div class="text-[11px] text-emerald-700 pt-1">✓ 已同步送出至店家雲端後台</div>` : ''}
+      `;
+
+      const waMsg = [
+        `您好 ${state.settings.storeName}，我已完成線上預約：`,
+        `單號：${order.id}`,
+        `時間：${order.date} ${order.time}`,
+        `人數：${order.guests} 位（偏好：${order.therapistPref}）`,
+        `姓名：${order.name}`,
+        `聯絡：${order.phone}`,
+        `項目：${itemText}`,
+        `總計：${formatVND(order.totalPrice)}`,
+        order.note ? `備註：${order.note}` : ''
+      ].filter(Boolean).join('\n');
+
+      document.getElementById('confirm-whatsapp-btn').href = `https://wa.me/${cleanPhoneForWa(state.settings.phone)}?text=${encodeURIComponent(waMsg)}`;
+      const modal = document.getElementById('modal-confirm');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      lucide.createIcons();
+    }
+
+    // ==================== VIEW SWITCHING ====================
+    function switchView(view) {
+      state.view = view;
+      document.getElementById('view-customer').classList.toggle('hidden', view !== 'customer');
+      document.getElementById('view-admin').classList.toggle('hidden', view !== 'admin');
+      applySettingsAndI18n();
+      renderCartUI();
+      if (view === 'admin') {
+        renderAdminGate();
+      }
+      lucide.createIcons();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function renderAdminGate() {
+      document.getElementById('admin-lock-screen').classList.toggle('hidden', state.adminUnlocked);
+      document.getElementById('admin-workspace').classList.toggle('hidden', !state.adminUnlocked);
+      if (state.adminUnlocked) {
+        updateSyncBadge();
+        switchAdminTab(state.adminTab);
+      }
+    }
+
+    function updateSyncBadge() {
+      const el = document.getElementById('sync-status-badge');
+      const a = ADMIN_I18N[state.lang] || ADMIN_I18N.zh;
+      if (getGasUrl()) {
+        el.className = 'inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200';
+        el.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span><span>${escapeHtml(a.syncOk)}</span>`;
+      } else {
+        el.className = 'inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-amber-50 text-amber-800 border border-amber-200';
+        el.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span><span>${escapeHtml(a.syncLocal)}</span>`;
+      }
+    }
+
+    function switchAdminTab(tab) {
+      state.adminTab = tab;
+      document.querySelectorAll('.admin-tab-btn').forEach(btn => {
+        const active = btn.dataset.adminTab === tab;
+        btn.className = `admin-tab-btn px-4 py-2.5 text-sm font-semibold border-b-2 transition whitespace-nowrap flex items-center gap-1.5 ${
+          active ? 'border-spa-sage text-spa-sage' : 'border-transparent text-spa-muted hover:text-spa-ink'
+        }`;
+      });
+      document.getElementById('admin-tab-orders').classList.toggle('hidden', tab !== 'orders');
+      document.getElementById('admin-tab-services').classList.toggle('hidden', tab !== 'services');
+      document.getElementById('admin-tab-setup').classList.toggle('hidden', tab !== 'setup');
+
+      if (tab === 'orders') renderAdminOrders();
+      if (tab === 'services') renderAdminServices();
+      if (tab === 'setup') populateSettingsForm();
+      lucide.createIcons();
+    }
+
+    // ==================== ADMIN: ORDERS ====================
+    function renderAdminOrders() {
+      const today = todayISO();
+      const validOrders = state.orders.filter(o => o.status !== 'cancelled');
+      document.getElementById('kpi-today').textContent = state.orders.filter(o => o.date === today && o.status !== 'cancelled').length;
+      document.getElementById('kpi-pending').textContent = state.orders.filter(o => o.status === 'pending').length;
+      document.getElementById('kpi-confirmed').textContent = state.orders.filter(o => o.status === 'confirmed').length;
+      const rev = validOrders.reduce((acc, o) => acc + (Number(o.totalPrice) || 0), 0);
+      document.getElementById('kpi-revenue').textContent = formatVND(rev);
+
+      document.querySelectorAll('.order-filter-btn').forEach(btn => {
+        const active = btn.dataset.status === state.orderFilter;
+        btn.className = `order-filter-btn px-3 py-1.5 rounded-full text-xs font-medium border transition whitespace-nowrap ${
+          active ? 'bg-spa-sage text-white border-spa-sage' : 'bg-white text-spa-ink border-spa-stone hover:bg-spa-sand'
+        }`;
+      });
+
+      const q = state.orderSearch.trim().toLowerCase();
+      const filtered = state.orders.filter(o => {
+        if (state.orderFilter !== 'all' && o.status !== state.orderFilter) return false;
+        if (!q) return true;
+        return [o.id, o.name, o.phone, o.date, o.note].join(' ').toLowerCase().includes(q);
+      });
+
+      const container = document.getElementById('admin-orders-list');
+      const a = ADMIN_I18N[state.lang] || ADMIN_I18N.zh;
+      if (filtered.length === 0) {
+        container.innerHTML = `<div class="bg-white rounded-2xl border border-spa-stone p-10 text-center text-sm text-spa-muted">${escapeHtml(a.emptyOrders)}</div>`;
+        return;
+      }
+
+      container.innerHTML = filtered.map(o => {
+        const meta = STATUS_META[o.status] || STATUS_META.pending;
+        const itemSummary = (o.items || []).map(i => {
+          const matchedSvc = state.services.find(s => s.id === i.id);
+          const nm = matchedSvc ? getServiceName(matchedSvc) : i.name;
+          return `${nm} ×${i.qty} (${i.duration} ${a.minUnit})`;
+        }).join('、');
+        const guestWa = cleanPhoneForWa(o.phone);
+        const replyMsg = a.waReplyTpl(o, state.settings.storeName);
+
+        return `
+          <div class="bg-white rounded-2xl border border-spa-stone p-4 sm:p-5 shadow-sm space-y-3">
+            <div class="flex flex-wrap items-start justify-between gap-2">
+              <div>
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="font-bold text-sm text-spa-ink">${escapeHtml(o.id)}</span>
+                  <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold border ${meta.cls}">${escapeHtml(getStatusLabel(o.status))}</span>
+                  <span class="text-xs text-spa-muted">${escapeHtml(o.date)} ${escapeHtml(o.time)} · ${o.guests} ${escapeHtml(a.guestsUnit)}</span>
+                </div>
+                <div class="text-sm font-semibold text-spa-ink mt-1">${escapeHtml(o.name)} <span class="font-normal text-xs text-spa-muted">· ${escapeHtml(o.phone)}</span></div>
+              </div>
+              <div class="text-right">
+                <div class="font-bold text-base text-spa-sage">${formatVND(o.totalPrice)}</div>
+                <div class="text-[11px] text-spa-muted">${escapeHtml(a.prefLabel)}: ${escapeHtml(o.therapistPref || '—')}</div>
+              </div>
+            </div>
+
+            <div class="bg-spa-cream rounded-xl p-3 text-xs space-y-1">
+              <div><span class="text-spa-muted">${escapeHtml(a.itemsLabel)}</span><span class="font-medium text-spa-ink">${escapeHtml(itemSummary)}</span></div>
+              ${o.note ? `<div><span class="text-spa-muted">${escapeHtml(a.noteLabel)}</span><span class="text-spa-ink">${escapeHtml(o.note)}</span></div>` : ''}
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+              <div class="flex flex-wrap items-center gap-2">
+                <select data-order-status="${o.id}" class="px-2.5 py-1.5 rounded-xl border border-spa-stone bg-white text-xs font-medium">
+                  <option value="pending" ${o.status === 'pending' ? 'selected' : ''}>${escapeHtml(a.statusPrefix + getStatusLabel('pending'))}</option>
+                  <option value="confirmed" ${o.status === 'confirmed' ? 'selected' : ''}>${escapeHtml(a.statusPrefix + getStatusLabel('confirmed'))}</option>
+                  <option value="completed" ${o.status === 'completed' ? 'selected' : ''}>${escapeHtml(a.statusPrefix + getStatusLabel('completed'))}</option>
+                  <option value="cancelled" ${o.status === 'cancelled' ? 'selected' : ''}>${escapeHtml(a.statusPrefix + getStatusLabel('cancelled'))}</option>
+                </select>
+                <input data-order-therapist="${o.id}" type="text" value="${escapeHtml(o.assignedTherapist || '')}" placeholder="${escapeHtml(a.therapistPh)}" class="px-2.5 py-1.5 rounded-xl border border-spa-stone text-xs w-40 sm:w-48" />
+              </div>
+              <div class="flex items-center gap-1.5">
+                ${guestWa ? `<a href="https://wa.me/${guestWa}?text=${encodeURIComponent(replyMsg)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-medium transition"><i data-lucide="message-circle" class="w-3.5 h-3.5"></i><span>${escapeHtml(a.btnWaReply)}</span></a>` : ''}
+                <button data-order-del="${o.id}" class="p-1.5 rounded-xl border border-spa-stone text-spa-muted hover:text-rose-600 hover:border-rose-200 hover:bg-rose-50 transition" title="${escapeHtml(a.btnDel)}">
+                  <i data-lucide="trash-2" class="w-4 h-4"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      container.querySelectorAll('[data-order-status]').forEach(sel => {
+        sel.addEventListener('change', () => updateOrderField(sel.dataset.orderStatus, 'status', sel.value));
+      });
+      container.querySelectorAll('[data-order-therapist]').forEach(inp => {
+        inp.addEventListener('change', () => updateOrderField(inp.dataset.orderTherapist, 'assignedTherapist', inp.value.trim()));
+      });
+      container.querySelectorAll('[data-order-del]').forEach(btn => {
+        btn.addEventListener('click', async () => {
+          const id = btn.dataset.orderDel;
+          state.orders = state.orders.filter(o => o.id !== id);
+          saveJSON(STORAGE_KEYS.orders, state.orders);
+          renderAdminOrders();
+          const synced = await pushToCloud({ action: 'deleteOrder', id }, true);
+          showToast(synced ? `已刪除訂單 ${id} 並同步雲端` : `已刪除訂單 ${id}`);
+        });
+      });
+      lucide.createIcons();
+    }
+
+    async function updateOrderField(orderId, field, value) {
+      const target = state.orders.find(o => o.id === orderId);
+      if (!target) return;
+      target[field] = value;
+      saveJSON(STORAGE_KEYS.orders, state.orders);
+      renderAdminOrders();
+      showToast('訂單已更新', 'success');
+
+      await pushToCloud({ action: 'updateOrder', id: orderId, field, value }, true);
+    }
+
+    async function syncOrdersFromCloud() {
+      await syncAllFromCloud(true);
+    }
+
+    function exportOrdersCSV() {
+      const headers = ['訂單編號', '狀態', '預約日期', '時段', '人數', '姓名', '電話/WhatsApp', '項目', '分鐘數', '總金額(VND)', '指派師父', '偏好', '備註'];
+      const rows = state.orders.map(o => [
+        o.id,
+        getStatusLabel(o.status),
+        o.date,
+        o.time,
+        o.guests,
+        o.name,
+        o.phone,
+        (o.items || []).map(i => `${i.name}x${i.qty}`).join('; '),
+        o.totalMinutes,
+        o.totalPrice,
+        o.assignedTherapist || '',
+        o.therapistPref || '',
+        o.note || ''
+      ]);
+      const csv = '\uFEFF' + [headers, ...rows].map(r => r.map(v => `"${String(v ?? '').replace(/"/g, '""')}"`).join(',')).join('\n');
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `MISS_THUY_SPA_Orders_${todayISO()}.csv`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+      showToast('已匯出 CSV 檔案', 'success');
+    }
+
+    // ==================== ADMIN: SERVICES ====================
+    function renderAdminServices() {
+      const tbody = document.getElementById('admin-services-tbody');
+      const a = ADMIN_I18N[state.lang] || ADMIN_I18N.zh;
+      const totalSvcs = state.services.length;
+      tbody.innerHTML = state.services.map((svc, idx) => {
+        const cat = CATEGORIES.find(c => c.id === svc.category);
+        const primaryName = getServiceName(svc);
+        const subName = state.lang === 'vi' ? (svc.name.zh || svc.name.en || '') : (svc.name.vi || svc.name.en || '');
+        const isFirst = idx === 0;
+        const isLast = idx === totalSvcs - 1;
+        return `
+          <tr class="hover:bg-spa-cream/50 transition">
+            <td class="px-3 py-3 whitespace-nowrap">
+              <div class="inline-flex items-center gap-1">
+                <button type="button" data-svc-move="${svc.id}" data-dir="-1" title="${escapeHtml(a.moveUp)}" ${isFirst ? 'disabled' : ''} class="w-7 h-7 rounded-lg border border-spa-stone bg-white hover:bg-spa-sand flex items-center justify-center text-spa-ink transition ${isFirst ? 'opacity-30 cursor-not-allowed' : ''}">
+                  <i data-lucide="arrow-up" class="w-3.5 h-3.5"></i>
+                </button>
+                <button type="button" data-svc-move="${svc.id}" data-dir="1" title="${escapeHtml(a.moveDown)}" ${isLast ? 'disabled' : ''} class="w-7 h-7 rounded-lg border border-spa-stone bg-white hover:bg-spa-sand flex items-center justify-center text-spa-ink transition ${isLast ? 'opacity-30 cursor-not-allowed' : ''}">
+                  <i data-lucide="arrow-down" class="w-3.5 h-3.5"></i>
+                </button>
+              </div>
+            </td>
+            <td class="px-4 py-3">
+              <div class="flex items-center gap-2.5">
+                <img src="${escapeHtml(getServiceImage(svc))}" alt="" class="w-11 h-11 rounded-lg object-cover shrink-0 border border-spa-stone bg-spa-sand" />
+                <div class="min-w-0">
+                  <div class="font-semibold text-spa-ink">${escapeHtml(primaryName)}</div>
+                  <div class="text-[11px] text-spa-muted truncate max-w-xs">${escapeHtml(subName)}</div>
+                </div>
+              </div>
+            </td>
+            <td class="px-3 py-3 text-xs">${escapeHtml(cat ? (cat[state.lang] || cat.zh) : svc.category)}</td>
+            <td class="px-3 py-3 font-medium text-xs space-y-0.5">${getServiceVariants(svc).map(v => `<div>${v.duration} ${escapeHtml(a.minUnit)}</div>`).join('')}</td>
+            <td class="px-3 py-3 font-semibold text-spa-sage text-xs space-y-0.5">${getServiceVariants(svc).map(v => `<div>${formatVND(v.price)}</div>`).join('')}</td>
+            <td class="px-3 py-3">
+              <button data-svc-toggle="${svc.id}" class="px-2.5 py-1 rounded-full text-[11px] font-semibold border transition ${
+                svc.active !== false
+                  ? 'bg-emerald-50 text-emerald-700 border-emerald-200'
+                  : 'bg-slate-100 text-slate-500 border-slate-200'
+              }">${svc.active !== false ? escapeHtml(a.activeOn) : escapeHtml(a.activeOff)}</button>
+            </td>
+            <td class="px-4 py-3 text-right whitespace-nowrap space-x-1">
+              <button data-svc-edit="${svc.id}" class="px-2.5 py-1 rounded-lg border border-spa-stone hover:bg-spa-sand text-xs font-medium">${escapeHtml(a.btnEdit)}</button>
+              <button data-svc-del="${svc.id}" class="px-2.5 py-1 rounded-lg border border-rose-200 text-rose-600 hover:bg-rose-50 text-xs font-medium">${escapeHtml(a.btnDel)}</button>
+            </td>
+          </tr>
+        `;
+      }).join('');
+
+      tbody.querySelectorAll('[data-svc-toggle]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const svc = state.services.find(s => s.id === btn.dataset.svcToggle);
+          if (!svc) return;
+          svc.active = svc.active === false ? true : false;
+          saveJSON(STORAGE_KEYS.services, state.services);
+          renderAdminServices();
+          renderServices();
+          pushToCloud({ action: 'saveServices', services: state.services }, true).then(ok => {
+            showToast(ok ? (svc.active ? '項目已上架並同步雲端' : '項目已下架並同步雲端') : (svc.active ? '項目已重新上架' : '項目已下架'), ok ? 'success' : 'info');
+          });
+        });
+      });
+      tbody.querySelectorAll('[data-svc-edit]').forEach(btn => {
+        btn.addEventListener('click', () => openServiceModal(btn.dataset.svcEdit));
+      });
+      tbody.querySelectorAll('[data-svc-move]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const id = btn.dataset.svcMove;
+          const dir = Number(btn.dataset.dir);
+          const idx = state.services.findIndex(x => x.id === id);
+          const targetIdx = idx + dir;
+          if (idx < 0 || targetIdx < 0 || targetIdx >= state.services.length) return;
+          const temp = state.services[idx];
+          state.services[idx] = state.services[targetIdx];
+          state.services[targetIdx] = temp;
+          saveJSON(STORAGE_KEYS.services, state.services);
+          renderAdminServices();
+          renderServices();
+          pushToCloud({ action: 'saveServices', services: state.services }, true).then(ok => {
+            showToast(ok ? a.toastOrderMoved : '已調整順序（本機）', 'success');
+          });
+        });
+      });
+      tbody.querySelectorAll('[data-svc-del]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.services = state.services.filter(s => s.id !== btn.dataset.svcDel);
+          saveJSON(STORAGE_KEYS.services, state.services);
+          renderAdminServices();
+          renderServices();
+          pushToCloud({ action: 'saveServices', services: state.services }, true).then(ok => {
+            showToast(ok ? '已刪除並同步雲端（手機重新整理即可看到）' : '已刪除服務項目', ok ? 'success' : 'info');
+          });
+        });
+      });
+      lucide.createIcons();
+    }
+
+    function renderVariantEditorRows(variants) {
+      const container = document.getElementById('svc-variants-list');
+      const a = ADMIN_I18N[state.lang] || ADMIN_I18N.zh;
+      const list = (variants && variants.length > 0) ? variants : [{ duration: 60, price: 350000 }];
+      container.innerHTML = list.map((v, idx) => `
+        <div class="variant-row flex items-center gap-2">
+          <div class="flex-1 flex items-center gap-1 bg-white border border-spa-stone rounded-xl px-2.5 py-1.5">
+            <input type="number" min="10" step="5" value="${Number(v.duration) || 60}" class="var-dur w-full text-xs focus:outline-none" placeholder="60" required />
+            <span class="text-[11px] text-spa-muted shrink-0">${escapeHtml(a.minUnit)}</span>
+          </div>
+          <div class="flex-1 flex items-center gap-1 bg-white border border-spa-stone rounded-xl px-2.5 py-1.5">
+            <input type="number" min="0" step="10000" value="${Number(v.price) || 0}" class="var-price w-full text-xs focus:outline-none" placeholder="350000" required />
+            <span class="text-[11px] text-spa-muted shrink-0">₫</span>
+          </div>
+          <button type="button" class="btn-del-var p-1.5 rounded-lg border border-rose-200 text-rose-600 hover:bg-rose-50 transition ${list.length <= 1 ? 'opacity-40 pointer-events-none' : ''}" title="${escapeHtml(a.btnDel)}">
+            <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+          </button>
+        </div>
+      `).join('');
+
+      container.querySelectorAll('.btn-del-var').forEach((btn, idx) => {
+        btn.addEventListener('click', () => {
+          const cur = readVariantEditorRows();
+          if (cur.length <= 1) return;
+          cur.splice(idx, 1);
+          renderVariantEditorRows(cur);
+        });
+      });
+      lucide.createIcons();
+    }
+
+    function readVariantEditorRows() {
+      const rows = Array.from(document.querySelectorAll('#svc-variants-list .variant-row'));
+      return rows.map(r => ({
+        duration: Number(r.querySelector('.var-dur').value) || 60,
+        price: Number(r.querySelector('.var-price').value) || 0
+      }));
+    }
+
+    function openServiceModal(id = null) {
+      const modal = document.getElementById('modal-service');
+      const form = document.getElementById('form-service');
+      form.reset();
+      if (id) {
+        const svc = state.services.find(s => s.id === id);
+        if (!svc) return;
+        document.getElementById('service-modal-title').textContent = (ADMIN_I18N[state.lang] || ADMIN_I18N.zh).modalEditSvc;
+        document.getElementById('svc-id').value = svc.id;
+        document.getElementById('svc-category').value = svc.category;
+        document.getElementById('svc-popular').checked = !!svc.popular;
+        document.getElementById('svc-name-zh').value = svc.name.zh || '';
+        document.getElementById('svc-name-en').value = svc.name.en || '';
+        document.getElementById('svc-name-vi').value = svc.name.vi || '';
+        document.getElementById('svc-desc-zh').value = svc.desc.zh || '';
+        renderVariantEditorRows(getServiceVariants(svc));
+      } else {
+        document.getElementById('service-modal-title').textContent = (ADMIN_I18N[state.lang] || ADMIN_I18N.zh).modalAddSvc;
+        document.getElementById('svc-id').value = '';
+        renderVariantEditorRows([
+          { duration: 30, price: 300000 },
+          { duration: 60, price: 500000 }
+        ]);
+      }
+      // Populate photo preview & presets
+      const imgUrlInp = document.getElementById('svc-image-url');
+      const currentSvcObj = id ? state.services.find(s => s.id === id) : { category: document.getElementById('svc-category').value, name: { zh: '' } };
+      imgUrlInp.value = (id && currentSvcObj && currentSvcObj.image) ? currentSvcObj.image : '';
+      updateModalPhotoPreview(currentSvcObj);
+      renderPhotoPresetChips();
+
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function updateModalPhotoPreview(svcFallback) {
+      const val = document.getElementById('svc-image-url').value.trim();
+      const prev = document.getElementById('svc-photo-preview');
+      if (val) {
+        const m = PRESET_IMAGES.find(p => val === `images/${p.key}.jpg`);
+        prev.src = m ? m.path : val;
+      } else {
+        prev.src = getDefaultImageForService(svcFallback || { category: document.getElementById('svc-category').value });
+      }
+    }
+
+    function renderPhotoPresetChips() {
+      const box = document.getElementById('svc-photo-presets');
+      box.innerHTML = PRESET_IMAGES.map(p =>
+        `<button type="button" data-preset-key="${p.key}" class="px-2 py-0.5 rounded-full text-[11px] bg-white border border-spa-stone hover:bg-spa-sand text-spa-ink transition">${escapeHtml(p.label[state.lang] || p.label.zh)}</button>`
+      ).join('');
+      box.querySelectorAll('[data-preset-key]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const p = PRESET_IMAGES.find(x => x.key === btn.dataset.presetKey);
+          if (!p) return;
+          document.getElementById('svc-image-url').value = p.path;
+          document.getElementById('svc-photo-preview').src = p.path;
+        });
+      });
+    }
+
+    function compressImageFileToDataUrl(file, maxW = 420, quality = 0.62) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onerror = reject;
+        reader.onload = () => {
+          const img = new Image();
+          img.onerror = reject;
+          img.onload = () => {
+            const scale = Math.min(1, maxW / img.width);
+            const canvas = document.createElement('canvas');
+            canvas.width = Math.round(img.width * scale);
+            canvas.height = Math.round(img.height * scale);
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+            let dataUrl = canvas.toDataURL('image/jpeg', quality);
+            // Extra shrink if still near Google Sheets cell limit
+            if (dataUrl.length > 38000) {
+              dataUrl = canvas.toDataURL('image/jpeg', 0.42);
+            }
+            resolve(dataUrl);
+          };
+          img.src = reader.result;
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function closeServiceModal() {
+      const modal = document.getElementById('modal-service');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function handleServiceSave(e) {
+      e.preventDefault();
+      const id = document.getElementById('svc-id').value;
+      const variants = readVariantEditorRows().filter(v => v.duration > 0);
+      if (variants.length === 0) {
+        showToast('請至少設定一組時長與價格', 'error');
+        return;
+      }
+      variants.sort((a, b) => a.duration - b.duration);
+
+      const payload = {
+        id: id || `svc-${Date.now()}`,
+        category: document.getElementById('svc-category').value,
+        duration: variants[0].duration,
+        price: variants[0].price,
+        variants,
+        image: document.getElementById('svc-image-url').value.trim(),
+        popular: document.getElementById('svc-popular').checked,
+        active: true,
+        name: {
+          zh: document.getElementById('svc-name-zh').value.trim(),
+          en: document.getElementById('svc-name-en').value.trim() || document.getElementById('svc-name-zh').value.trim(),
+          vi: document.getElementById('svc-name-vi').value.trim() || document.getElementById('svc-name-zh').value.trim(),
+        },
+        desc: {
+          zh: document.getElementById('svc-desc-zh').value.trim(),
+          en: document.getElementById('svc-desc-zh').value.trim(),
+          vi: document.getElementById('svc-desc-zh').value.trim(),
+        }
+      };
+
+      if (id) {
+        const idx = state.services.findIndex(s => s.id === id);
+        if (idx >= 0) {
+          payload.active = state.services[idx].active !== false;
+          state.services[idx] = payload;
+        }
+      } else {
+        state.services.push(payload);
+      }
+
+      saveJSON(STORAGE_KEYS.services, state.services);
+      closeServiceModal();
+      renderAdminServices();
+      renderServices();
+      pushToCloud({ action: 'saveServices', services: state.services }, true).then(ok => {
+        showToast(ok ? (ADMIN_I18N[state.lang] || ADMIN_I18N.zh).toastSvcSaved : '服務項目已儲存（本機）', 'success');
+      });
+    }
+
+    // ==================== ADMIN: SETTINGS & GAS CODE ====================
+    function populateSettingsForm() {
+      const s = state.settings;
+      document.getElementById('set-store-name').value = s.storeName;
+      document.getElementById('set-hours').value = s.hours;
+      document.getElementById('set-address').value = s.address;
+      document.getElementById('set-phone').value = s.phone;
+      document.getElementById('set-email').value = s.email;
+      document.getElementById('set-fx-rate').value = s.fxVndPerTwd;
+      document.getElementById('set-admin-pin').value = s.adminPin;
+      document.getElementById('set-gas-url').value = HARDCODED_GAS_URL || s.gasUrl || '';
+    }
+
+    const GAS_TEMPLATE_CODE = `// 貼上至 Google 試算表 → 擴充功能 → Apps Script
+// 部署為網頁應用程式（執行身分：我 / 誰可以存取：所有人）
+// 支援三張工作表自動同步：Orders（訂單）、Services（價目表）、Settings（店家設定）
+const ORDERS_SHEET = 'Orders';
+const SERVICES_SHEET = 'Services';
+const SETTINGS_SHEET = 'Settings';
+
+function getOrCreateSheet(name, headers) {
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  let sh = ss.getSheetByName(name);
+  if (!sh) {
+    sh = ss.insertSheet(name);
+    if (headers && headers.length) sh.appendRow(headers);
+  }
+  return sh;
+}
+
+function readOrders() {
+  const sh = getOrCreateSheet(ORDERS_SHEET, ['id', 'createdAt', 'date', 'time', 'guests', 'name', 'phone', 'email', 'therapistPref', 'assignedTherapist', 'note', 'itemsJson', 'totalMinutes', 'totalPrice', 'status']);
+  const rows = sh.getDataRange().getValues();
+  const headers = rows.shift() || [];
+  return rows.filter(r => r[0]).map(r => {
+    const obj = {};
+    headers.forEach((h, i) => obj[h] = r[i]);
+    try { obj.items = JSON.parse(obj.itemsJson || '[]'); } catch(err) { obj.items = []; }
+    return obj;
+  }).reverse();
+}
+
+function readServices() {
+  const sh = getOrCreateSheet(SERVICES_SHEET, ['id', 'category', 'nameJson', 'descJson', 'duration', 'price', 'popular', 'active']);
+  const rows = sh.getDataRange().getValues();
+  rows.shift();
+  return rows.filter(r => r[0]).map(r => {
+    let name = { zh: '', en: '', vi: '' };
+    let desc = { zh: '', en: '', vi: '' };
+    try { name = JSON.parse(r[2] || '{}'); } catch(err) {}
+    try { desc = JSON.parse(r[3] || '{}'); } catch(err) {}
+    return {
+      id: String(r[0]),
+      category: String(r[1] || 'body'),
+      name: name,
+      desc: desc,
+      duration: Number(r[4]) || 60,
+      price: Number(r[5]) || 0,
+      popular: r[6] === true || r[6] === 'true' || r[6] === 'TRUE',
+      active: !(r[7] === false || r[7] === 'false' || r[7] === 'FALSE')
+    };
+  });
+}
+
+function readSettings(includePin) {
+  const sh = getOrCreateSheet(SETTINGS_SHEET, ['key', 'value']);
+  const rows = sh.getDataRange().getValues();
+  rows.shift();
+  const obj = {};
+  rows.forEach(r => {
+    const k = String(r[0] || '');
+    if (!k) return;
+    if (k === 'adminPin' && !includePin) return;
+    obj[k] = k === 'fxVndPerTwd' ? Number(r[1]) || 790 : String(r[1] ?? '');
+  });
+  return obj;
+}
+
+function doGet(e) {
+  const action = (e && e.parameter && e.parameter.action) ? e.parameter.action : 'getAll';
+  let result = { ok: true };
+  if (action === 'getPublic') {
+    result.services = readServices();
+    result.settings = readSettings(false);
+  } else if (action === 'listOrders') {
+    result.orders = readOrders();
+  } else {
+    result.orders = readOrders();
+    result.services = readServices();
+    result.settings = readSettings(true);
+  }
+  result.version = 2;
+  return ContentService.createTextOutput(JSON.stringify(result))
+    .setMimeType(ContentService.MimeType.JSON);
+}
+
+function doPost(e) {
+  const data = JSON.parse(e.postData.contents || '{}');
+  if (data.action === 'createOrder' && data.order) {
+    const sh = getOrCreateSheet(ORDERS_SHEET, ['id', 'createdAt', 'date', 'time', 'guests', 'name', 'phone', 'email', 'therapistPref', 'assignedTherapist', 'note', 'itemsJson', 'totalMinutes', 'totalPrice', 'status']);
+    const o = data.order;
+    sh.appendRow([o.id, o.createdAt, o.date, o.time, o.guests, o.name, o.phone, o.email || '', o.therapistPref || '', o.assignedTherapist || '', o.note || '', JSON.stringify(o.items || []), o.totalMinutes, o.totalPrice, o.status || 'pending']);
+  } else if (data.action === 'updateOrder') {
+    const sh = getOrCreateSheet(ORDERS_SHEET, ['id', 'createdAt', 'date', 'time', 'guests', 'name', 'phone', 'email', 'therapistPref', 'assignedTherapist', 'note', 'itemsJson', 'totalMinutes', 'totalPrice', 'status']);
+    const rows = sh.getDataRange().getValues();
+    const col = rows[0].indexOf(data.field);
+    if (col >= 0) {
+      for (let i = 1; i < rows.length; i++) {
+        if (String(rows[i][0]) === String(data.id)) {
+          sh.getRange(i + 1, col + 1).setValue(data.value);
+          break;
+        }
+      }
+    }
+  } else if (data.action === 'deleteOrder') {
+    const sh = getOrCreateSheet(ORDERS_SHEET, ['id', 'createdAt', 'date', 'time', 'guests', 'name', 'phone', 'email', 'therapistPref', 'assignedTherapist', 'note', 'itemsJson', 'totalMinutes', 'totalPrice', 'status']);
+    const rows = sh.getDataRange().getValues();
+    for (let i = rows.length - 1; i >= 1; i--) {
+      if (String(rows[i][0]) === String(data.id)) {
+        sh.deleteRow(i + 1);
+        break;
+      }
+    }
+  } else if (data.action === 'saveServices' && Array.isArray(data.services)) {
+    const sh = getOrCreateSheet(SERVICES_SHEET, ['id', 'category', 'nameJson', 'descJson', 'duration', 'price', 'popular', 'active']);
+    sh.clearContents();
+    sh.appendRow(['id', 'category', 'nameJson', 'descJson', 'duration', 'price', 'popular', 'active']);
+    data.services.forEach(s => {
+      sh.appendRow([s.id, s.category, JSON.stringify(s.name || {}), JSON.stringify(s.desc || {}), Number(s.duration) || 60, Number(s.price) || 0, !!s.popular, s.active !== false]);
+    });
+  } else if (data.action === 'saveSettings' && data.settings) {
+    const sh = getOrCreateSheet(SETTINGS_SHEET, ['key', 'value']);
+    sh.clearContents();
+    sh.appendRow(['key', 'value']);
+    Object.keys(data.settings).forEach(k => {
+      if (k === 'gasUrl') return;
+      sh.appendRow([k, String(data.settings[k] ?? '')]);
+    });
+  }
+  return ContentService.createTextOutput(JSON.stringify({ ok: true }))
+    .setMimeType(ContentService.MimeType.JSON);
+}`;
+
+    function copyTextFallback(text) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => {
+          showToast('已複製 Google Apps Script 程式碼！', 'success');
+        }).catch(() => execCopy(text));
+      } else {
+        execCopy(text);
+      }
+    }
+    function execCopy(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast('已複製 Google Apps Script 程式碼！', 'success');
+      } catch (e) {
+        showToast('複製失敗，請手動選取', 'error');
+      }
+      ta.remove();
+    }
+
+    // ==================== INIT & EVENT BINDINGS ====================
+    function init() {
+      // 首次開啟時安全補上目錄缺少的項目與套餐（不會改動已修改過的舊價格）
+      const mergedInit = mergeMissingCatalogServices(normalizeCloudServices(state.services));
+      state.services = mergedInit.list;
+      if (mergedInit.addedCount > 0) {
+        saveJSON(STORAGE_KEYS.services, state.services);
+      }
+      document.getElementById('book-date').value = todayISO();
+      populateTimeSlots();
+      applySettingsAndI18n();
+      renderCategories();
+      renderServices();
+      renderCartUI();
+
+      // Header events
+      document.getElementById('btn-brand-home').addEventListener('click', () => switchView('customer'));
+      document.getElementById('btn-toggle-admin').addEventListener('click', () => switchView(state.view === 'admin' ? 'customer' : 'admin'));
+      document.getElementById('btn-open-cart').addEventListener('click', openCart);
+      document.getElementById('btn-sticky-checkout').addEventListener('click', openCart);
+      document.getElementById('btn-close-cart').addEventListener('click', closeCart);
+      document.getElementById('drawer-cart-backdrop').addEventListener('click', closeCart);
+      document.getElementById('btn-cart-browse').addEventListener('click', closeCart);
+
+      document.querySelectorAll('.lang-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.lang = btn.dataset.lang;
+          applySettingsAndI18n();
+          renderCategories();
+          renderServices();
+          renderCartUI();
+          if (state.view === 'admin' && state.adminUnlocked) {
+            renderAdminOrders();
+            renderAdminServices();
+          }
+        });
+      });
+
+      // Hero & highlights
+      document.getElementById('btn-hero-book').addEventListener('click', () => {
+        document.getElementById('section-menu').scrollIntoView({ behavior: 'smooth' });
+      });
+      document.querySelectorAll('.jump-cat-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.activeCategory = btn.dataset.jumpCat;
+          renderCategories();
+          renderServices();
+          document.getElementById('section-menu').scrollIntoView({ behavior: 'smooth' });
+        });
+      });
+
+      // TWD toggle
+      document.getElementById('toggle-twd').addEventListener('change', (e) => {
+        state.showTwd = e.target.checked;
+        renderServices();
+        renderCartUI();
+      });
+
+      // Guests recalculate
+      document.getElementById('book-guests').addEventListener('change', renderCartUI);
+
+      // Booking submit
+      document.getElementById('form-booking').addEventListener('submit', handleBookingSubmit);
+      document.getElementById('btn-close-confirm').addEventListener('click', () => {
+        const m = document.getElementById('modal-confirm');
+        m.classList.add('hidden');
+        m.classList.remove('flex');
+      });
+
+      // Admin login
+      document.getElementById('form-admin-login').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const pin = document.getElementById('input-admin-pin').value.trim();
+        if (pin === String(state.settings.adminPin || '8888')) {
+          state.adminUnlocked = true;
+          document.getElementById('input-admin-pin').value = '';
+          renderAdminGate();
+          showToast('已登入商家後台', 'success');
+          if (getGasUrl()) syncAllFromCloud(false);
+        } else {
+          showToast('PIN 碼不正確（預設：8888）', 'error');
+        }
+      });
+      document.getElementById('btn-back-to-shop-from-lock').addEventListener('click', () => switchView('customer'));
+      document.getElementById('btn-admin-logout').addEventListener('click', () => {
+        state.adminUnlocked = false;
+        switchView('customer');
+      });
+
+      // Admin tabs
+      document.querySelectorAll('.admin-tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => switchAdminTab(btn.dataset.adminTab));
+      });
+      document.querySelectorAll('.order-filter-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.orderFilter = btn.dataset.status;
+          renderAdminOrders();
+        });
+      });
+      document.getElementById('input-order-search').addEventListener('input', (e) => {
+        state.orderSearch = e.target.value;
+        renderAdminOrders();
+      });
+      document.getElementById('btn-export-csv').addEventListener('click', exportOrdersCSV);
+      document.getElementById('btn-admin-push-all').addEventListener('click', pushAllToCloud);
+      document.getElementById('btn-admin-refresh-sync').addEventListener('click', syncOrdersFromCloud);
+      document.getElementById('btn-diag-goto-setup').addEventListener('click', () => switchAdminTab('setup'));
+
+      // Service modal
+      document.getElementById('btn-open-service-modal').addEventListener('click', () => openServiceModal(null));
+      document.getElementById('btn-add-variant-row').addEventListener('click', () => {
+        const cur = readVariantEditorRows();
+        const lastDur = cur.length > 0 ? cur[cur.length - 1].duration : 30;
+        const lastPrice = cur.length > 0 ? cur[cur.length - 1].price : 300000;
+        cur.push({ duration: lastDur + 30, price: lastPrice + 150000 });
+        renderVariantEditorRows(cur);
+      });
+      document.getElementById('btn-close-service-modal').addEventListener('click', closeServiceModal);
+      document.getElementById('btn-cancel-service-modal').addEventListener('click', closeServiceModal);
+      document.getElementById('form-service').addEventListener('submit', handleServiceSave);
+      document.getElementById('svc-image-url').addEventListener('input', () => updateModalPhotoPreview());
+      document.getElementById('svc-category').addEventListener('change', () => updateModalPhotoPreview());
+      document.getElementById('btn-reset-svc-photo').addEventListener('click', () => {
+        document.getElementById('svc-image-url').value = '';
+        updateModalPhotoPreview();
+      });
+      document.getElementById('svc-photo-file').addEventListener('change', async (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        try {
+          const dataUrl = await compressImageFileToDataUrl(file);
+          if (dataUrl.length > 44000) {
+            showToast('照片仍太大，建議改用圖片網址上傳', 'error');
+            return;
+          }
+          document.getElementById('svc-image-url').value = dataUrl;
+          document.getElementById('svc-photo-preview').src = dataUrl;
+          showToast('照片已載入並壓縮，按「儲存項目」即同步', 'success');
+        } catch (err) {
+          showToast('無法讀取照片檔案', 'error');
+        }
+        e.target.value = '';
+      });
+
+      // Settings save
+      document.getElementById('btn-save-settings').addEventListener('click', () => {
+        state.settings.storeName = document.getElementById('set-store-name').value.trim() || 'MISS THỦY SPA GREEN SPACE';
+        state.settings.hours = document.getElementById('set-hours').value.trim() || '10:00 – 24:00';
+        state.settings.address = document.getElementById('set-address').value.trim();
+        state.settings.phone = document.getElementById('set-phone').value.trim();
+        state.settings.email = document.getElementById('set-email').value.trim();
+        state.settings.fxVndPerTwd = Number(document.getElementById('set-fx-rate').value) || 790;
+        state.settings.adminPin = document.getElementById('set-admin-pin').value.trim() || '8888';
+        saveJSON(STORAGE_KEYS.settings, state.settings);
+        applySettingsAndI18n();
+        renderServices();
+        const cloudSettings = Object.assign({}, state.settings);
+        delete cloudSettings.gasUrl;
+        pushToCloud({ action: 'saveSettings', settings: cloudSettings }, true).then(ok => {
+          showToast(ok ? '店家設定已儲存並同步雲端' : '店家設定已儲存（本機）', 'success');
+        });
+      });
+
+      document.getElementById('btn-save-gas-url').addEventListener('click', () => {
+        state.settings.gasUrl = document.getElementById('set-gas-url').value.trim();
+        saveJSON(STORAGE_KEYS.settings, state.settings);
+        updateSyncBadge();
+        showToast(state.settings.gasUrl ? '已儲存 Google 試算表網址' : '已切換回本機模式', 'success');
+      });
+
+      document.getElementById('btn-copy-gas-code').addEventListener('click', () => {
+        copyTextFallback(GAS_TEMPLATE_CODE);
+      });
+
+      lucide.createIcons();
+      if (getGasUrl()) loadPublicFromCloud();
+    }
+
+    window.addEventListener('DOMContentLoaded', init);
+  </script>
+</body>
+</html>
