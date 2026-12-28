@@ -9,6 +9,20 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet" />
+  <!-- ==================== SOCIAL CONTACT MODAL ==================== -->
+  <div id="modal-social" class="fixed inset-0 z-[70] hidden items-center justify-center p-4 bg-black/50 backdrop-blur-[2px]">
+    <div class="bg-white rounded-3xl max-w-sm w-full p-6 shadow-2xl animate-slide-up text-center space-y-3">
+      <div id="social-modal-badge" class="w-12 h-12 rounded-full bg-spa-sage/10 text-spa-sage flex items-center justify-center mx-auto font-bold text-lg">W</div>
+      <h3 id="social-modal-title" class="text-lg font-bold text-spa-ink">WeChat</h3>
+      <p id="social-modal-desc" class="text-xs text-spa-muted leading-relaxed"></p>
+      <div id="social-modal-id-box" class="bg-spa-cream rounded-xl border border-spa-stone px-4 py-2.5 font-mono text-sm font-bold text-spa-ink select-all"></div>
+      <div class="flex flex-col gap-2 pt-1">
+        <button type="button" id="btn-copy-social-id" class="w-full py-2.5 rounded-xl bg-spa-sage hover:bg-spa-sageDark text-white font-semibold text-sm transition">複製 ID / Copy ID</button>
+        <button type="button" id="btn-close-social-modal" class="w-full py-2 rounded-xl border border-spa-stone text-spa-ink text-xs font-medium hover:bg-spa-sand transition">關閉</button>
+      </div>
+    </div>
+  </div>
+
   <script>
     tailwind.config = {
       theme: {
@@ -51,7 +65,7 @@
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
     }
-    .botanical-card {
+    .resort-card {
       background: rgba(255, 255, 255, 0.95);
       border: 1px solid #CFE2E6;
       box-shadow: 0 8px 24px -16px rgba(23, 52, 58, 0.22);
@@ -86,38 +100,40 @@
 
   <!-- Top Navigation -->
   <header class="sticky top-0 z-40 glass-header border-b border-spa-stone/80">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-2">
+    <div class="max-w-6xl mx-auto px-2.5 sm:px-6 h-14 sm:h-16 flex items-center justify-between gap-1.5 sm:gap-2">
       <!-- Brand -->
-      <button id="btn-brand-home" class="flex items-center gap-2.5 text-left group min-w-0">
-        <div class="w-9 h-9 rounded-full bg-spa-sage text-white flex items-center justify-center shrink-0 shadow-sm group-hover:bg-spa-sageDark transition">
-          <i data-lucide="sun" class="w-5 h-5"></i>
+      <button id="btn-brand-home" class="flex items-center gap-1.5 sm:gap-2.5 text-left group min-w-0 shrink">
+        <div class="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-spa-sage text-white flex items-center justify-center shrink-0 shadow-sm group-hover:bg-spa-sageDark transition">
+          <i data-lucide="sun" class="w-4 h-4 sm:w-5 sm:h-5"></i>
         </div>
         <div class="min-w-0">
-          <div id="nav-store-name" class="font-display font-bold text-base sm:text-lg tracking-wide text-spa-ink truncate leading-tight">MISS THỦY SPA GREEN SPACE</div>
+          <div id="nav-store-name" class="font-display font-bold text-xs sm:text-lg tracking-wide text-spa-ink truncate leading-tight">MISS THỦY SPA GREEN SPACE</div>
           <div class="text-[11px] text-spa-muted truncate leading-tight hidden sm:block">Grand World · Phú Quốc</div>
         </div>
       </button>
 
       <!-- Actions -->
-      <div class="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
+      <div class="flex items-center gap-1 sm:gap-2.5 shrink-0">
         <!-- Language Switcher -->
-        <div class="flex items-center bg-spa-sand rounded-full p-0.5 border border-spa-stone text-xs font-medium">
-          <button data-lang="zh" class="lang-btn px-2 py-1 rounded-full transition">中</button>
-          <button data-lang="en" class="lang-btn px-2 py-1 rounded-full transition">EN</button>
-          <button data-lang="vi" class="lang-btn px-2 py-1 rounded-full transition">VI</button>
+        <div class="flex items-center bg-spa-sand rounded-full p-0.5 border border-spa-stone text-[10px] sm:text-xs font-medium">
+          <button data-lang="zh" class="lang-btn px-1.5 sm:px-2 py-1 rounded-full transition">中</button>
+          <button data-lang="en" class="lang-btn px-1.5 sm:px-2 py-1 rounded-full transition">EN</button>
+          <button data-lang="vi" class="lang-btn px-1.5 sm:px-2 py-1 rounded-full transition">VI</button>
+          <button data-lang="kr" class="lang-btn px-1.5 sm:px-2 py-1 rounded-full transition">KR</button>
+          <button data-lang="ru" class="lang-btn px-1.5 sm:px-2 py-1 rounded-full transition">RU</button>
         </div>
 
         <!-- View Switcher: Customer / Admin -->
-        <button id="btn-toggle-admin" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs sm:text-sm font-medium border border-spa-stone bg-white hover:bg-spa-sand text-spa-ink transition">
-          <i data-lucide="shield-check" class="w-4 h-4 text-spa-sage"></i>
-          <span id="label-admin-btn">商家後台</span>
+        <button id="btn-toggle-admin" class="inline-flex items-center gap-1 sm:gap-1.5 px-2 sm:px-3 py-1.5 rounded-full text-xs sm:text-sm font-medium border border-spa-stone bg-white hover:bg-spa-sand text-spa-ink transition" aria-label="商家後台">
+          <i data-lucide="shield-check" class="w-3.5 h-3.5 sm:w-4 sm:h-4 text-spa-sage"></i>
+          <span id="label-admin-btn" class="hidden sm:inline">商家後台</span>
         </button>
 
         <!-- Cart Button (Customer View) -->
-        <button id="btn-open-cart" class="inline-flex items-center gap-1.5 px-3 sm:px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold bg-spa-sage hover:bg-spa-sageDark text-white shadow-sm transition">
-          <i data-lucide="calendar-check" class="w-4 h-4"></i>
+        <button id="btn-open-cart" class="inline-flex items-center gap-1 sm:gap-1.5 px-2 sm:px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold bg-spa-sage hover:bg-spa-sageDark text-white shadow-sm transition">
+          <i data-lucide="calendar-check" class="w-3.5 h-3.5 sm:w-4 sm:h-4"></i>
           <span id="label-cart-btn" class="hidden sm:inline">預約清單</span>
-          <span id="cart-count-badge" class="bg-spa-gold text-white text-[11px] font-bold px-1.5 py-0.5 rounded-full min-w-[20px] text-center leading-none">0</span>
+          <span id="cart-count-badge" class="bg-spa-gold text-white text-[10px] sm:text-[11px] font-bold px-1.5 py-0.5 rounded-full min-w-[18px] sm:min-w-[20px] text-center leading-none">0</span>
         </button>
       </div>
     </div>
@@ -126,38 +142,49 @@
   <!-- ==================== CUSTOMER VIEW ==================== -->
   <main id="view-customer" class="flex-1">
     <!-- Hero Section -->
-    <section class="max-w-6xl mx-auto px-4 sm:px-6 pt-4"><div class="relative overflow-hidden bg-spa-ink rounded-[2rem] shadow-xl border border-spa-stone/70">
+    <section class="max-w-6xl mx-auto px-4 sm:px-6 pt-4"><div class="relative overflow-hidden bg-spa-ink rounded-[2rem] shadow-xl border border-spa-stone/80">
       <div class="absolute inset-0">
         <img src="images/hero.jpg" alt="MISS THỦY SPA GREEN SPACE Interior" class="w-full h-full object-cover opacity-80" />
         <div class="absolute inset-0 bg-gradient-to-r from-[#0F353C]/85 via-[#18525C]/56 to-[#0F353C]/18"></div>
       </div>
       <div class="relative max-w-6xl mx-auto px-4 sm:px-6 py-12 sm:py-20 text-white">
         <div class="max-w-2xl">
-          <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/15 backdrop-blur-sm border border-white/25 text-xs font-medium mb-4">
-            <i data-lucide="map-pin" class="w-3.5 h-3.5 text-amber-300"></i>
-            <span id="hero-location-badge">Grand World, 59, Phú Quốc, An Giang 92420越南</span>
+          <div class="flex flex-wrap items-center gap-2 mb-4">
+            <a id="hero-maps-link" href="https://maps.app.goo.gl/T8w5sdeRZaCmLZa7A" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/15 hover:bg-white/25 backdrop-blur-sm border border-white/25 text-xs font-medium transition">
+              <i data-lucide="map-pin" class="w-3.5 h-3.5 text-amber-300 shrink-0"></i>
+              <span id="hero-location-badge">Grand World, 59, Phú Quốc, An Giang 92420越南</span>
+              <span id="hero-maps-cta" class="ml-1 inline-flex items-center gap-0.5 px-2 py-0.5 rounded-full bg-amber-400/90 text-spa-ink font-semibold text-[10px]">
+                <i data-lucide="navigation" class="w-2.5 h-2.5"></i>
+                <span id="lbl-hero-nav">導航</span>
+              </span>
+            </a>
           </div>
           <h1 id="hero-title" class="font-display text-3xl sm:text-5xl font-bold tracking-tight leading-tight mb-3">
             富國島越式洗髮・精油芳療線上預約
           </h1>
           <p id="hero-subtitle" class="text-sm sm:text-base text-white/90 leading-relaxed mb-6">
-            位於富國島 Grand World 的靜謐植萃空間。線上自由挑選服務項目、確認分鐘數與透明價格，即時送出預約並透過 WhatsApp 迅速確認。
+            位於富國島 Grand World 的海島渡假芳療空間。線上自由挑選服務項目、確認分鐘數與透明價格，即時送出預約並透過 WhatsApp 迅速確認。
           </p>
           <div class="flex flex-wrap items-center gap-2.5 sm:gap-3">
             <button id="btn-hero-book" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-spa-gold hover:bg-amber-600 text-white font-semibold text-sm shadow-lg transition">
               <i data-lucide="sparkles" class="w-4 h-4"></i>
               <span id="hero-cta-book">挑選服務項目</span>
             </button>
-            <a id="hero-whatsapp-link" href="https://wa.me/84982684906" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-white/15 hover:bg-white/25 backdrop-blur-sm border border-white/30 text-white font-medium text-sm transition">
-              <i data-lucide="message-circle" class="w-4 h-4 text-emerald-300"></i>
+            <a id="hero-whatsapp-link" href="https://wa.me/84982684906" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-emerald-600/90 hover:bg-emerald-600 text-white font-semibold text-xs sm:text-sm transition shadow-sm">
+              <i data-lucide="message-circle" class="w-4 h-4"></i>
               <span>WhatsApp</span>
             </a>
-            <a id="hero-maps-link" href="https://maps.app.goo.gl/T8w5sdeRZaCmLZa7A" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-full bg-white/12 hover:bg-white/22 backdrop-blur-sm border border-white/25 text-white font-medium text-xs sm:text-sm transition">
-              <i data-lucide="navigation" class="w-3.5 h-3.5 text-amber-200"></i>
-              <span>Google Maps</span>
+            <a id="hero-line-btn" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-[#06C755] hover:bg-[#05b34c] text-white font-semibold text-xs sm:text-sm transition shadow-sm">
+              <span>LINE</span>
             </a>
+            <a id="hero-kakao-btn" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-[#FEE500] hover:bg-[#f5dc00] text-[#3C1E1E] font-bold text-xs sm:text-sm transition shadow-sm">
+              <span>KakaoTalk</span>
+            </a>
+            <button type="button" id="hero-wechat-btn" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-[#07C160] hover:bg-[#06ad56] text-white font-semibold text-xs sm:text-sm transition shadow-sm">
+              <span>WeChat</span>
+            </button>
             <div class="inline-flex items-center gap-1.5 text-xs text-white/90 px-2">
-              <i data-lucide="clock" class="w-3.5 h-3.5 text-emerald-200"></i>
+              <i data-lucide="clock" class="w-3.5 h-3.5 text-amber-200"></i>
               <span id="hero-hours">10:00 – 24:00</span>
             </div>
           </div>
@@ -168,7 +195,7 @@
     <!-- Highlight Gallery Strip -->
     <section class="max-w-6xl mx-auto px-4 sm:px-6 mt-5 relative z-10 mb-8">
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-        <div class="botanical-card rounded-2xl p-3.5 flex items-center gap-3.5 transition hover:border-spa-sage/50">
+        <div class="resort-card rounded-2xl p-3.5 flex items-center gap-3.5 transition hover:border-spa-sage/50">
           <img src="images/hairwash.jpg" alt="越式草本洗髮" class="w-24 h-20 rounded-xl object-cover shrink-0" />
           <div class="min-w-0">
             <div id="feat-1-title" class="font-bold text-sm text-spa-ink truncate">招牌越式草本洗髮</div>
@@ -179,7 +206,7 @@
             </button>
           </div>
         </div>
-        <div class="botanical-card rounded-2xl p-3.5 flex items-center gap-3.5 transition hover:border-spa-sage/50">
+        <div class="resort-card rounded-2xl p-3.5 flex items-center gap-3.5 transition hover:border-spa-sage/50">
           <img src="images/hotstone.jpg" alt="精油熱石芳療" class="w-24 h-20 rounded-xl object-cover shrink-0" />
           <div class="min-w-0">
             <div id="feat-2-title" class="font-bold text-sm text-spa-ink truncate">熱石精油全身芳療</div>
@@ -224,14 +251,23 @@
       <div class="max-w-6xl mx-auto px-4 sm:px-6 py-8 grid grid-cols-1 sm:grid-cols-3 gap-6 text-sm">
         <div>
           <div id="footer-store-name" class="font-display font-bold text-lg text-spa-ink mb-2">MISS THỦY SPA GREEN SPACE</div>
-          <p id="footer-address" class="text-spa-muted text-xs leading-relaxed">Grand World, 59, Phú Quốc, An Giang 92420越南</p>
-          <a href="https://maps.app.goo.gl/T8w5sdeRZaCmLZa7A" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-xs font-semibold text-spa-sage hover:underline mt-2"><i data-lucide="map-pin" class="w-3.5 h-3.5"></i>Google Maps</a>
+          <p id="footer-address" class="text-spa-muted text-xs leading-relaxed mb-2">Grand World, 59, Phú Quốc, An Giang 92420越南</p>
+          <a id="footer-maps-link" href="https://maps.app.goo.gl/T8w5sdeRZaCmLZa7A" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white border border-spa-stone hover:bg-spa-sand text-spa-sage text-xs font-semibold transition">
+            <i data-lucide="navigation" class="w-3.5 h-3.5"></i>
+            <span id="lbl-footer-nav">Google 地圖導航</span>
+          </a>
         </div>
         <div class="text-xs space-y-1.5 text-spa-muted">
           <div class="font-semibold text-spa-ink text-sm mb-1" id="footer-contact-title">聯絡方式</div>
           <div class="flex items-center gap-2"><i data-lucide="phone" class="w-3.5 h-3.5 text-spa-sage"></i><span id="footer-phone">+84 982 684 906</span></div>
           <div id="footer-email-row" class="flex items-center gap-2 hidden"><i data-lucide="mail" class="w-3.5 h-3.5 text-spa-sage"></i><span id="footer-email"></span></div>
           <div class="flex items-center gap-2"><i data-lucide="clock" class="w-3.5 h-3.5 text-spa-sage"></i><span id="footer-hours">10:00 – 24:00</span></div>
+          <div class="flex flex-wrap items-center gap-1.5 pt-1.5">
+            <a id="footer-wa-link" href="https://wa.me/84982684906" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-full bg-emerald-600 text-white text-[11px] font-semibold">WhatsApp</a>
+            <a id="footer-line-btn" href="#" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-full bg-[#06C755] text-white text-[11px] font-semibold">LINE</a>
+            <a id="footer-kakao-btn" href="#" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-full bg-[#FEE500] text-[#3C1E1E] text-[11px] font-bold">KakaoTalk</a>
+            <button type="button" id="footer-wechat-btn" class="px-2.5 py-1 rounded-full bg-[#07C160] text-white text-[11px] font-semibold">WeChat</button>
+          </div>
         </div>
         <div class="text-xs space-y-2">
           <div class="font-semibold text-spa-ink text-sm" id="footer-notice-title">預約須知</div>
@@ -448,6 +484,22 @@
                 <label id="adm-lbl-pin" class="block text-spa-muted mb-1">後台登入 PIN 碼</label>
                 <input id="set-admin-pin" type="text" maxlength="10" class="w-full px-3 py-2 rounded-xl border border-spa-stone" />
               </div>
+              <div class="sm:col-span-2">
+                <label id="adm-lbl-maps-url" class="block text-spa-muted mb-1">Google 地圖導航連結</label>
+                <input id="set-maps-url" type="url" placeholder="https://maps.app.goo.gl/..." class="w-full px-3 py-2 rounded-xl border border-spa-stone" />
+              </div>
+              <div>
+                <label id="adm-lbl-line" class="block text-spa-muted mb-1">LINE 加好友連結</label>
+                <input id="set-line-url" type="text" placeholder="https://line.me/ti/p/..." class="w-full px-3 py-2 rounded-xl border border-spa-stone" />
+              </div>
+              <div>
+                <label id="adm-lbl-kakao" class="block text-spa-muted mb-1">KakaoTalk 連結</label>
+                <input id="set-kakao-url" type="text" placeholder="https://open.kakao.com/o/..." class="w-full px-3 py-2 rounded-xl border border-spa-stone" />
+              </div>
+              <div class="sm:col-span-2">
+                <label id="adm-lbl-wechat" class="block text-spa-muted mb-1">WeChat ID（點擊後可一鍵複製加好友）</label>
+                <input id="set-wechat-id" type="text" placeholder="例如：missthuyspa" class="w-full px-3 py-2 rounded-xl border border-spa-stone" />
+              </div>
             </div>
             <button id="btn-save-settings" class="w-full py-2.5 rounded-xl bg-spa-sage hover:bg-spa-sageDark text-white text-xs sm:text-sm font-semibold transition">儲存店家設定</button>
           </div>
@@ -620,6 +672,32 @@
   </div>
 
   <!-- ==================== ORDER CONFIRMATION MODAL ==================== -->
+  <!-- ==================== NAIL COLOR CHART LIGHTBOX MODAL ==================== -->
+  <div id="modal-nail-chart" class="fixed inset-0 z-[80] hidden items-center justify-center p-3 sm:p-6 bg-black/75 backdrop-blur-sm">
+    <div class="bg-white rounded-3xl max-w-2xl w-full shadow-2xl overflow-hidden flex flex-col max-h-[92vh] animate-slide-up">
+      <div class="flex items-center justify-between gap-2 px-4 sm:px-5 py-3 border-b border-spa-stone bg-spa-cream">
+        <div class="flex items-center gap-2 min-w-0">
+          <i data-lucide="palette" class="w-4 h-4 text-spa-sage shrink-0"></i>
+          <h3 id="nail-chart-modal-title" class="font-bold text-sm sm:text-base text-spa-ink truncate">美甲色卡參考</h3>
+        </div>
+        <button type="button" id="btn-close-nail-chart" class="p-1.5 rounded-full hover:bg-spa-sand text-spa-ink transition" aria-label="Close">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <div class="flex items-center gap-2 px-4 sm:px-5 py-2.5 bg-white border-b border-spa-stone/70">
+        <button type="button" data-nail-tab="0" class="nail-chart-tab flex-1 py-1.5 px-3 rounded-xl text-xs font-semibold border transition"></button>
+        <button type="button" data-nail-tab="1" class="nail-chart-tab flex-1 py-1.5 px-3 rounded-xl text-xs font-semibold border transition"></button>
+      </div>
+      <div class="flex-1 overflow-auto bg-[#F5F2EC] p-2 sm:p-4 flex items-start justify-center">
+        <img id="nail-chart-modal-img" src="images/nail-chart-1.jpg" alt="Nail Color Chart" class="w-full max-w-xl h-auto rounded-2xl shadow-md object-contain" />
+      </div>
+      <div class="px-4 sm:px-5 py-2.5 border-t border-spa-stone bg-spa-cream flex items-center justify-between gap-2 text-[11px] text-spa-muted">
+        <span id="nail-chart-modal-hint">可雙指縮放查看色號</span>
+        <button type="button" id="btn-close-nail-chart-bottom" class="px-3.5 py-1.5 rounded-xl bg-spa-sage hover:bg-spa-sageDark text-white text-xs font-semibold transition">關閉</button>
+      </div>
+    </div>
+  </div>
+
   <div id="modal-confirm" class="fixed inset-0 z-[60] hidden items-center justify-center p-4 bg-black/50 backdrop-blur-[2px]">
     <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl animate-slide-up text-center">
       <div class="w-14 h-14 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto mb-3">
@@ -748,17 +826,21 @@
       hours: '10:00 – 24:00',
       fxVndPerTwd: 790,
       adminPin: '111278',
+      mapsUrl: 'https://maps.app.goo.gl/T8w5sdeRZaCmLZa7A',
+      lineUrl: '',
+      kakaoUrl: '',
+      wechatId: '',
       gasUrl: '',
     };
 
     const CATEGORIES = [
-      { id: 'all', zh: '全部項目', en: 'All Services', vi: 'Tất cả' },
-      { id: 'combo', zh: '套餐組合', en: 'Combo Packages', vi: 'Gói Combo' },
-      { id: 'hair', zh: '越式洗髮', en: 'Hair Wash', vi: 'Gội đầu' },
-      { id: 'body', zh: '身體按摩', en: 'Body Massage', vi: 'Massage body' },
-      { id: 'foot', zh: '腳底按摩', en: 'Foot Massage', vi: 'Massage chân' },
-      { id: 'hotstone', zh: '熱石芳療', en: 'Hot Stone', vi: 'Đá nóng' },
-      { id: 'nail', zh: '美甲護理', en: 'Nail Care', vi: 'Làm móng' },
+      { id: 'all', zh: '全部項目', en: 'All Services', vi: 'Tất cả', kr: '전체 메뉴', ru: 'Все услуги' },
+      { id: 'combo', zh: '套餐組合', en: 'Combo Packages', vi: 'Gói Combo', kr: '콤보 패키지', ru: 'Комбо-пакеты' },
+      { id: 'hair', zh: '越式洗髮', en: 'Hair Wash', vi: 'Gội đầu', kr: '샴푸 스파', ru: 'Мытье головы' },
+      { id: 'body', zh: '身體按摩', en: 'Body Massage', vi: 'Massage body', kr: '바디 마사지', ru: 'Массаж тела' },
+      { id: 'foot', zh: '腳底按摩', en: 'Foot Massage', vi: 'Massage chân', kr: '발 마사지', ru: 'Массаж ног' },
+      { id: 'hotstone', zh: '熱石芳療', en: 'Hot Stone', vi: 'Đá nóng', kr: '핫스톤 마사지', ru: 'Горячие камни' },
+      { id: 'nail', zh: '美甲護理', en: 'Nail Care', vi: 'Làm móng', kr: '네일 케어', ru: 'Маникюр/Педикюр' },
     ];
 
     const DEFAULT_SERVICES = [
@@ -856,7 +938,7 @@
         id: 'menu-foot',
         matchKeys: ['足底按摩', 'foot massage', 'mát xa chân', 'svc-3'],
         category: 'foot',
-        name: { zh: '泡腳 & 足底按摩', en: 'Foot Massage', vi: 'Mát xa chân' },
+        name: { zh: '泡腳 & 足底按摩', en: 'Foot Massage', vi: 'Mát xa chân', kr: '발 마사지', ru: 'Массаж ног' },
         desc: { zh: '溫熱草本泡腳搭配足底穴道按摩，舒緩步行疲勞。', en: 'Warm herbal foot soak and pressure-point foot reflexology.', vi: 'Ngâm chân thảo dược ấm và mát xa bấm huyệt chân.' },
         duration: 30,
         price: 250000,
@@ -872,7 +954,7 @@
         id: 'menu-body',
         matchKeys: ['身體&精油按摩', '身體按摩', 'body massage', 'mát xa toàn thân', 'svc-5'],
         category: 'body',
-        name: { zh: '身體 & 精油按摩', en: 'Body Massage', vi: 'Mát xa toàn thân' },
+        name: { zh: '身體 & 精油按摩', en: 'Body Massage', vi: 'Mát xa toàn thân', kr: '바디 마사지', ru: 'Массаж тела' },
         desc: { zh: '全身放鬆推拿搭配芳香精油，釋放緊繃壓力。', en: 'Full body relaxing massage with aromatic essential oil.', vi: 'Mát xa thư giãn toàn thân với tinh dầu thiên nhiên.' },
         duration: 60,
         price: 400000,
@@ -888,7 +970,7 @@
         id: 'menu-hotstone',
         matchKeys: ['熱石全身按摩', '熱石', 'hot stone', 'đá nóng', 'svc-7'],
         category: 'hotstone',
-        name: { zh: '熱石全身按摩', en: 'Hot Stone Massage', vi: 'Mát xa bằng đá nóng' },
+        name: { zh: '熱石全身按摩', en: 'Hot Stone Massage', vi: 'Mát xa bằng đá nóng', kr: '핫스톤 마사지', ru: 'Массаж горячими камнями' },
         desc: { zh: '溫熱玄武岩搭配經絡推拿，深層暖身放鬆肌肉。', en: 'Heated basalt stones glide along the body to melt deep tension.', vi: 'Đá nóng bazan giúp giữ ấm cơ thể và giải tỏa căng cơ sâu.' },
         duration: 60,
         price: 450000,
@@ -904,7 +986,7 @@
         id: 'menu-head-nape',
         matchKeys: ['頭部&肩頸', 'head&nape', 'head & nape', 'mát xa đầu, vai và cổ'],
         category: 'body',
-        name: { zh: '頭部 & 肩頸按摩', en: 'Head & Nape Massage', vi: 'Mát xa đầu, vai và cổ' },
+        name: { zh: '頭部 & 肩頸按摩', en: 'Head & Nape Massage', vi: 'Mát xa đầu, vai và cổ', kr: '두피 & 목·어깨 마사지', ru: 'Массаж головы, шеи и плеч' },
         desc: { zh: '針對頭部、頸部與肩膀深層舒壓，緩解僵硬與疲勞。', en: 'Targeted massage for scalp, neck, and shoulders to relieve stiffness.', vi: 'Mát xa chuyên sâu vùng đầu, cổ và vai gáy giúp giảm nhức mỏi.' },
         duration: 30,
         price: 250000,
@@ -920,7 +1002,7 @@
         id: 'menu-thai',
         matchKeys: ['泰式古法按摩', '泰式', 'thai massage', 'kiểu thái'],
         category: 'body',
-        name: { zh: '泰式古法按摩', en: 'Thai Massage', vi: 'Mát xa kiểu Thái' },
+        name: { zh: '泰式古法按摩', en: 'Thai Massage', vi: 'Mát xa kiểu Thái', kr: '타이 마사지', ru: 'Тайский массаж' },
         desc: { zh: '傳統泰式伸展與指壓技法，活絡全身筋骨。', en: 'Traditional Thai stretching and acupressure full-body therapy.', vi: 'Kỹ thuật kéo giãn và ấn huyệt truyền thống kiểu Thái.' },
         duration: 60,
         price: 500000,
@@ -936,7 +1018,7 @@
         id: 'menu-callus',
         matchKeys: ['磨腳皮', 'callus removal', 'mài gót chân'],
         category: 'foot',
-        name: { zh: '磨腳皮（足部去硬皮）', en: 'Callus Removal', vi: 'Mài Gót Chân' },
+        name: { zh: '磨腳皮（足部去硬皮）', en: 'Callus Removal', vi: 'Mài Gót Chân', kr: '발 스크럽 (각질 제거)', ru: 'Шлифовка стоп' },
         desc: { zh: '溫和去除足跟老廢硬皮與粗糙角質，讓雙足柔滑細緻。', en: 'Gentle heel callus and dead skin removal for smooth feet.', vi: 'Loại bỏ da chết và vết chai gót chân giúp gót chân mềm mịn.' },
         duration: 30,
         price: 250000,
@@ -950,7 +1032,7 @@
         id: 'menu-nail-cateye',
         matchKeys: ['cat-eye', 'cat - eye', '貓眼'],
         category: 'nail',
-        name: { zh: '貓眼凝膠美甲', en: 'Cat-Eye Nail Polish', vi: 'Sơn gel mắt mèo' },
+        name: { zh: '貓眼凝膠美甲', en: 'Cat-Eye Nail Polish', vi: 'Sơn gel mắt mèo', kr: '캣츠아이 젤 네일', ru: 'Гель-лак «Кошачий глаз»' },
         desc: { zh: '去角質與美甲護理搭配質感貓眼凝膠上色。', en: 'Nail exfoliation & care with glossy cat-eye gel polish.', vi: 'Chăm sóc móng và sơn gel mắt mèo cao cấp.' },
         duration: 60,
         price: 450000,
@@ -964,7 +1046,7 @@
         id: 'menu-nail-gel',
         matchKeys: ['gel polish', '凝膠上色', '凝膠單色', 'svc-8'],
         category: 'nail',
-        name: { zh: '凝膠美甲（單色）', en: 'Gel Polish', vi: 'Sơn gel' },
+        name: { zh: '凝膠美甲（單色）', en: 'Gel Polish', vi: 'Sơn gel', kr: '젤 네일', ru: 'Покрытие гель-лаком' },
         desc: { zh: '基礎甲面修護與持久光澤凝膠上色。', en: 'Nail prep and long-lasting glossy gel polish.', vi: 'Chăm sóc móng và sơn gel bền màu bóng đẹp.' },
         duration: 60,
         price: 350000,
@@ -978,7 +1060,7 @@
         id: 'menu-nail-hand',
         matchKeys: ['hand manicure', '手部基礎修護'],
         category: 'nail',
-        name: { zh: '手部基礎修護', en: 'Hand Manicure', vi: 'Chăm sóc móng tay (Manicure)' },
+        name: { zh: '手部基礎修護', en: 'Hand Manicure', vi: 'Chăm sóc móng tay (Manicure)', kr: '손 케어 (매니큐어)', ru: 'Маникюр' },
         desc: { zh: '手部去角質、修剪甲型與指緣護理。', en: 'Exfoliation, shaping, and cuticle care for hands.', vi: 'Cắt da, tạo form và chăm sóc móng tay.' },
         duration: 45,
         price: 200000,
@@ -992,7 +1074,7 @@
         id: 'menu-nail-foot',
         matchKeys: ['foot pedicure', '足部基礎修護', 'svc-9'],
         category: 'nail',
-        name: { zh: '足部基礎修護', en: 'Foot Pedicure', vi: 'Chăm sóc móng chân (Pedicure)' },
+        name: { zh: '足部基礎修護', en: 'Foot Pedicure', vi: 'Chăm sóc móng chân (Pedicure)', kr: '발 케어 (페디큐어)', ru: 'Педикюр' },
         desc: { zh: '足部去角質、修剪甲型與基礎保養。', en: 'Exfoliation, shaping, and basic cuticle care for feet.', vi: 'Cắt da, tạo form và chăm sóc móng chân.' },
         duration: 45,
         price: 200000,
@@ -1007,7 +1089,7 @@
         id: 'menu-combo-1',
         matchKeys: ['洗頭 + 臉部按摩', 'hair wash + facial massage', 'gội đầu + massage mặt'],
         category: 'combo',
-        name: { zh: '套餐：洗頭 + 臉部按摩', en: 'Combo: Hair Wash + Facial Massage', vi: 'Combo: Gội đầu + Massage mặt' },
+        name: { zh: '套餐：洗頭 + 臉部按摩', en: 'Combo: Hair Wash + Facial Massage', vi: 'Combo: Gội đầu + Massage mặt', kr: '샴푸 + 페이셜 마사지', ru: 'Мытье головы + Массаж лица' },
         desc: { zh: '越式舒壓洗頭搭配臉部輕柔按摩，快速恢復清爽精神。', en: 'Refreshing Vietnamese hair wash paired with relaxing facial massage.', vi: 'Gội đầu dưỡng sinh kết hợp massage mặt thư giãn.' },
         duration: 30,
         price: 250000,
@@ -1021,7 +1103,7 @@
         id: 'menu-combo-2',
         matchKeys: ['洗頭 + 臉部按摩 + 肩頸', 'hair wash + facial massage + neck'],
         category: 'combo',
-        name: { zh: '套餐：洗頭 + 臉部按摩 + 肩頸', en: 'Combo: Hair Wash + Facial + Neck & Shoulder', vi: 'Combo: Gội đầu + Massage mặt + Vai cổ gáy' },
+        name: { zh: '套餐：洗頭 + 臉部按摩 + 肩頸', en: 'Combo: Hair Wash + Facial + Neck & Shoulder', vi: 'Combo: Gội đầu + Massage mặt + Vai cổ gáy', kr: '샴푸 + 페이셜 + 어깨·목 마사지', ru: 'Мытье головы + Массаж лица + Плечи и шея' },
         desc: { zh: '60 分鐘完整頭部洗護、臉部舒壓與肩頸放鬆。', en: '60-min package: hair wash, facial massage, and neck & shoulder relief.', vi: 'Gói 60 phút: gội đầu, massage mặt và thư giãn cổ vai gáy.' },
         duration: 60,
         price: 400000,
@@ -1035,7 +1117,7 @@
         id: 'menu-combo-3',
         matchKeys: ['洗頭 + 足底按摩 + 肩頸', 'hair wash + foot massage + neck'],
         category: 'combo',
-        name: { zh: '套餐：洗頭 + 足底按摩 + 肩頸', en: 'Combo: Hair Wash + Foot + Neck & Shoulder', vi: 'Combo: Gội đầu + Massage chân + Vai cổ gáy' },
+        name: { zh: '套餐：洗頭 + 足底按摩 + 肩頸', en: 'Combo: Hair Wash + Foot + Neck & Shoulder', vi: 'Combo: Gội đầu + Massage chân + Vai cổ gáy', kr: '샴푸 + 발 + 어깨·목 마사지', ru: 'Мытье головы + Массаж ног + Плечи и шея' },
         desc: { zh: '旅途必選超值組合：越式洗頭、足底穴道按摩與肩頸舒壓。', en: 'Traveler favorite: hair wash, foot reflexology, plus neck & shoulder massage.', vi: 'Gói được yêu thích: gội đầu, massage chân và vai cổ gáy.' },
         duration: 90,
         price: 500000,
@@ -1050,7 +1132,7 @@
         id: 'menu-combo-4',
         matchKeys: ['洗頭 + 全身按摩 + 足底肩頸', 'hair wash + full body'],
         category: 'combo',
-        name: { zh: '套餐：洗頭 + 全身按摩 + 足底肩頸', en: 'Combo: Hair Wash + Full Body, Foot & Neck', vi: 'Combo: Gội đầu + Massage toàn thân + Chân, vai cổ gáy' },
+        name: { zh: '套餐：洗頭 + 全身按摩 + 足底肩頸', en: 'Combo: Hair Wash + Full Body, Foot & Neck', vi: 'Combo: Gội đầu + Massage toàn thân + Chân, vai cổ gáy', kr: '샴푸 + 바디 + 발·어깨·목 마사지', ru: 'Мытье головы + Массаж тела + Ноги, плечи, шея' },
         desc: { zh: '一次享受從頭到腳的頂級放鬆：洗頭、全身精油按摩、足底與肩頸。', en: 'Head-to-toe ultimate relaxation: hair wash, full body, foot, and neck & shoulder.', vi: 'Thư giãn trọn gói từ đầu đến chân: gội đầu, massage toàn thân, chân và vai cổ gáy.' },
         duration: 90,
         price: 500000,
@@ -1085,7 +1167,21 @@
           return (catSvc.matchKeys || []).some(k => exText.includes(String(k).toLowerCase()));
         });
 
-        if (!exists) {
+        if (exists) {
+          // 保留原有價格與順序，只補上缺少的韓文 / 俄文名稱
+          const matched = result.find(existing => {
+            if (existing.id === catSvc.id) return true;
+            const exText = [existing.id || '', (existing.name && existing.name.zh) || '', (existing.name && existing.name.en) || '', (existing.name && existing.name.vi) || ''].join(' ').toLowerCase();
+            if (catSvc.category === 'combo') {
+              return (existing.name && existing.name.zh === catSvc.name.zh) || (existing.name && existing.name.en && existing.name.en.toLowerCase() === catSvc.name.en.toLowerCase());
+            }
+            return (catSvc.matchKeys || []).some(k => exText.includes(String(k).toLowerCase()));
+          });
+          if (matched && matched.name && typeof matched.name === 'object') {
+            if (!matched.name.kr && catSvc.name.kr) matched.name.kr = catSvc.name.kr;
+            if (!matched.name.ru && catSvc.name.ru) matched.name.ru = catSvc.name.ru;
+          }
+        } else {
           const cleanCopy = {
             id: catSvc.id,
             category: catSvc.category,
@@ -1151,7 +1247,7 @@
         adminBtn: '商家後台',
         cartBtn: '預約清單',
         heroTitle: '富國島越式洗髮・精油芳療線上預約',
-        heroSub: '位於富國島 Grand World 的靜謐植萃空間。線上自由挑選服務項目、確認分鐘數與透明價格，即時送出預約並透過 WhatsApp 迅速確認。',
+        heroSub: '位於富國島 Grand World 的海島渡假芳療空間。線上自由挑選服務項目、確認分鐘數與透明價格，即時送出預約並透過 WhatsApp 迅速確認。',
         heroCta: '挑選服務項目',
         feat1Title: '招牌越式草本洗髮',
         feat1Desc: '香茅柚皮溫水舒壓、肩頸放鬆、頭部穴道深層按摩。',
@@ -1187,13 +1283,15 @@
         confirmWa: '用 WhatsApp 通知店家確認',
         footerContact: '聯絡方式',
         footerNotice: '預約須知',
+        navShort: '導航',
+        navFull: 'Google 地圖導航',
         footerNoticeText: '送出預約後，店家將透過 WhatsApp 或您留下的聯絡方式確認時段；本店支援到店現金付款。',
       },
       en: {
         adminBtn: 'Admin',
         cartBtn: 'Booking',
         heroTitle: 'Phu Quoc Vietnamese Hair Wash & Spa Booking',
-        heroSub: 'A serene botanical spa sanctuary in Grand World, Phu Quoc. Browse services, durations, and clear pricing, then book online in seconds.',
+        heroSub: 'A breezy island-resort spa sanctuary in Grand World, Phu Quoc. Browse services, durations, and clear pricing, then book online in seconds.',
         heroCta: 'Browse Services',
         feat1Title: 'Signature Herbal Hair Wash',
         feat1Desc: 'Warm lemongrass & pomelo wash with scalp acupressure and neck release.',
@@ -1229,13 +1327,15 @@
         confirmWa: 'Confirm on WhatsApp',
         footerContact: 'Contact',
         footerNotice: 'Booking Notice',
+        navShort: 'Maps',
+        navFull: 'Navigate on Google Maps',
         footerNoticeText: 'We will confirm your slot via WhatsApp or your provided contact. Cash payment at the store.',
       },
       vi: {
         adminBtn: 'Quản lý',
         cartBtn: 'Đặt lịch',
         heroTitle: 'Đặt lịch Gội đầu dưỡng sinh & Spa Phú Quốc',
-        heroSub: 'Không gian xanh thư giãn tại Grand World, Phú Quốc. Xem rõ giá, thời gian và đặt lịch trực tuyến nhanh chóng.',
+        heroSub: 'Không gian spa nghỉ dưỡng biển tại Grand World, Phú Quốc. Xem rõ giá, thời gian và đặt lịch trực tuyến nhanh chóng.',
         heroCta: 'Chọn dịch vụ',
         feat1Title: 'Gội đầu dưỡng sinh thảo dược',
         feat1Desc: 'Sả chanh vỏ bưởi ấm áp, bấm huyệt đầu và massage cổ vai gáy.',
@@ -1271,7 +1371,97 @@
         confirmWa: 'Xác nhận qua WhatsApp',
         footerContact: 'Liên hệ',
         footerNotice: 'Lưu ý đặt lịch',
+        navShort: 'Chỉ đường',
+        navFull: 'Mở Google Maps chỉ đường',
         footerNoticeText: 'Tiệm sẽ xác nhận lịch hẹn qua WhatsApp hoặc SĐT của bạn. Thanh toán tiền mặt tại tiệm.',
+      },
+      kr: {
+        adminBtn: '관리자',
+        cartBtn: '예약 내역',
+        heroTitle: '푸꾸옥 베트남 샴푸 & 스파 온라인 예약',
+        heroSub: '빈홀리데이 피에스타 정문 맞은편. 메뉴·시간·가격을 확인하고 간편하게 온라인 예약하세요.',
+        heroCta: '메뉴 보기',
+        feat1Title: '시그니처 허브 샴푸 스파',
+        feat1Desc: '레몬그라스·자몽 껍질 온수 샴푸, 두피 지압 및 어깨·목 마사지.',
+        feat2Title: '핫스톤 아로마 전신 테라피',
+        feat2Desc: '따뜻한 현무암 스톤과 천연 아로마 오일로 여행의 피로를 풀어드립니다.',
+        viewBtn: '메뉴 보기',
+        menuHeading: '서비스 메뉴 및 가격표',
+        menuSub: '원하는 항목과 시간을 선택해 예약하세요 (현장 현금 결제).',
+        showTwd: '예상 대만달러(TWD) 표시',
+        popular: '인기',
+        minutes: '분',
+        add: '담기',
+        added: '추가됨',
+        stickyItems: (n) => `${n}개 항목`,
+        stickyMin: (m) => `${m}분`,
+        stickyCta: '예약 정보 입력',
+        cartTitle: '예약 내용 확인',
+        cartSub: '방문 날짜·시간 및 연락처를 입력해주세요',
+        cartEmpty: '선택된 서비스가 없습니다',
+        cartBrowse: '메뉴 보기',
+        cartSumLabel: '예상 시간 및 총 금액 (1인 × 인원)',
+        lblDate: '예약 날짜 *',
+        lblTime: '예약 시간 *',
+        lblGuests: '인원 *',
+        lblPref: '관리사 선호',
+        lblName: '성함 *',
+        lblPhone: '전화번호 / KakaoTalk / WhatsApp *',
+        lblEmail: '이메일 (선택)',
+        lblNote: '요청 사항 (선택)',
+        submitBtn: '예약 신청하기',
+        confirmTitle: '예약이 접수되었습니다!',
+        confirmSub: '예약 번호를 저장하거나 아래 버튼을 눌러 WhatsApp으로 빠르게 확정하세요.',
+        confirmWa: 'WhatsApp으로 확정하기',
+        footerContact: '연락처',
+        footerNotice: '예약 안내',
+        navShort: '길찾기',
+        navFull: 'Google 지도 길찾기',
+        footerNoticeText: '예약 접수 후 WhatsApp 또는 남겨주신 연락처로 확정 안내드립니다. 현장 현금 결제 가능합니다.',
+      },
+      ru: {
+        adminBtn: 'Админ',
+        cartBtn: 'Бронь',
+        heroTitle: 'Онлайн-запись в MISS THỦY SPA GREEN SPACE на Фукуоке',
+        heroSub: 'Прямо напротив главного входа Grand World. Услуги, время и прозрачные цены — бронируйте онлайн.',
+        heroCta: 'Выбрать услугу',
+        feat1Title: 'Фирменное травяное мытье головы',
+        feat1Desc: 'Травяной уход с лемонграссом, массаж головы, шеи и плеч.',
+        feat2Title: 'Массаж горячими камнями',
+        feat2Desc: 'Нагретые базальтовые камни и эфирные масла для глубокого расслабления.',
+        viewBtn: 'Смотреть',
+        menuHeading: 'Меню услуг и цены',
+        menuSub: 'Выберите процедуры и длительность (оплата наличными в салоне).',
+        showTwd: 'Показать примерную цену в TWD',
+        popular: 'Хит',
+        minutes: 'мин',
+        add: 'Выбрать',
+        added: 'Добавлено',
+        stickyItems: (n) => `${n} усл.`,
+        stickyMin: (m) => `${m} мин`,
+        stickyCta: 'Оформить запись',
+        cartTitle: 'Ваша запись',
+        cartSub: 'Укажите дату, время и контакты',
+        cartEmpty: 'Услуги еще не выбраны',
+        cartBrowse: 'Открыть меню',
+        cartSumLabel: 'Итого (время и сумма × гости)',
+        lblDate: 'Дата *',
+        lblTime: 'Время *',
+        lblGuests: 'Гости *',
+        lblPref: 'Пожелания по мастеру',
+        lblName: 'Ваше имя *',
+        lblPhone: 'Телефон / WhatsApp / Telegram *',
+        lblEmail: 'Email (необязательно)',
+        lblNote: 'Комментарий (необязательно)',
+        submitBtn: 'Отправить заявку',
+        confirmTitle: 'Заявка отправлена!',
+        confirmSub: 'Сохраните номер брони или подтвердите время в WhatsApp.',
+        confirmWa: 'Подтвердить в WhatsApp',
+        footerContact: 'Контакты',
+        footerNotice: 'Важная информация',
+        navShort: 'Карта',
+        navFull: 'Маршрут в Google Maps',
+        footerNoticeText: 'Мы подтвердим запись через WhatsApp или указанный контакт. Оплата наличными в салоне.',
       }
     };
 
@@ -1782,11 +1972,11 @@
     }
     function getServiceName(svc) {
       if (typeof svc.name === 'string') return svc.name;
-      return svc.name[state.lang] || svc.name.zh || svc.name.en || '';
+      return svc.name[state.lang] || (state.lang === 'kr' || state.lang === 'ru' ? (svc.name.en || svc.name.zh) : svc.name.zh) || '';
     }
     function getServiceDesc(svc) {
       if (typeof svc.desc === 'string') return svc.desc;
-      return svc.desc[state.lang] || svc.desc.zh || '';
+      return svc.desc[state.lang] || (state.lang === 'kr' || state.lang === 'ru' ? (svc.desc.en || svc.desc.zh) : svc.desc.zh) || '';
     }
     const PRESET_IMAGES = [
       { key: 'hairwash', label: { zh: '洗頭', en: 'Hair', vi: 'Gội đầu' }, path: 'images/hairwash.jpg' },
@@ -1944,7 +2134,39 @@
       document.getElementById('nav-store-name').textContent = s.storeName;
       document.getElementById('hero-location-badge').textContent = s.address;
       document.getElementById('hero-hours').textContent = s.hours;
-      document.getElementById('hero-whatsapp-link').href = `https://wa.me/${cleanPhoneForWa(s.phone)}`;
+      const waHref = `https://wa.me/${cleanPhoneForWa(s.phone)}`;
+      document.getElementById('hero-whatsapp-link').href = waHref;
+      const fWa = document.getElementById('footer-wa-link');
+      if (fWa) fWa.href = waHref;
+      // Hide optional social contact buttons when not configured
+      ['hero-line-btn', 'footer-line-btn'].forEach(id => {
+        const el = document.getElementById(id);
+        const val = (state.settings.lineUrl || '').trim();
+        if (el) el.classList.toggle('hidden', !val.startsWith('http'));
+      });
+      ['hero-kakao-btn', 'footer-kakao-btn'].forEach(id => {
+        const el = document.getElementById(id);
+        const val = (state.settings.kakaoUrl || '').trim();
+        if (el) el.classList.toggle('hidden', !val.startsWith('http'));
+      });
+      ['hero-wechat-btn', 'footer-wechat-btn'].forEach(id => {
+        const el = document.getElementById(id);
+        const val = (state.settings.wechatId || '').trim();
+        if (el) el.classList.toggle('hidden', !val);
+      });
+      const mapsHref = (s.mapsUrl && s.mapsUrl.trim()) || 'https://maps.app.goo.gl/T8w5sdeRZaCmLZa7A';
+      const hMap = document.getElementById('hero-maps-link');
+      if (hMap) hMap.href = mapsHref;
+      const fMap = document.getElementById('footer-maps-link');
+      if (fMap) fMap.href = mapsHref;
+      const navShortEl = document.getElementById('lbl-hero-nav');
+      if (navShortEl) navShortEl.textContent = t.navShort || 'Maps';
+      const navFullEl = document.getElementById('lbl-footer-nav');
+      if (navFullEl) navFullEl.textContent = t.navFull || 'Google Maps';
+      const lineHref = (state.settings.lineUrl || DEFAULT_SETTINGS.lineUrl).trim();
+      const kakaoHref = (state.settings.kakaoUrl || DEFAULT_SETTINGS.kakaoUrl).trim();
+      ['hero-line-btn', 'footer-line-btn'].forEach(id => { const el = document.getElementById(id); if (el && lineHref.startsWith('http')) el.href = lineHref; });
+      ['hero-kakao-btn', 'footer-kakao-btn'].forEach(id => { const el = document.getElementById(id); if (el && kakaoHref.startsWith('http')) el.href = kakaoHref; });
       document.getElementById('footer-store-name').textContent = s.storeName;
       document.getElementById('footer-address').textContent = s.address;
       document.getElementById('footer-phone').textContent = s.phone;
@@ -1992,7 +2214,7 @@
 
       document.querySelectorAll('.lang-btn').forEach(btn => {
         const active = btn.dataset.lang === state.lang;
-        btn.className = `lang-btn px-2 py-1 rounded-full transition ${active ? 'bg-spa-sage text-white font-semibold' : 'text-spa-muted hover:text-spa-ink'}`;
+        btn.className = `lang-btn px-1.5 sm:px-2 py-1 rounded-full transition ${active ? 'bg-spa-sage text-white font-semibold' : 'text-spa-muted hover:text-spa-ink'}`;
       });
 
       // Translate Admin Panel
@@ -2097,6 +2319,57 @@
       });
     }
 
+    const NAIL_COLOR_CHARTS = [
+      { src: 'images/nail-chart-1.jpg', alt: 'Nail Color Chart 001-024' },
+      { src: 'images/nail-chart-2.jpg', alt: 'MILAN 66 Nail Color Chart' }
+    ];
+    const NAIL_CHART_I18N = {
+      zh: { title: '美甲色卡參考', tab1: '色卡 1（001–024）', tab2: '色卡 2（MILAN 66色）', badge: '色卡', hint: '點擊切換色卡，雙指縮放查看色號', close: '關閉' },
+      en: { title: 'Nail Color Charts', tab1: 'Chart 1 (001–024)', tab2: 'Chart 2 (MILAN 66)', badge: 'Colors', hint: 'Tap tabs to switch charts or pinch to zoom', close: 'Close' },
+      vi: { title: 'Bảng màu sơn gel', tab1: 'Bảng 1 (001–024)', tab2: 'Bảng 2 (MILAN 66)', badge: 'Bảng màu', hint: 'Nhấn để đổi bảng màu hoặc phóng to xem mã', close: 'Đóng' },
+      kr: { title: '네일 컬러 차트', tab1: '차트 1 (001–024)', tab2: '차트 2 (MILAN 66)', badge: '컬러표', hint: '탭을 눌러 차트를 전환하거나 확대해 보세요', close: '닫기' },
+      ru: { title: 'Палитра цветов', tab1: 'Палитра 1 (001–024)', tab2: 'Палитра 2 (MILAN 66)', badge: 'Цвета', hint: 'Переключайте палитры или приблизьте экран', close: 'Закрыть' }
+    };
+    function isNailColorService(svc) {
+      if (!svc) return false;
+      const id = String(svc.id || '').toLowerCase();
+      if (id === 'menu-nail-cateye' || id === 'menu-nail-gel') return true;
+      const blob = `${svc.nameZh || ''} ${svc.nameEn || ''} ${svc.nameVi || ''} ${svc.name || ''}`.toLowerCase();
+      return /貓眼|cat-eye|cateye|凝膠|gel polish|sơn gel/.test(blob);
+    }
+    let activeNailChartIdx = 0;
+    function updateNailChartModal() {
+      const nc = NAIL_CHART_I18N[state.lang] || NAIL_CHART_I18N.zh;
+      document.getElementById('nail-chart-modal-title').textContent = nc.title;
+      document.getElementById('nail-chart-modal-hint').textContent = nc.hint;
+      document.getElementById('btn-close-nail-chart-bottom').textContent = nc.close;
+      const img = document.getElementById('nail-chart-modal-img');
+      const cur = NAIL_COLOR_CHARTS[activeNailChartIdx] || NAIL_COLOR_CHARTS[0];
+      img.src = cur.src;
+      img.alt = cur.alt;
+      document.querySelectorAll('.nail-chart-tab').forEach((btn, i) => {
+        btn.textContent = i === 0 ? nc.tab1 : nc.tab2;
+        if (i === activeNailChartIdx) {
+          btn.className = 'nail-chart-tab flex-1 py-1.5 px-3 rounded-xl text-xs font-semibold border transition bg-spa-sage text-white border-spa-sage shadow-sm';
+        } else {
+          btn.className = 'nail-chart-tab flex-1 py-1.5 px-3 rounded-xl text-xs font-semibold border transition bg-white text-spa-ink border-spa-stone hover:bg-spa-sand';
+        }
+      });
+    }
+    function openNailChartModal(idx = 0) {
+      activeNailChartIdx = idx === 1 ? 1 : 0;
+      updateNailChartModal();
+      const m = document.getElementById('modal-nail-chart');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+      lucide.createIcons();
+    }
+    function closeNailChartModal() {
+      const m = document.getElementById('modal-nail-chart');
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+    }
+
     function renderServices() {
       const t = I18N[state.lang];
       const grid = document.getElementById('services-grid');
@@ -2144,10 +2417,36 @@
                 </span>
               </div>
               <div class="p-4 pb-2">
-              <div class="flex items-start justify-between gap-2 mb-1.5">
-                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-spa-sand text-spa-ink">${escapeHtml(getCategoryLabel(svc.category))}</span>
-              </div>
-              <h3 class="font-bold text-base text-spa-ink leading-snug mb-1.5">${escapeHtml(name)}</h3>
+              ${isNailColorService(svc) ? (() => {
+                const nc = NAIL_CHART_I18N[state.lang] || NAIL_CHART_I18N.zh;
+                return `
+                  <div class="flex items-start justify-between gap-2.5 mb-1.5">
+                    <div class="min-w-0 flex-1">
+                      <span class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-spa-sand text-spa-ink mb-1.5">${escapeHtml(getCategoryLabel(svc.category))}</span>
+                      <h3 class="font-bold text-base text-spa-ink leading-snug">${escapeHtml(name)}</h3>
+                    </div>
+                    <div class="flex flex-col items-end shrink-0 gap-1">
+                      <div class="flex items-center gap-1.5">
+                        ${NAIL_COLOR_CHARTS.map((c, ci) => `
+                          <button type="button" data-nail-chart="${ci}" class="btn-open-nail-chart group relative w-14 h-[72px] sm:w-16 sm:h-20 rounded-xl overflow-hidden border border-spa-stone bg-spa-cream shadow-sm hover:border-spa-sage hover:shadow transition" title="${escapeHtml(ci === 0 ? nc.tab1 : nc.tab2)}">
+                            <img src="${c.src}" alt="${escapeHtml(c.alt)}" class="w-full h-full object-cover group-hover:scale-105 transition" loading="lazy" />
+                            <span class="absolute bottom-0.5 right-0.5 w-4 h-4 rounded-full bg-black/55 text-white flex items-center justify-center"><i data-lucide="zoom-in" class="w-2.5 h-2.5"></i></span>
+                          </button>
+                        `).join('')}
+                      </div>
+                      <button type="button" data-nail-chart="0" class="btn-open-nail-chart inline-flex items-center gap-1 text-[10px] font-medium text-spa-sage hover:text-spa-sageDark transition">
+                        <i data-lucide="palette" class="w-3 h-3"></i>
+                        <span>${escapeHtml(nc.badge)}</span>
+                      </button>
+                    </div>
+                  </div>
+                `;
+              })() : `
+                <div class="flex items-start justify-between gap-2 mb-1.5">
+                  <span class="px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-spa-sand text-spa-ink">${escapeHtml(getCategoryLabel(svc.category))}</span>
+                </div>
+                <h3 class="font-bold text-base text-spa-ink leading-snug mb-1.5">${escapeHtml(name)}</h3>
+              `}
               <p class="text-xs text-spa-muted leading-relaxed mb-3">${escapeHtml(desc)}</p>
               ${variantPills}
               </div>
@@ -2185,6 +2484,9 @@
       });
       grid.querySelectorAll('.btn-dec-svc').forEach(btn => {
         btn.addEventListener('click', () => updateCartQty(btn.dataset.dec, -1));
+      });
+      grid.querySelectorAll('.btn-open-nail-chart').forEach(btn => {
+        btn.addEventListener('click', () => openNailChartModal(Number(btn.dataset.nailChart) || 0));
       });
       lucide.createIcons();
     }
@@ -2851,6 +3153,10 @@
       document.getElementById('set-email').value = s.email;
       document.getElementById('set-fx-rate').value = s.fxVndPerTwd;
       document.getElementById('set-admin-pin').value = s.adminPin;
+      document.getElementById('set-maps-url').value = s.mapsUrl || '';
+      document.getElementById('set-line-url').value = s.lineUrl || '';
+      document.getElementById('set-kakao-url').value = s.kakaoUrl || '';
+      document.getElementById('set-wechat-id').value = s.wechatId || '';
       document.getElementById('set-gas-url').value = HARDCODED_GAS_URL || s.gasUrl || '';
     }
 
@@ -2943,6 +3249,24 @@ function doPost(e) {
     const sh = getOrCreateSheet(ORDERS_SHEET, ['id', 'createdAt', 'date', 'time', 'guests', 'name', 'phone', 'email', 'therapistPref', 'assignedTherapist', 'note', 'itemsJson', 'totalMinutes', 'totalPrice', 'status']);
     const o = data.order;
     sh.appendRow([o.id, o.createdAt, o.date, o.time, o.guests, o.name, o.phone, o.email || '', o.therapistPref || '', o.assignedTherapist || '', o.note || '', JSON.stringify(o.items || []), o.totalMinutes, o.totalPrice, o.status || 'pending']);
+    try {
+      const cfg = readSettings(false);
+      const notifyTo = cfg.email || '';
+      const itemLines = (o.items || []).map(i => '- ' + i.name + ' x' + i.qty + ' (' + i.duration + ' min)').join('\n');
+      MailApp.sendEmail({
+        to: notifyTo,
+        subject: '[MISS THỦY SPA GREEN SPACE 新預約] ' + o.date + ' ' + o.time + ' - ' + o.name + ' (' + o.guests + '位)',
+        body: '您有一筆新的線上預約訂單！\n\n'
+            + '單號：' + o.id + '\n'
+            + '時間：' + o.date + ' ' + o.time + '\n'
+            + '人數：' + o.guests + ' 位（偏好：' + (o.therapistPref || '不指定') + '）\n'
+            + '姓名：' + o.name + '\n'
+            + '電話/聯絡：' + o.phone + '\n'
+            + '項目：\n' + itemLines + '\n'
+            + '預估總金額：' + Number(o.totalPrice || 0).toLocaleString('en-US') + ' VND\n'
+            + (o.note ? ('備註：' + o.note + '\n') : '')
+      });
+    } catch (mailErr) {}
   } else if (data.action === 'updateOrder') {
     const sh = getOrCreateSheet(ORDERS_SHEET, ['id', 'createdAt', 'date', 'time', 'guests', 'name', 'phone', 'email', 'therapistPref', 'assignedTherapist', 'note', 'itemsJson', 'totalMinutes', 'totalPrice', 'status']);
     const rows = sh.getDataRange().getValues();
@@ -2987,7 +3311,7 @@ function doPost(e) {
     function copyTextFallback(text) {
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(text).then(() => {
-          showToast('已複製 Google Apps Script 程式碼！', 'success');
+          showToast('已複製到剪貼簿！', 'success');
         }).catch(() => execCopy(text));
       } else {
         execCopy(text);
@@ -3000,7 +3324,7 @@ function doPost(e) {
       ta.select();
       try {
         document.execCommand('copy');
-        showToast('已複製 Google Apps Script 程式碼！', 'success');
+        showToast('已複製到剪貼簿！', 'success');
       } catch (e) {
         showToast('複製失敗，請手動選取', 'error');
       }
@@ -3070,6 +3394,75 @@ function doPost(e) {
 
       // Booking submit
       document.getElementById('form-booking').addEventListener('submit', handleBookingSubmit);
+      // Social Add-Friend buttons (LINE / KakaoTalk / WeChat)
+      function openSocialModal(title, badgeText, badgeCls, desc, idText) {
+        document.getElementById('social-modal-title').textContent = title;
+        const b = document.getElementById('social-modal-badge');
+        b.textContent = badgeText;
+        b.className = `w-12 h-12 rounded-full flex items-center justify-center mx-auto font-bold text-lg ${badgeCls}`;
+        document.getElementById('social-modal-desc').textContent = desc;
+        const idBox = document.getElementById('social-modal-id-box');
+        const copyBtn = document.getElementById('btn-copy-social-id');
+        if (idText) {
+          idBox.textContent = idText;
+          idBox.classList.remove('hidden');
+          copyBtn.classList.remove('hidden');
+          copyBtn.onclick = () => copyTextFallback(idText);
+        } else {
+          idBox.classList.add('hidden');
+          copyBtn.classList.add('hidden');
+        }
+        const m = document.getElementById('modal-social');
+        m.classList.remove('hidden');
+        m.classList.add('flex');
+      }
+      function handleSocialClick(type) {
+        const st = state.settings;
+        if (type === 'line') {
+          const v = (st.lineUrl || '').trim();
+          if (v.startsWith('http')) { window.open(v, '_blank', 'noopener,noreferrer'); return; }
+          openSocialModal('LINE', 'L', 'bg-[#06C755] text-white',
+            v ? '請複製下方 LINE ID 或搜尋加入好友：' : '店家尚未設定 LINE 連結，可先透過 WhatsApp 聯繫（或由商家後台填入 LINE 連結）。',
+            v || st.phone);
+        } else if (type === 'kakao') {
+          const v = (st.kakaoUrl || '').trim();
+          if (v.startsWith('http')) { window.open(v, '_blank', 'noopener,noreferrer'); return; }
+          openSocialModal('KakaoTalk', 'K', 'bg-[#FEE500] text-[#3C1E1E]',
+            v ? '請複製下方 KakaoTalk ID 加入好友：' : '店家尚未設定 KakaoTalk 連結，可先透過 WhatsApp 聯繫（或由商家後台填入 KakaoTalk 連結）。',
+            v || st.phone);
+        } else if (type === 'wechat') {
+          const v = (st.wechatId || '').trim();
+          openSocialModal('WeChat 微信', 'W', 'bg-[#07C160] text-white',
+            v ? '請複製下方 WeChat ID，開啟微信貼上搜尋即可加好友：' : '店家尚未設定 WeChat ID，可先透過 WhatsApp 聯繫（或由商家後台填入 WeChat ID）。',
+            v || st.phone);
+        }
+      }
+
+      ['hero-wechat-btn', 'footer-wechat-btn'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.addEventListener('click', () => handleSocialClick('wechat'));
+      });
+      document.getElementById('btn-close-social-modal').addEventListener('click', () => {
+        const m = document.getElementById('modal-social');
+        m.classList.add('hidden');
+        m.classList.remove('flex');
+      });
+
+      document.getElementById('btn-close-nail-chart').addEventListener('click', closeNailChartModal);
+      document.getElementById('btn-close-nail-chart-bottom').addEventListener('click', closeNailChartModal);
+      document.getElementById('modal-nail-chart').addEventListener('click', (e) => {
+        if (e.target.id === 'modal-nail-chart') closeNailChartModal();
+      });
+      document.querySelectorAll('.nail-chart-tab').forEach(btn => {
+        btn.addEventListener('click', () => {
+          activeNailChartIdx = Number(btn.dataset.nailTab) || 0;
+          updateNailChartModal();
+        });
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') closeNailChartModal();
+      });
+
       document.getElementById('btn-close-confirm').addEventListener('click', () => {
         const m = document.getElementById('modal-confirm');
         m.classList.add('hidden');
@@ -3159,7 +3552,11 @@ function doPost(e) {
         state.settings.phone = document.getElementById('set-phone').value.trim();
         state.settings.email = document.getElementById('set-email').value.trim();
         state.settings.fxVndPerTwd = Number(document.getElementById('set-fx-rate').value) || 790;
-        state.settings.adminPin = document.getElementById('set-admin-pin').value.trim() || '8888';
+        state.settings.adminPin = document.getElementById('set-admin-pin').value.trim() || '111278';
+        state.settings.mapsUrl = document.getElementById('set-maps-url').value.trim() || DEFAULT_SETTINGS.mapsUrl;
+        state.settings.lineUrl = document.getElementById('set-line-url').value.trim();
+        state.settings.kakaoUrl = document.getElementById('set-kakao-url').value.trim();
+        state.settings.wechatId = document.getElementById('set-wechat-id').value.trim();
         saveJSON(STORAGE_KEYS.settings, state.settings);
         applySettingsAndI18n();
         renderServices();
